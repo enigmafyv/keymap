@@ -24,10 +24,10 @@ Click any key to edit its bindings in a popover, including Ctrl, Shift and Alt c
 > *A key popover open on a key, showing its bindings, the Add combo row and the lock button.*
 
 ### One game, several modes
-Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can be added, renamed and removed. Every tab keeps its own bindings and its own editable note under the keyboard.
+Each game has one or more tabs for the different binding modes. For example, in the game X4: Foundations, there are three keyboard configuration modes: General Controls, Walking Controls, and Menu Navigation. Config mode tabs can be added, renamed and removed. Every tab keeps its own bindings and its own editable note under the keyboard.
 
 ### Many games
-Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in), remove games you do not use, and bring back removed built-in games.
+Keymap includes list of 10 game bindings to include: X4: Foundations, Star Wars: X-Wing Alliance, Star Wars: Squadrons, Elite Dangerous, Star Citizen, EVE Online, Everspace 2, Kerbal Space Program, Starfield, Space Engineers, and No Man's Sky (partial). You can add your own from a JSON file (drag it in), remove games you do not use, and bring back removed built-in games.
 
 <!-- ![Games tab](docs/screenshots/03-games.png) -->
 > **Screenshot placeholder:** `docs/screenshots/03-games.png`
