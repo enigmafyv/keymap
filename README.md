@@ -2,7 +2,7 @@
 
 Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.1.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.5.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Screenshots
 
@@ -24,10 +24,10 @@ Click any key to edit its bindings in a popover, including Ctrl, Shift and Alt c
 > *A key popover open on a key, showing its bindings, the Add combo row and the lock button.*
 
 ### One game, several modes
-Each game has one or more tabs for the different binding modes. For example, in the game X4: Foundations, there are three keyboard configuration modes: General Controls, Walking Controls, and Menu Navigation. Config mode tabs can be added, renamed and removed. Every tab keeps its own bindings and its own editable note under the keyboard.
+Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can be added, renamed and removed. Every tab keeps its own bindings and its own editable note under the keyboard.
 
 ### Many games
-Keymap includes list of 10 game bindings to include: X4: Foundations, Star Wars: X-Wing Alliance, Star Wars: Squadrons, Elite Dangerous, Star Citizen, EVE Online, Everspace 2, Kerbal Space Program, Starfield, Space Engineers, and No Man's Sky (partial). You can add your own from a JSON file (drag it in), remove games you do not use, and bring back removed built-in games.
+Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in), rename any game, remove games you do not use, and bring back removed built-in games.
 
 <!-- ![Games tab](docs/screenshots/03-games.png) -->
 > **Screenshot placeholder:** `docs/screenshots/03-games.png`
@@ -53,6 +53,20 @@ Edit the legend categories and their colors with the built-in color picker. The 
 <!-- ![Color picker](docs/screenshots/06-color-picker.png) -->
 > **Screenshot placeholder:** `docs/screenshots/06-color-picker.png`
 > *The built-in color picker open over the legend categories list.*
+
+### Background image and matching legend colors
+Upload a picture on the Controls tab to use as the page background, with Fit and Dim controls to keep text readable. Turn on **Set legend colors from the image** and Keymap finds the picture's main colors, one per color family, and gives the legend vibrant versions of them. You choose how many colors to sample (default 8). A gradient counts as one color, a single-color picture gets lighter and darker versions of it, and any color you set yourself stays pinned.
+
+<!-- ![Background image](docs/screenshots/10-background.png) -->
+> **Screenshot placeholder:** `docs/screenshots/10-background.png`
+> *The Controls tab Background image section with the thumbnail, Dim slider and sampled color strip, next to the keyboard over a background picture with matching legend colors.*
+
+### Hex pattern
+A faint honeycomb of hexagons, 40 px wide by default, sits over the page background and any background image. Change the line color and opacity (the color picker has an opacity slider here), resize the hexagons from 20 to 120 px, set the line thickness from 0.5 to 6 px, or switch it off. By default the lines are white in dark mode and black in light mode.
+
+<!-- ![Hex pattern](docs/screenshots/11-hex-pattern.png) -->
+> **Screenshot placeholder:** `docs/screenshots/11-hex-pattern.png`
+> *The page background with the hex pattern, and the Controls tab Hex pattern section showing the line color swatch and thickness slider.*
 
 ### Built-in manual and tutorial
 The Manual tab has a contents list, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.
@@ -83,7 +97,7 @@ The first time you open it, Keymap offers a short tutorial.
 ## Saving, backing up and sharing
 
 - Changes save automatically in your browser on that device. Clearing the browser's site data erases them.
-- **Export Settings (JSON)** saves everything you can edit to `keymap-settings.json`. **Import Settings (JSON)** restores it and replaces the current settings.
+- **Export Settings (JSON)** saves everything you can edit to `keymap-settings.json`, plus your background image as a separate `keymap-background.jpg`. **Import Settings (JSON)** restores it and replaces the current settings. Select both files together to bring the background back too.
 - To share, send the settings file. Others can import it to copy your whole setup, or use **Add New Game (JSON)** to take only the games they want.
 
 ## Privacy and safety

@@ -3,6 +3,41 @@
 All notable changes to Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.5.0] - 2026-12-23
+
+### Added
+- **Hexagon size** slider in the Hex pattern section, from 20 to 120 px (default 40), with a 40 button to reset. The size is saved and included in Export Settings.
+- Manual, help popover and README updated.
+
+## [0.4.0] - 2026-12-23
+
+### Added
+- **Hex pattern** over the page background and background image: a honeycomb of 40 px wide hexagons, faint by default. New Hex pattern section on the Controls tab with a show/hide toggle, line color swatch, Auto button (white lines in dark mode, black in light mode) and line thickness from 0.5 to 6 px. Settings are saved and included in Export Settings.
+- **Opacity slider** in the color picker. It appears where a color can be see-through (the hex line color). Legend colors stay solid, so their picker has no slider.
+- Manual, help popover and tutorial text updated.
+
+## [0.3.0] - 2026-12-23
+
+### Added
+- Rename any game from the Games list: hover over a pill and click the blue pencil badge. Works for built-in and added games, rejects duplicate names, and renaming a built-in game back to its original name restores it. Names are saved and included in Export Settings.
+- Manual, help popover and tutorial text updated.
+
+## [0.2.1] - 2026-12-23
+
+### Changed
+- Renamed the built-in game "X4 Default" to "X4: Foundations" (game list, title and manual).
+
+## [0.2.0] - 2026-12-23
+
+### Added
+- **Background image** section on the Controls tab: upload or drop a JPG, PNG, WebP or GIF to show behind the page, with Fit (Cover/Contain), a Dim slider, thumbnail and Remove. Images are shrunk to 1920px and stored as JPEG in the browser.
+- **Set legend colors from the image** toggle (on by default) with **Colors to sample** (default 8, range 2 to 20). It finds the image's main hue families, counts a gradient as one color, and gives the legend vibrant versions tuned for dark or light mode.
+- If the image has fewer distinct colors than needed, the remaining colors are lighter, darker and shifted versions of the dominant ones. Mostly gray images get evenly spaced colors.
+- When there are more categories than the sample number, more colors are sampled. Fewer categories use only the most dominant colors. A strip shows the sampled colors.
+- Recoloring a category while the toggle is on pins it (pin icon to release). Turning the toggle off restores the earlier legend colors. Colors recalculate on image, number, category and theme changes.
+- Export Settings saves the background as a separate `keymap-background.jpg`. Import accepts the settings file and image selected together.
+- Manual, help popovers, tutorial text and README updated.
+
 ## [0.1.0] - 2026-12-23
 
 First tracked release. Keymap is a single-file web app (`keymap.html`) with no dependencies, no network access and no install step.
