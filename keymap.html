@@ -1,0 +1,916 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'; form-action 'none'; base-uri 'none'; object-src 'none'; frame-src 'none'"><title>Keymap</title><style>
+:root{--dw:min(820px,94vw);--rw:min(560px,94vw)}
+body{font-family:Calibri,Arial,sans-serif;margin:12px;background:#fff}
+#bar{margin-bottom:8px;margin-left:44px}#q{font-size:20px;padding:6px 10px;width:380px;border:2px solid #333;border-radius:6px}
+#tabrow{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px 44px}
+#tabs{display:grid;grid-template-columns:repeat(3,minmax(150px,240px));gap:4px}
+.t{user-select:none;position:relative;padding:8px 30px 8px 14px;border:2px solid #333;border-radius:8px;background:#ddd;cursor:pointer;font-weight:bold;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.t.on{background:#333;color:#fff}.t small{background:#ff0;color:#c00;border-radius:8px;padding:0 6px;margin-left:6px;display:none}
+.t i{position:absolute;right:8px;top:8px;font-style:normal;font-size:13px;opacity:.55}.t i:hover{opacity:1;color:#f33}
+#addtab{padding:8px 14px;border:2px dashed #777;border-radius:8px;background:transparent;cursor:pointer;font-weight:bold;font-size:15px;color:inherit}
+#main{margin-left:44px}.wrap{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.board{width:fit-content;padding:16px;background:linear-gradient(#2b2d31,#1c1d20);border-radius:16px;border:2px solid #3d4046;box-shadow:0 10px 24px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.12)}
+.kb{position:relative;width:1410px;height:516px}
+.k{position:absolute;box-sizing:border-box;overflow:hidden;border-radius:7px;background:linear-gradient(#3b3e44,#292b2f);border:1px solid #101113;border-top:1px solid #9096a0;border-left:1px solid #6b7079;border-bottom:4px solid var(--c);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),inset 0 0 8px rgba(0,0,0,.5),0 2px 3px rgba(0,0,0,.7)}
+.k .l{font-weight:bold;font-size:15px;text-align:center;height:22px;line-height:22px;border-bottom:1px solid rgba(255,255,255,.08)}
+.k .body{display:flex;flex-direction:column;height:calc(100% - 23px)}
+.k .m{flex:1 1 0;min-height:0;overflow:hidden;font-size:11px;font-weight:600;padding:2px 3px;white-space:pre-wrap;outline:none;caret-color:#fff}
+.k .ms{flex:0 0 40%;overflow:hidden;font-size:10px;font-weight:600;padding:1px 3px;white-space:pre-wrap;outline:none;border-top:1px dashed rgba(255,255,255,.28);caret-color:#fff}
+.k .ms::before{content:attr(data-sym) " ";font-weight:900;opacity:.95}
+.k.hit{background:#ff0!important;box-shadow:0 0 0 3px #f00 inset}.k.hit .l,.k.hit .ln{color:#c00!important;text-shadow:none!important}
+body.s .k:not(.hit){opacity:.3}
+.leg{display:flex;gap:2px;margin-top:2px;width:1446px}.leg div{position:relative;cursor:pointer;color:#111;flex:1;text-align:center;font-weight:bold;font-size:14px;padding:8px 4px;border:1px solid #555;box-sizing:border-box;white-space:nowrap}
+.leg input{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.dual{position:relative;height:30px;margin-top:4px}.dual .trk{position:absolute;top:13px;left:0;right:0;height:4px;background:#444;border-radius:2px}.dual .fill{position:absolute;top:13px;height:4px;background:linear-gradient(90deg,#333,#0ff);border-radius:2px}
+.dual input{position:absolute;left:0;top:0;width:100%;height:30px;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none}
+.dual input::-webkit-slider-runnable-track{background:transparent}.dual input::-moz-range-track{background:transparent}
+.dual input::-webkit-slider-thumb{pointer-events:auto;-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#0ff;border:2px solid #fff;cursor:pointer}
+.dual input::-moz-range-thumb{pointer-events:auto;width:14px;height:14px;border-radius:50%;background:#0ff;border:2px solid #fff;cursor:pointer}
+#brd{font-size:12px;color:#9ad;margin-top:2px}
+.note{font-size:12px;font-style:italic;margin-top:8px;max-width:1410px}
+#dbtn{position:fixed;left:0;top:90px;z-index:30;width:38px;height:44px;border:0;border-radius:0 10px 10px 0;background:#2b2d31;color:#fff;font-size:22px;cursor:pointer;transition:left .25s;box-shadow:2px 2px 8px rgba(0,0,0,.4)}
+#drawer{position:fixed;left:calc(-1*var(--dw) - 20px);top:0;bottom:0;width:var(--dw);z-index:20;background:#1f2023;color:#eee;transition:left .25s;box-shadow:4px 0 16px rgba(0,0,0,.5);display:flex;flex-direction:column}
+body.open #drawer{left:0}body.open #dbtn{left:var(--dw)}
+#dtabs{display:flex}#dtabs span{flex:1;text-align:center;padding:12px;cursor:pointer;font-weight:bold;background:#2b2d31;border-bottom:3px solid transparent}
+#dtabs span.on{background:#1f2023;border-bottom-color:#0ff}
+.dp{display:none;padding:14px;overflow:auto;flex:1}.dp.on{display:block}
+.dp h3{margin:14px 0 6px;font-size:14px;color:#9ad}.dp label.r{display:block;padding:7px 8px;border-radius:6px;cursor:pointer}.dp label.r:hover{background:#2e3035}
+.dp input[type=range]{width:100%}.dp button{background:#3a3d44;color:#fff;border:1px solid #666;border-radius:6px;padding:7px 12px;cursor:pointer;margin:3px 3px 3px 0}
+#stabs{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin-bottom:8px}
+#stabs div{padding:6px 8px;border:2px solid #555;border-radius:6px;background:#2b2d31;cursor:pointer;font-size:12px;font-weight:bold;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#stabs div.on{background:#0ff;color:#111;border-color:#0ff}
+.vr{display:flex;gap:8px;align-items:flex-start;margin:4px 0;padding-left:6px;border-left:6px solid var(--c)}.vr b{width:54px;flex:none;padding-top:5px;font-size:14px;color:#fff;word-break:break-all}
+.vr.sh b{color:#0ff}.vr.sh{margin-left:18px}
+.vr textarea{flex:1;min-width:0;background:#2b2d31;color:#fff;border:1px solid #555;border-radius:5px;font:12px Calibri,Arial;padding:4px;resize:vertical}
+.vr select{width:78px;flex:none;background:#2b2d31;color:#ddd;border:1px solid #555;border-radius:5px;font-size:11px;padding:3px}
+#vnote{font-size:12px;color:#9ad;margin-bottom:6px}
+.pill{display:inline-block;margin:4px 4px 4px 0;padding:8px 14px;border-radius:999px;border:2px solid #666;background:#2b2d31;color:#fff;cursor:pointer;font-weight:bold;font-size:13px;font-family:inherit}
+.pill:hover{border-color:#0ff}.pill.on{background:#0ff;color:#111;border-color:#0ff}#pinfo{font-size:12px;color:#9ad;margin-top:10px;line-height:1.4}
+#theme{position:fixed;top:10px;right:16px;z-index:40;width:40px;height:40px;border-radius:50%;background:#cfd3da;border:2px solid #888;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-size:20px;line-height:1;user-select:none}#theme:hover{filter:brightness(1.12)}
+body.dark #theme{background:#2b2d31;border-color:#666}body.dark{background:#121316;color:#e8e8e8}body.dark #q{background:#1f2023;color:#fff;border-color:#888}
+body.dark .t{background:#2b2d31;color:#ddd;border-color:#666}body.dark .t.on{background:#0ff;color:#111;border-color:#0ff}
+body.dark #addtab{color:#ddd;border-color:#888}
+body.dark .note,body.dark #bar small{color:#bbb}body.dark #bar button{background:#2b2d31;color:#fff;border:1px solid #666;border-radius:6px;padding:6px 10px}
+body,.t,#q{transition:background .25s,color .25s}
+body:not(.dark) .board{background:linear-gradient(#f4f5f7,#d6d9df);border-color:#b4b9c2;box-shadow:0 10px 24px rgba(0,0,0,.25),inset 0 2px 0 #fff}
+body:not(.dark) .k{background:linear-gradient(#ffffff,#e4e7ec);border:1px solid #9aa0aa;border-top-color:#fff;border-left-color:#f7f8fa;border-bottom:4px solid var(--c);box-shadow:inset 0 1px 0 #fff,inset 0 0 6px rgba(0,0,0,.08),0 2px 3px rgba(0,0,0,.3)}
+body:not(.dark) .k .l{border-bottom-color:rgba(0,0,0,.12)}body:not(.dark) .k .ms{border-top-color:rgba(0,0,0,.3);caret-color:#000}body:not(.dark) .k .m{caret-color:#000}
+.pop{position:fixed;z-index:25;width:270px;background:#1f2023;color:#eee;border:2px solid #0ff;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.55);padding:8px 10px}
+.pop.pinned{border-color:#ffb300}.pop .ph{display:flex;justify-content:space-between;align-items:center;cursor:move;margin-bottom:6px;user-select:none}
+.pop .pk{font-size:22px;font-weight:bold;color:#0ff}.pop.pinned .pk{color:#ffb300}
+.pop .pb button{background:#3a3d44;color:#fff;border:1px solid #666;border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:4px;font-size:14px}
+.pop label{display:block;font-size:11px;color:#9ad;margin:6px 0 2px}.pop textarea{width:100%;box-sizing:border-box;background:#2b2d31;color:#fff;border:1px solid #666;border-radius:5px;font:13px Calibri,Arial;padding:4px;resize:vertical;min-height:38px}
+body:not(.dark) .pop{background:#fff;color:#111}body:not(.dark) .pop label{color:#2a5d9f}body:not(.dark) .pop textarea{background:#f2f4f7;color:#111;border-color:#aaa}body:not(.dark) .pop .pb button{background:#e3e6ea;color:#111;border-color:#aaa}
+.info{display:inline-flex;width:22px;height:22px;border-radius:50%;border:2px solid #0bd;color:#0bd;align-items:center;justify-content:center;font:italic bold 14px Georgia,serif;cursor:pointer;user-select:none;vertical-align:middle;margin-left:6px}
+.info:hover{background:#0bd;color:#111}.ihdr{display:flex;justify-content:flex-end;margin-bottom:4px}
+.ipop{position:fixed;z-index:40;width:330px;background:#1f2023;color:#eee;border:2px solid #0bd;border-radius:10px;padding:10px 12px;box-shadow:0 8px 24px rgba(0,0,0,.55);font-size:13px;line-height:1.45}
+.ipop.pinned{border-color:#ffb300}.ipop .ih{display:flex;justify-content:space-between;align-items:center;font-weight:bold;color:#0ff;margin-bottom:6px;cursor:move;user-select:none}.ipop.pinned .ih{color:#ffb300}
+.ipop ul{margin:4px 0 0 16px;padding:0}.ipop li{margin:3px 0}.ipop .ib button{background:#3a3d44;color:#fff;border:1px solid #666;border-radius:6px;padding:2px 8px;cursor:pointer;margin-left:4px;font-size:14px}
+body:not(.dark) .ipop{background:#fff;color:#111}body:not(.dark) .ipop .ih{color:#0a6a8a}body:not(.dark) .ipop .ib button{background:#e3e6ea;color:#111;border-color:#aaa}
+.k .body{overflow:hidden}.k .ln{font-size:10.5px;line-height:1.15;white-space:pre-wrap;padding:0 3px}.k .ln .pf{font-weight:900}.k .ln .tx{outline:none;caret-color:#fff}
+body:not(.dark) .k .ln .tx{caret-color:#000}
+.pop .rm{float:right;padding:0 6px!important;margin:0!important;font-size:11px!important}
+.pop .addc{margin-top:8px;padding-top:6px;border-top:1px dashed #666;font-size:12px}.pop .addc span{margin-right:6px;color:#9ad}.pop .addc label{display:inline-block;margin:0 6px 0 0;color:inherit;font-size:12px}
+.pop .addc button{padding:2px 8px;font-size:12px}.pop{width:280px}
+.vr b{width:70px!important;font-size:12px!important}
+.vr.sh{margin-left:0}.vr b.kl{width:128px!important;flex:none;display:flex;align-items:center;gap:5px;padding-top:3px;font-size:14px!important;word-break:normal!important}
+.dp .chip{padding:1px 8px;margin:0;font-size:10px;border-radius:999px;border:1px solid #0bd;background:#12333b;color:#0ff;cursor:pointer;font-weight:bold;white-space:nowrap}
+.vr select{font-weight:bold}
+#catlist .cr{display:flex;align-items:center;gap:8px;margin:3px 0}#catlist .cr input{width:34px;height:24px;padding:0;border:1px solid #666;background:none;cursor:pointer}
+#catlist .cn{flex:1;font-weight:bold;font-size:14px}#catlist .cr button{padding:2px 8px;margin:0}
+.addcat{display:flex;gap:6px;align-items:center;margin:8px 0}.addcat input[type=text],#cname{flex:1;min-width:0;background:#2b2d31;color:#fff;border:1px solid #666;border-radius:5px;padding:6px}.addcat input[type=color]{width:38px;height:30px;padding:0;border:1px solid #666;background:none}
+.sec{margin-bottom:8px;border:1px solid #3a3d44;border-radius:8px}.sec .sh{border-radius:7px}.sb h4{margin:10px 0 4px;font-size:12px;color:#9ad;text-transform:uppercase}.sh{display:flex;justify-content:space-between;align-items:center;padding:8px 10px;background:#2b2d31;cursor:pointer;font-weight:bold;font-size:13px;color:#9ad;user-select:none;text-transform:uppercase;letter-spacing:.04em}
+.sh .chev{transition:transform .2s}.sec.closed .chev{transform:rotate(-90deg)}.sec.closed .sb{display:none}.sec .sb{padding:8px 10px}
+#d-games{overflow:hidden;padding-bottom:10px}#d-games.on{display:flex;flex-direction:column}#gscroll{flex:1;min-height:0;overflow-y:auto}#gdata{flex:none;padding-top:2px}#gdata hr{border:0;border-top:2px solid #555;margin:6px 0 8px}
+.impop{position:fixed;left:14px;bottom:150px;width:390px;z-index:50;background:#1f2023;color:#eee;border:2px solid #0ff;border-radius:10px;padding:12px;box-shadow:0 8px 24px rgba(0,0,0,.6)}
+.impop .ih2{font-weight:bold;color:#0ff;margin-bottom:8px;font-size:15px}.impop label{font-size:12px;color:#9ad;display:block;margin-bottom:3px}
+.impop input{width:100%;box-sizing:border-box;background:#2b2d31;color:#fff;border:1px solid #666;border-radius:5px;padding:7px;font-size:14px}#ihint{font-size:12px;color:#aaa;margin:6px 0}
+.impop .iact button{background:#3a3d44;color:#fff;border:1px solid #666;border-radius:6px;padding:7px 12px;cursor:pointer;margin-right:6px}.impop .iact button:disabled{opacity:.4;cursor:not-allowed}
+.pill .px2{margin-left:8px;opacity:.6;font-size:12px}.pill .px2:hover{opacity:1;color:#f55}
+.k{cursor:pointer}
+#layers{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.dp #layers button{padding:5px 12px;margin:0;border-radius:999px;font-size:12px;font-weight:bold}.dp #layers button.on{background:#0ff;color:#111;border-color:#0ff}#layers small{opacity:.7;margin-left:3px}
+.bctl{display:flex;gap:16px;align-items:center;font-size:13px;margin:4px 0 8px}.bctl select{background:#2b2d31;color:#fff;border:1px solid #666;border-radius:5px;padding:3px}
+.bt{border-collapse:collapse;width:100%;table-layout:fixed;font-size:12px}.bt th{position:sticky;top:-14px;background:#2b2d31;color:#9ad;padding:5px;text-align:left;z-index:2;border-bottom:2px solid #555}
+.bt th.hk{width:84px}.bt th.hc{width:100px}.bt td{padding:2px;border-bottom:1px solid #333;vertical-align:top}
+.bt td.kc{border-left:5px solid var(--c);font-weight:bold;font-size:14px;color:#fff;padding:5px 4px 2px 6px;word-break:break-word}.bt td.kc small{color:#0ff;margin-left:5px;font-size:13px}
+.cw{display:flex;gap:3px;align-items:flex-start}.cp{color:#0ff;font-weight:bold;flex:none;padding-top:3px}
+.bt textarea{width:100%;box-sizing:border-box;background:#2b2d31;color:#fff;border:1px solid #444;border-radius:4px;font:12px Calibri,Arial;padding:3px;resize:none;min-height:24px;field-sizing:content}.bt textarea:focus{border-color:#0ff;outline:none}
+.bt select{width:100%;background:#2b2d31;border:1px solid #555;border-radius:4px;font-size:11px;font-weight:bold;padding:2px}
+.bt tr.gh td{background:#2b2d31;cursor:pointer;font-weight:bold;padding:6px 8px;color:#9ad;text-transform:uppercase;font-size:12px;border-bottom:1px solid #555}
+.gh .gc{display:inline-block;transition:transform .2s;margin-right:6px}.gh.closed .gc{transform:rotate(-90deg)}.gh small{margin-left:8px;color:#888}
+.mhint{font-size:11px;color:#9ad;flex-basis:100%}#mtool{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px;font-size:13px}#mtool select,#mtool input{background:#2b2d31;color:#fff;border:1px solid #666;border-radius:5px;padding:4px}
+.bt td.kc button{float:right;background:none;border:0;color:#888;cursor:pointer;padding:0 4px;margin:0;font-size:12px}.bt td.kc button:hover{color:#f55}
+
+.note{white-space:pre-wrap;outline:none;cursor:text;word-break:break-word}
+.bt tr.ghost td{background:#1c1d20;color:#888;font-size:11px;font-style:italic;padding:4px 8px;border-bottom:1px dashed #444}.bt .undo{background:none;border:0;color:#0ff;cursor:pointer;text-decoration:underline;font-size:11px;padding:0 4px}
+.mn{font-size:calc(13px*var(--mfs,1));line-height:1.55}.mn ul,.mn ol{margin:4px 0 4px 18px;padding:0}.mn li{margin:5px 0}.mn b{color:#0ff}
+.mn h3{margin:20px 0 6px;font-size:calc(16px*var(--mfs,1));color:#0ff;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #444;padding-bottom:3px;scroll-margin-top:6px}
+.topl{font-size:11px;color:#9ad;cursor:pointer;text-decoration:underline;font-weight:normal}
+#d-manual{padding:0;overflow:hidden}#d-manual.on{display:flex;flex-direction:column}
+#mbar{flex:none;display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid #444;background:#1f2023}
+#mq{flex:0 1 300px;min-width:80px;background:#2b2d31;color:#fff;border:2px solid #0ff;border-radius:6px;padding:7px 10px;font-size:15px}#mcount{font-size:12px;color:#9ad;min-width:60px;white-space:nowrap}#mfsg{margin-left:auto;display:flex;align-items:center;gap:6px;flex:none}
+#mbar button{background:#3a3d44;color:#fff;border:1px solid #666;border-radius:6px;padding:5px 10px;cursor:pointer;margin:0}
+#mscroll{flex:1;min-height:0;overflow-y:auto;padding:12px 16px}
+#mtoc{border:1px solid #444;border-radius:8px;padding:8px 12px;margin-bottom:6px;font-size:calc(13px*var(--mfs,1))}#mfs{font-size:12px;color:#9ad;cursor:pointer;min-width:42px;text-align:center;user-select:none}#mbar button.fz{font-weight:bold}#mtoc .mth{font-weight:bold;color:#9ad;text-transform:uppercase;font-size:12px;margin-bottom:4px}
+#mtoc a{display:block;padding:3px 0;color:#9ad;cursor:pointer}#mtoc a:hover{text-decoration:underline;color:#0ff}
+.mn mark{background:#665c00;color:#fff;border-radius:2px}.mn mark.cur{background:#ff0;color:#000;outline:2px solid #f90}
+#dresize{position:absolute;top:0;right:-5px;width:10px;height:100%;cursor:ew-resize;z-index:5}#dresize:hover,body.dragging #dresize{background:rgba(0,255,255,.35)}
+body.dragging #drawer,body.dragging #dbtn{transition:none}body.dragging{user-select:none}
+body:not(.dark) .pop{border-color:#0a6a8a}body:not(.dark) .pop .pk{color:#0a6a8a}body:not(.dark) .pop .addc span{color:#2a5d9f}
+body:not(.dark) .cp{color:#0a6a8a}#drawer .cp{color:#0ff}
+body:not(.dark) .info{border-color:#0a6a8a;color:#0a6a8a}body:not(.dark) .info:hover{background:#0a6a8a;color:#fff}
+#drawer .info{border-color:#0bd;color:#0bd}#drawer .info:hover{background:#0bd;color:#111}
+
+#drawer.dl{background:#f4f5f7;color:#1b1b1b;box-shadow:4px 0 16px rgba(0,0,0,.25)}
+#drawer.dl #dtabs span{background:#e3e6ea;color:#222}#drawer.dl #dtabs span.on{background:#f4f5f7;border-bottom-color:#0a6a8a}
+#dtheme{flex:none;width:46px;border:0;background:#2b2d31;color:#fff;font-size:18px;cursor:pointer;padding:0}#dtheme:hover{filter:brightness(1.2)}#drawer.dl #dtheme{background:#e3e6ea;color:#222}
+#drawer.dl .dp h3,#drawer.dl #vnote,#drawer.dl #brd,#drawer.dl #pinfo,#drawer.dl .mhint,#drawer.dl .sb h4,#drawer.dl .sh,#drawer.dl .pop label,#drawer.dl .impop label{color:#2a5d9f}
+#drawer.dl .dp label.r:hover{background:#e6e9ee}
+#drawer.dl .dp button{background:#e3e6ea;color:#111;border-color:#aaa}
+#drawer.dl #stabs div{background:#e3e6ea;border-color:#aaa;color:#222}#drawer.dl #stabs div.on{background:#0a6a8a;color:#fff;border-color:#0a6a8a}
+#drawer.dl .vr b{color:#111}#drawer.dl .vr.sh b{color:#0a6a8a}
+#drawer.dl .vr textarea,#drawer.dl .vr select,#drawer.dl .bt textarea,#drawer.dl .bt select,#drawer.dl .bctl select,#drawer.dl #mtool select,#drawer.dl #mtool input,#drawer.dl .addcat input[type=text],#drawer.dl #cname{background:#fff;color:#111;border-color:#aaa}
+#drawer.dl .bt textarea:focus{border-color:#0a6a8a}
+#drawer.dl .pill{background:#e3e6ea;border-color:#aaa;color:#111}#drawer.dl .pill:hover{border-color:#0a6a8a}#drawer.dl .pill.on{background:#0a6a8a;color:#fff;border-color:#0a6a8a}
+#drawer.dl .info{border-color:#0a6a8a;color:#0a6a8a}#drawer.dl .info:hover{background:#0a6a8a;color:#fff}
+#drawer.dl .cp,#drawer.dl .bt td.kc small,#drawer.dl .bt .undo{color:#0a6a8a}
+#drawer.dl .dp .chip{background:#d9eef3;color:#0a6a8a;border-color:#0a6a8a}
+#drawer.dl #catlist .cr input,#drawer.dl .addcat input[type=color]{border-color:#aaa}
+#drawer.dl .sec{border-color:#c5c9d0}#drawer.dl .sh,#drawer.dl .bt th,#drawer.dl .bt tr.gh td{background:#e3e6ea}
+#drawer.dl #d-games hr{border-top-color:#aaa}
+#drawer.dl #layers button.on,#drawer.dl .dp #layers button.on{background:#0a6a8a;color:#fff;border-color:#0a6a8a}
+#drawer.dl .bt th{color:#2a5d9f;border-bottom-color:#aaa}#drawer.dl .bt td{border-bottom-color:#d3d6dc}#drawer.dl .bt td.kc{color:#111}#drawer.dl .bt tr.gh td{color:#2a5d9f;border-bottom-color:#c5c9d0}#drawer.dl .gh small{color:#777}
+#drawer.dl .bt tr.ghost td{background:#e9ebef;color:#666;border-bottom-color:#aaa}
+#drawer.dl .dual .trk{background:#bbb}#drawer.dl .dual .fill{background:linear-gradient(90deg,#bbb,#0a6a8a)}#drawer.dl .dual input::-webkit-slider-thumb{background:#0a6a8a}#drawer.dl .dual input::-moz-range-thumb{background:#0a6a8a}
+#drawer.dl .mn b,#drawer.dl .mn h3{color:#0a6a8a}#drawer.dl .mn h3{border-bottom-color:#bbb}#drawer.dl .topl,#drawer.dl #mtoc a,#drawer.dl #mtoc .mth,#drawer.dl #mcount,#drawer.dl #mfs{color:#2a5d9f}#drawer.dl #mtoc a:hover{color:#0a6a8a}
+#drawer.dl #mtoc{border-color:#c5c9d0}#drawer.dl #mbar{background:#f4f5f7;border-bottom-color:#c5c9d0}
+#drawer.dl #mq{background:#fff;color:#111;border-color:#0a6a8a}#drawer.dl #mbar button{background:#e3e6ea;color:#111;border-color:#aaa}
+#drawer.dl .mn mark{background:#ffe38a;color:#000}#drawer.dl .mn mark.cur{background:#ff0;color:#000}
+#medbar{flex:none;display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:6px 14px;border-bottom:1px solid #444;background:#1f2023}#medtools{display:none;gap:6px;flex-wrap:wrap;align-items:center}
+#medbar button{background:#3a3d44;color:#fff;border:1px solid #666;border-radius:6px;padding:5px 10px;cursor:pointer;margin:0}
+.mn.editing{outline:1px dashed #0bd;outline-offset:4px;border-radius:4px;min-height:80px;cursor:text}.mn.editing:focus{outline:1px solid #0bd}
+#drawer.dl #medbar{background:#f4f5f7;border-bottom-color:#c5c9d0}#drawer.dl #medbar button{background:#e3e6ea;color:#111;border-color:#aaa}#drawer.dl .mn.editing,#drawer.dl .mn.editing:focus{outline-color:#0a6a8a}
+.bctl{flex-wrap:wrap}.bctl .gbtns{margin-left:auto}.dp .gbtns button{padding:4px 10px;margin:0 0 0 4px;font-size:12px}
+#dbtn::after{content:'Click for options';position:absolute;left:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#1f2023;color:#fff;border:1px solid #0bd;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:bold;box-shadow:0 4px 12px rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .15s}
+#dbtn:hover::after{opacity:1;transition-delay:.2s}body.open #dbtn::after{display:none}
+body:not(.dark) #dbtn::after{background:#fff;color:#111;border-color:#0a6a8a}
+#drawer .ihdr.ctlh,.ihdr.ctlh{justify-content:space-between;align-items:center}.dp .ihdr button{margin:0;padding:5px 12px;font-size:13px;font-weight:bold}
+#tourblock{position:fixed;inset:0;z-index:9000;background:transparent}#tourblock.dim{background:rgba(0,0,0,.75)}
+#tourhl{position:fixed;z-index:9001;border:2px solid #0ff;border-radius:10px;box-shadow:0 0 0 9999px rgba(0,0,0,.75),0 0 18px #0ff;pointer-events:none;transition:all .25s}
+.tourcard{position:fixed;z-index:9002;width:340px;max-width:calc(100vw - 20px);box-sizing:border-box;background:#1f2023;color:#eee;border:2px solid #0bd;border-radius:12px;padding:14px 16px;box-shadow:0 10px 30px rgba(0,0,0,.7);font-size:14px;line-height:1.5}
+.tourcard .tc{font-size:11px;color:#9ad;text-transform:uppercase;letter-spacing:.05em}.tourcard h4{margin:2px 0 6px;font-size:17px;color:#0ff}.tourcard b{color:#0ff}
+.tourcard .tb{display:flex;gap:6px;margin-top:12px;align-items:center}.tourcard .tb .sp{flex:1}
+.tourcard button{background:#3a3d44;color:#fff;border:1px solid #666;border-radius:6px;padding:6px 12px;cursor:pointer;font-size:13px}.tourcard button.pri{background:#0bd;color:#111;border-color:#0bd;font-weight:bold}.tourcard button.skip{background:none;border:0;color:#9ad;text-decoration:underline;padding:6px 4px}.tourcard button:disabled{opacity:.4;cursor:default}
+#impop,#dlgdel{left:50%;top:50%;bottom:auto;transform:translate(-50%,-50%);max-height:80vh;overflow:auto}
+#dropz{border:2px dashed #0bd;border-radius:10px;padding:22px 10px;text-align:center;cursor:pointer;color:#ddd;margin-bottom:8px}#impop.over #dropz,#dropz:hover{background:#12333b}
+#ifound{margin:8px 0;font-size:13px}#ifound .grow{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:13px;color:#eee}#ifound .gnote{font-size:12px;color:#9ad;margin-bottom:4px}
+#dlgdel select{width:100%;box-sizing:border-box;background:#2b2d31;color:#fff;border:1px solid #666;border-radius:5px;padding:7px;font-size:14px}#delhint{font-size:12px;color:#aaa;margin:8px 0}
+.dp .pill{position:relative}.dp .pill .px2{display:none;position:absolute;top:-7px;right:-7px;margin:0;width:20px;height:20px;line-height:20px;border-radius:50%;background:#c33;color:#fff;font-size:11px;text-align:center;opacity:1}
+.dp .pill:hover .px2{display:block}.dp .pill .px2:hover{background:#f33;color:#fff}
+
+.mn h1,.mn h2,.mn h3{margin:20px 0 6px;color:#0ff;display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid #444;padding-bottom:3px;scroll-margin-top:6px}
+.mn h1{font-size:calc(21px*var(--mfs,1))}.mn h2{font-size:calc(16px*var(--mfs,1))}.mn h3{font-size:calc(14px*var(--mfs,1))}
+.mn p{margin:6px 0}.mn hr{border:0;border-top:1px solid #555;margin:14px 0}.mn code{background:#12151a;border-radius:4px;padding:1px 5px;font-family:monospace;font-size:.92em}.mn pre{background:#12151a;border-radius:6px;padding:8px 10px;overflow:auto}.mn pre code{background:none;padding:0}.mn a:not(.topl){color:#6cf}
+#mdedit{display:none;width:100%;box-sizing:border-box;min-height:300px;resize:none;overflow:hidden;background:#2b2d31;color:#eee;border:1px solid #0bd;border-radius:6px;padding:10px;font-family:monospace;font-size:calc(13px*var(--mfs,1));line-height:1.5;tab-size:4}
+#mdhint{display:none;flex-basis:100%;font-size:12px;color:#9ad;line-height:1.5}#mdhint b{color:#0ff}
+#drawer.dl #mdedit{background:#fff;color:#111;border-color:#0a6a8a}#drawer.dl #mdhint{color:#2a5d9f}#drawer.dl #mdhint b{color:#0a6a8a}#drawer.dl .mn code,#drawer.dl .mn pre{background:#e3e6ea}#drawer.dl .mn a:not(.topl){color:#0a6a8a}#drawer.dl .mn hr{border-top-color:#bbb}
+#drawer.dl .mn h1,#drawer.dl .mn h2{color:#0a6a8a;border-bottom-color:#bbb}
+.csw{display:inline-block;width:34px;height:24px;border:1px solid #888;border-radius:5px;padding:0;margin:0;cursor:pointer;flex:none}.dp .csw{padding:0;margin:0;width:34px;height:24px}.addcat .csw{width:38px;height:30px}#drawer.dl .csw{border-color:#aaa}
+.cpick{position:fixed;z-index:60;width:244px;box-sizing:border-box;background:#1f2023;color:#eee;border:2px solid #0bd;border-radius:10px;padding:10px;box-shadow:0 8px 24px rgba(0,0,0,.6);font-size:13px}
+.cpsv{position:relative;width:100%;height:140px;border-radius:6px;cursor:crosshair;touch-action:none}.cpk{position:absolute;width:14px;height:14px;margin:-7px 0 0 -7px;border:2px solid #fff;border-radius:50%;box-shadow:0 0 3px #000;pointer-events:none}
+.cphue{display:block;width:100%;margin:12px 0 6px;height:12px;-webkit-appearance:none;appearance:none;border-radius:6px;background:linear-gradient(90deg,#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);outline:none}
+.cphue::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid #333;cursor:pointer}.cphue::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #333;cursor:pointer}
+.cprow{display:flex;gap:8px;align-items:center;margin-top:8px}.cpprev{width:34px;height:28px;border-radius:5px;border:1px solid #666;flex:none}
+.cphex{flex:1;min-width:0;background:#2b2d31;color:#fff;border:1px solid #666;border-radius:5px;padding:5px 8px;font:14px monospace}
+.cpsws{display:grid;grid-template-columns:repeat(6,1fr);gap:5px;margin-top:8px}.cpsw{height:24px;border:1px solid #666;border-radius:4px;padding:0;cursor:pointer;margin:0}.cpsw:hover{border-color:#fff}
+.cpdone{margin-left:auto;background:#0bd;color:#111;border:0;border-radius:6px;padding:6px 14px;cursor:pointer;font-weight:bold}
+
+#rbtn{position:fixed;right:0;top:90px;z-index:30;width:38px;height:44px;border:0;border-radius:10px 0 0 10px;background:#2b2d31;color:#fff;cursor:pointer;transition:right .25s;box-shadow:-2px 2px 8px rgba(0,0,0,.4);display:flex;align-items:center;justify-content:center;padding:0;font-size:20px}
+body.ropen #rbtn{right:var(--rw)}
+#rbtn::after{content:'Mouse view';position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);white-space:nowrap;background:#1f2023;color:#fff;border:1px solid #0bd;border-radius:6px;padding:5px 10px;font-size:13px;font-weight:bold;opacity:0;pointer-events:none;transition:opacity .15s}
+#rbtn:hover::after{opacity:1;transition-delay:.2s}body.ropen #rbtn::after{display:none}body:not(.dark) #rbtn::after{background:#fff;color:#111;border-color:#0a6a8a}
+#rdrawer{--ra-bg:#1f2023;--ra-tx:#eee;--ra-sub:#9ad;--ra-body:#2b2d31;--ra-btn:#3a3d44;--ra-top:#3a3d44;--ra-line:#666;--ra-card:#26282c;--ra-in:#2b2d31;--ra-dot:#0bd;--ra-dotx:#111;--ra-ln:rgba(0,187,221,.75);
+ position:fixed;right:calc(-1*var(--rw) - 20px);top:0;bottom:0;width:var(--rw);z-index:20;background:var(--ra-bg);color:var(--ra-tx);transition:right .25s;box-shadow:-4px 0 16px rgba(0,0,0,.5);display:flex;flex-direction:column}
+body.ropen #rdrawer{right:0}
+#rdrawer.rlt{--ra-bg:#f4f5f7;--ra-tx:#1b1b1b;--ra-sub:#2a5d9f;--ra-body:#e3e6ea;--ra-btn:#fff;--ra-top:#f7f8fa;--ra-line:#8c929c;--ra-card:#fff;--ra-in:#f2f4f7;--ra-dot:#0a6a8a;--ra-dotx:#fff;--ra-ln:rgba(10,106,138,.8);box-shadow:-4px 0 16px rgba(0,0,0,.25)}
+#rhead{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px 64px 6px 14px}.rtt{font-weight:bold;font-size:16px;color:var(--ra-sub)}
+#rtheme{background:var(--ra-body);color:var(--ra-tx);border:1px solid var(--ra-line);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:16px;line-height:1}
+#rnote{flex:none;margin:0 14px 8px;padding:8px 10px;border:1px dashed var(--ra-line);border-radius:8px;font-size:12px;line-height:1.45;color:var(--ra-sub)}#rnote b{color:var(--ra-dot)}
+#rlay{flex:none;display:flex;flex-wrap:wrap;gap:4px;padding:0 14px}#rlay button{background:var(--ra-body);color:var(--ra-tx);border:1px solid var(--ra-line);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:bold;cursor:pointer}#rlay button.on{background:var(--ra-dot);color:var(--ra-dotx);border-color:var(--ra-dot)}
+#rhold{flex:none;font-size:11px;color:var(--ra-sub);padding:4px 14px 6px}
+#rbody{flex:1;min-height:0;overflow-y:auto;padding:0 14px 14px}#rview{width:100%}#rcanvas{position:relative;width:100%}
+#rcanvas svg{position:absolute;overflow:visible}#rcanvas .rb{fill:var(--ra-body);stroke:var(--ra-line);stroke-width:2}#rcanvas .rbt{fill:var(--ra-btn);stroke:var(--ra-line);stroke-width:1.5}#rcanvas .rso{fill:var(--ra-top);stroke:var(--ra-line);stroke-width:5}#rcanvas .rsw{fill:var(--ra-top);stroke:var(--ra-top);stroke-width:1.6}#rcanvas .rsm{fill:none;stroke:var(--ra-line);stroke-width:1.5}
+#rcanvas .rcap{position:absolute;font-size:11px;font-weight:bold;letter-spacing:.05em;text-transform:uppercase;color:var(--ra-sub);text-align:center}
+#rov{z-index:2;pointer-events:none}#rov .ln{stroke:var(--ra-ln);stroke-width:1.5;fill:none}#rov .dt{pointer-events:auto;cursor:pointer}#rov .dt circle{fill:var(--ra-dot);stroke:var(--ra-bg);stroke-width:1.5}#rov .dt text{fill:var(--ra-dotx);font:bold 10px Calibri,Arial;text-anchor:middle;dominant-baseline:central;pointer-events:none}
+#rov .hov circle{stroke:var(--ra-tx);stroke-width:2.5}#rov .ln.hov{stroke-width:3;stroke:var(--ra-dot)}
+.rl{position:absolute;z-index:3;box-sizing:border-box;background:var(--ra-card);border:1px solid var(--ra-line);border-radius:8px;padding:4px 6px}.rl.hov,.rl:focus-within{border-color:var(--ra-dot)}
+.rlh{display:flex;gap:5px;align-items:center;font-size:12px;font-weight:bold;color:var(--ra-tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:default}.rlh .rnm{overflow:hidden;text-overflow:ellipsis}
+.rn{flex:none;width:18px;height:18px;border-radius:50%;background:var(--ra-dot);color:var(--ra-dotx);text-align:center;line-height:18px;font-size:11px}
+.rl textarea{width:100%;box-sizing:border-box;background:var(--ra-in);color:var(--ra-tx);border:1px solid var(--ra-line);border-radius:5px;font:12px Calibri,Arial;padding:3px;resize:none;margin-top:3px;min-height:22px;display:block}.rl textarea:focus{border-color:var(--ra-dot);outline:none}
+#rresize{position:absolute;top:0;left:-5px;width:10px;height:100%;cursor:ew-resize;z-index:5}#rresize:hover,body.dragging #rresize{background:rgba(0,255,255,.35)}
+body.dragging #rdrawer,body.dragging #rbtn{transition:none}
+@media print{#rbtn,#rdrawer{display:none}}
+#rdrawer{--ra-g1:#4a4d54;--ra-g2:#17181b;--ra-panel:#0e0f11;--ra-pbtn:#2b2d32;--ra-dotf:#fff}
+#rdrawer.rlt{--ra-g1:#f7f8fa;--ra-g2:#bfc5ce;--ra-panel:#8f97a3;--ra-pbtn:#e9ecf0;--ra-dotf:#1b1b1b}
+#rcanvas .rb2{fill:url(#rgG);stroke:var(--ra-line);stroke-width:2}#rcanvas .rcable{fill:none;stroke:var(--ra-line);stroke-width:3;stroke-linecap:round}
+#rcanvas .rpl{fill:var(--ra-panel);stroke:var(--ra-line);stroke-width:1}#rcanvas .rpb{fill:var(--ra-pbtn);stroke:var(--ra-line);stroke-width:.8}
+#rov .dt circle{fill:var(--ra-dotf)}#rov .ln{stroke-width:1}#rov .lnd{fill:var(--ra-ln)}
+#rdrawer{--ra-ln:rgba(190,195,203,.6)}#rdrawer.rlt{--ra-ln:rgba(60,64,72,.65)}
+#rviews{flex:none;display:flex;gap:6px;padding:0 14px 8px}#rviews button{background:transparent;color:var(--ra-tx);border:2px solid var(--ra-tx);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:bold;letter-spacing:.03em;text-transform:uppercase;cursor:pointer}#rviews button.on{background:var(--ra-tx);color:var(--ra-bg)}
+#rtools{flex:none;display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:0 14px 8px;font-size:13px}#rtools label{display:flex;gap:6px;align-items:center;color:var(--ra-sub);font-weight:bold}
+#rtools select{background:var(--ra-in);color:var(--ra-tx);border:1px solid var(--ra-line);border-radius:5px;padding:4px 6px;max-width:260px}
+#rtools button{background:var(--ra-body);color:var(--ra-tx);border:1px solid var(--ra-line);border-radius:6px;padding:4px 10px;font-size:12px;font-weight:bold;cursor:pointer}#rtools button:hover{border-color:var(--ra-dot)}
+#rov .dt{cursor:grab;touch-action:none}#rov .dt.drag{cursor:grabbing}#rov .dt.drag circle{stroke:var(--ra-dot);stroke-width:3}
+#gtitle{margin-left:18px;font-size:22px;font-weight:bold;vertical-align:middle}
+@media print{#bar,#tabrow,#dbtn,#drawer,#theme{display:none}#main{margin-left:0}}</style></head><body>
+<button id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode">&#9728;&#65039;</button>
+<button id="dbtn" aria-label="Click for options">&#9776;</button>
+<div id="drawer"><div id="dtabs"><span class="on" data-d="ctl">Controls</span><span data-d="vals">Bindings</span><span data-d="games">Games</span><span data-d="manual">Manual</span><button id="dtheme" type="button"></button></div>
+<div class="dp on" id="d-ctl"><div class="ihdr ctlh"><button id="tourbtn" type="button" title="Walk through the app again">&#9654; Tutorial</button><span class="info" data-info="ctl" title="Help">i</span></div><div class="sec" data-sec="led"><div class="sh"><span>Keyboard LED</span><span class="chev">&#9662;</span></div><div class="sb"><div id="modes"></div><h4>Speed</h4><input type="range" id="spd" min="0.2" max="3" step="0.1" value="1"><h4>Darkest / brightest level</h4><div class="dual"><div class="trk"></div><div class="fill" id="fill"></div><input type="range" id="lo" min="20" max="90" step="1"><input type="range" id="hi" min="20" max="90" step="1"></div><div id="brd"></div></div></div><div class="sec" data-sec="leg"><div class="sh"><span>Legend categories</span><span class="chev">&#9662;</span></div><div class="sb"><div id="catlist"></div><div class="addcat"><input id="cname" placeholder="New category name"><button type="button" class="csw" id="ccol" aria-label="Pick color"></button><button id="cadd">+ Add</button></div><button id="lrst">Reset legend</button></div></div></div>
+<div class="dp" id="d-vals"><div class="ihdr"><span class="info" data-info="vals" title="Help">i</span></div><div id="stabs"></div><input id="vq" placeholder="Filter keys / actions..." style="width:100%;box-sizing:border-box;font-size:16px;padding:7px 10px;margin-bottom:8px;background:#2b2d31;color:#fff;border:2px solid #0ff;border-radius:6px"><div id="vnote"></div><div id="layers"></div><div class="bctl"><label>Group by <select id="gby"><option value="type">Key type</option><option value="cat">Legend category</option><option value="none">None</option></select></label><label><input type="checkbox" id="unb" checked> Show unbound keys</label><span class="gbtns"><button id="gcall" title="Collapse every group">Collapse all</button><button id="gxall" title="Expand every group">Expand all</button></span></div><div class="sec" data-sec="bkb"><div class="sh"><span>Keyboard bindings</span><span class="chev">&#9662;</span></div><div class="sb"><div id="vlist"></div></div></div><div class="sec" data-sec="bms"><div class="sh"><span>Mouse bindings</span><span class="chev">&#9662;</span></div><div class="sb"><div id="mtool"></div><div id="mlist"></div></div></div></div>
+<div class="dp" id="d-games"><div class="ihdr"><span class="info" data-info="games" title="Help">i</span></div><div id="gscroll"><h3 style="margin-top:4px">Games</h3><div id="pills"></div><div id="pinfo"></div></div><div id="gdata"><hr><h3 style="margin-top:4px">Data</h3><div><button id="exp">Export Settings (JSON)</button><button id="imp">Import Settings (JSON)</button><input type="file" id="impf" accept=".json,application/json" style="display:none"><button id="addb">Add New Game (JSON)</button><input type="file" id="addf" accept=".json,application/json" style="display:none"><button id="delb">Delete Game&hellip;</button><button id="rsth" style="display:none">Restore Removed Games</button><button id="rstg">Reset this game</button><button id="rst">Reset all edits</button></div></div></div>
+<div class="dp" id="d-manual"><div id="mbar"><input id="mq" placeholder="Search the manual (Enter = next match)"><button id="mprev" title="Previous match">&#9650;</button><button id="mnext" title="Next match">&#9660;</button><span id="mcount"></span><span id="mfsg"><button id="mfsm" class="fz" title="Smaller text">A&minus;</button><span id="mfs" title="Click to reset text size">140%</span><button id="mfsp" class="fz" title="Larger text">A+</button></span></div><div id="medbar"><button id="medit" title="Edit this manual">&#9998; Edit</button><span id="medtools"><button id="mb" title="Bold"><b>B</b></button><button id="mi" title="Italic"><i>I</i></button><button id="mh1" title="Heading 1">H1</button><button id="mh2" title="Heading 2">H2</button><button id="mul" title="Bulleted list">&bull; List</button><button id="mol" title="Numbered list">1. List</button><button id="mnsec" title="Add a section at the end">+ Section</button><button id="mrst" title="Restore the original manual">Reset manual</button></span><div id="mdhint">Markdown: <b>#</b> Heading 1, <b>##</b> Heading 2, <b>###</b> Heading 3, <b>**bold**</b>, <b>*italic*</b>, <b>- </b>bullet, <b>1. </b>numbered, <b>[text](https://...)</b> link, <b>---</b> divider. HTML is shown as plain text.</div></div><div id="mscroll"><div id="mtoc"><div class="mth">Contents</div><a data-go="m1">1. Quick start</a><a data-go="m2">2. Reading the keyboard</a><a data-go="m3">3. Editing a key</a><a data-go="m4">4. Tabs (game modes)</a><a data-go="m5">5. Games, saving and sharing</a><a data-go="m6">6. Bindings tab (table view)</a><a data-go="m7">7. Mouse bindings</a><a data-go="m8">8. Notes under the keyboard</a><a data-go="m9">9. Controls tab</a><a data-go="m10">10. Display tips</a><a data-go="m11">11. Troubleshooting</a></div><div class="mn" id="mncontent"><h3 id="m1"><span>1. Quick start</span><a class="topl" data-go="top">Top</a></h3><ol><li>Press the <b>&#9776;</b> button on the left edge to open the drawer. Hover over it to see "Click for options". Click outside the drawer to close it, and drag its right edge to make it wider or narrower.</li>
+<li>Open the <b>Games</b> tab and press a game's pill, such as <b>X4 Default</b>. Its bindings and tabs load onto the keyboard.</li>
+<li>Click any key on the keyboard to see or change its bindings in a popover.</li>
+<li>Hold <b>Shift</b>, <b>Ctrl</b> or <b>Alt</b> to see what each key does with that modifier.</li>
+<li>Use the search box above the keyboard to find a key by name or action.</li>
+<li>On your first visit the app offers a short tutorial. You can replay it any time with <b>&#9654; Tutorial</b> at the top of the Controls tab.</li></ol>
+<h3 id="m2"><span>2. Reading the keyboard</span><a class="topl" data-go="top">Top</a></h3><ul><li>Each key shows its label on top and its bindings below. A key's bottom border and its text are colored by its <b>legend category</b>. The legend is under the keyboard.</li>
+<li>Prefixes mark modifier combos: <b>SH:</b> Shift, <b>CTR:</b> Ctrl, <b>ALT:</b> Alt, for example <b>CTR+SH:</b>. On keys with a Shift symbol, such as 9, the Shift line starts with the symbol, like (.</li>
+<li><b>Nothing held:</b> only the plain binding is in color. Combo lines are gray.</li>
+<li><b>Modifier held:</b> the matching line lights up in its legend color and moves to the top of the key. The plain binding turns gray. Hold two or three modifiers to see those combos.</li>
+<li>Holding Shift also changes letters to capitals and number or punctuation keys to their alternate symbol.</li>
+<li>The text under the keyboard is a note for the current tab. See section 10 to edit it.</li></ul>
+<h3 id="m3"><span>3. Editing a key</span><a class="topl" data-go="top">Top</a></h3><ol><li>Click the key. A popover opens next to it. The keys themselves are display-only.</li>
+<li>Type the binding in the box for the key. Keys with a Shift symbol have a second box for that symbol.</li>
+<li>To bind a combo such as Ctrl+Shift+E: in the popover's <b>Add combo</b> row tick Ctrl, Shift and/or Alt, then press <b>+ Add</b>. Type its binding in the new box. The &#10005; next to a combo removes it.</li>
+<li>The lock button (&#128275;/&#128274;) keeps the popover in view. An unlocked popover closes when you click elsewhere, press <b>Esc</b>, or click the same key again. A locked one stays until you press its &#10005;. Locked popovers can be dragged by their header.</li>
+<li>A key with no category gets the <b>Misc</b> category when you first give it a binding. Change the category in the Bindings tab.</li></ol>
+<h3 id="m4"><span>4. Tabs (game modes)</span><a class="topl" data-go="top">Top</a></h3><ul><li>The tabs above the keyboard are the modes for the current game, such as General, Walking and Menu for X4.</li>
+<li>Click a tab to switch. <b>Double-click</b> a tab to rename it. Press its &#10005; to remove it (a game always keeps at least one tab).</li>
+<li>Press <b>+ Tab</b> to add a tab. You choose whether it starts as a copy of the current tab or blank.</li>
+<li>Tabs wrap onto a new row after three. The Bindings tab in the drawer has matching subtabs.</li>
+<li>When you search, each tab shows how many keys match.</li></ul>
+<h3 id="m5"><span>5. Games</span><a class="topl" data-go="top">Top</a></h3><ul><li><b>Games tab:</b> each pill loads a game's bindings and tabs. The drawer closes after you choose. Each game keeps its own edits. The app includes X4 and nine other games, including Star Wars: X-Wing Alliance and Squadrons.</li>
+<li><b>Add New Game (JSON)</b> adds one game without touching anything else. Drag a file into the box or click it to choose one. A single-game file asks for a game name (a number is added if it is taken, such as "Elite Dangerous 2"). A settings file shows a list so you can pick which games to add. Any legend categories and mouse rows in the file are added too.</li>
+<li><b>Removing games:</b> hover over a game's pill and click the red &#10005;, or press <b>Delete Game&hellip;</b> and choose one from the list. Built-in games are only hidden, and <b>Restore Removed Games</b> brings them back with their default bindings. Imported games are deleted for good. You cannot remove the last game.</li>
+<li><b>Reset this game</b> restores the current game's default tabs and bindings. <b>Reset all edits</b> does this for every game. Neither one restores removed games.</li></ul>
+<h3 id="m6"><span>6. Saving, sharing and backups</span><a class="topl" data-go="top">Top</a></h3><ul><li>Everything is saved automatically in your browser on this device. Clearing browser data erases it, so export a backup.</li>
+<li><b>Export Settings (JSON)</b> downloads one file, <code>keymap-settings.json</code>, with everything you can edit: every game's bindings, tabs and notes, imported games, the list of removed games, mouse rows, legend categories and colors, LED settings, this manual, and view choices such as themes, drawer width, text size and collapsed sections.</li>
+<li><b>Import Settings (JSON)</b> loads a settings file. After you confirm, it replaces your current settings and the page reloads. It only accepts settings files; use Add New Game for a single game.</li>
+<li><b>Sharing:</b> send the settings file to someone. They can use Import Settings to copy your whole setup, or Add New Game to take only the games they want.</li>
+<li><b>Text only:</b> every editable field treats what you type, paste or import as plain text. The manual is written in Markdown, so any HTML typed into it is shown as plain text and never runs, and the page is blocked from loading outside content or sending data anywhere.</li></ul>
+<h3 id="m7"><span>7. Bindings tab (table view)</span><a class="topl" data-go="top">Top</a></h3><ul><li>Each key is a row and each modifier is a column. Type in a cell to set a binding. Clearing a combo cell removes the combo.</li>
+<li><b>Layer buttons</b> (All, None, Shift, Ctrl, Ctrl+Shift, Alt, More) choose the visible columns. The number on each button is how many bindings are set. <b>More</b> holds Shift+Alt, Ctrl+Alt and Ctrl+Shift+Alt.</li>
+<li><b>Group by</b> sorts rows by key type or by legend category. Click a group heading to collapse it, or use <b>Collapse all</b> / <b>Expand all</b> to change every group at once. <b>Show unbound keys</b> hides rows with nothing in the visible columns.</li>
+<li>The <b>Category</b> dropdown sets a key's color. The filter box narrows the rows. Right-click the filter or search box to clear it.</li>
+<li>The subtabs at the top switch between the game's tabs.</li></ul>
+<h3 id="m8"><span>8. Mouse bindings</span><a class="topl" data-go="top">Top</a></h3><ul><li>Open the <b>Mouse bindings</b> section on the Bindings tab.</li>
+<li>Pick your mouse from the <b>Mouse</b> dropdown. Presets are Standard, Logitech G604, Logitech G502 HERO and Razer Naga V2 Pro. Or choose <b>Custom</b> and type the number of <b>Extra buttons</b>.</li>
+<li><b>+ Add button</b> adds a row with a name you choose. <b>Double-click</b> a name to rename it.</li>
+<li>The &#10005; on a row removes it. The row turns into a gap with an <b>Undo</b> link, so the rows below don't move. The gap closes when you move the mouse away.</li>
+<li>Each row has the same modifier columns as the keys, so Shift+Middle button works.</li>
+<li>Your mouse layout is shared by every game and tab. Bindings of removed rows are kept.</li></ul>
+<h3 id="m9"><span>9. Mouse view (right drawer)</span><a class="topl" data-go="top">Top</a></h3><ul><li>Press the mouse button on the right edge to open the mouse drawer. Hover over it to see "Mouse view". It can stay open next to the left drawer, and clicking the page closes both.</li>
+<li>It shows two drawings together: the mouse from above for the left, right and wheel buttons, and the thumb side with its button panel. Buttons without a fixed spot on the drawing go in an <b>Other buttons</b> panel, so every button you define appears.</li>
+<li>Each button has a numbered dot and a callout box joined by a line. Hover over either to highlight both. <b>Click a callout to edit its binding</b>. The change shows in the Bindings tab at once, and the other way round.</li>
+<li>The buttons at the top choose the modifier layer to show and edit. Hold Shift, Ctrl or Alt to preview that layer; the layer stays fixed while you type in a callout.</li>
+<li><b>Mouse</b> menu at the top of the drawer chooses a preset or Custom, the same as the menu on the Bindings tab. <b>+ Add button</b> adds a new button, which first appears in the thumb panel or the Other buttons panel.</li>
+<li><b>Drag a dot</b> onto either drawing to move that button to where it really is, including from the thumb side to the top view or back. Drag it somewhere outside both drawings and it snaps back. <b>Reset positions</b> puts every button back at its default spot. Choosing a different mouse also resets positions.</li>
+<li>Double-click a button's name to rename it. To remove buttons, use <b>Mouse bindings</b> on the Bindings tab.</li>
+<li>The sun / moon button in the drawer's header sets its own theme. Drag the drawer's left edge to resize it. The width, theme and layer are remembered and saved by Export Settings.</li>
+<li>The drawings are stylized, not exact copies of each mouse, so button positions are approximate.</li></ul>
+<h3 id="m10"><span>10. Notes under the keyboard</span><a class="topl" data-go="top">Top</a></h3><ul><li>The text under the keyboard is editable. Click in it and type to add to it or replace it. It can be any length.</li>
+<li>Each tab has its own note, saved automatically.</li>
+<li>To restore the default text, delete everything in the note and click away.</li></ul>
+<h3 id="m11"><span>11. Controls tab</span><a class="topl" data-go="top">Top</a></h3><ul><li><b>&#9654; Tutorial</b> (top left) replays the guided tour.</li>
+<li><b>Keyboard LED:</b> choose a pattern. <b>RGB Off</b> is the default and colors the active bindings by legend category. The other four are animated rainbow patterns. Use <b>Speed</b> and the two <b>Darkest / brightest</b> handles to adjust them. The darkest level only affects Breathing.</li>
+<li><b>Legend categories:</b> the colored list is every category. Remove one with &#10005;, or type a name, pick a color and press <b>+ Add</b>. <b>Reset legend</b> restores the defaults.</li>
+<li><b>Color picker:</b> click a color swatch, or a legend block under the keyboard, to open it. Drag in the square for shade, use the slider for hue, type a hex code, or click a preset swatch. Changes apply live. Press <b>Done</b>, press <b>Esc</b> or click outside to close it.</li>
+<li>Keys in a removed category lose their color until you re-add the category.</li></ul>
+<h3 id="m12"><span>12. Display and themes</span><a class="topl" data-go="top">Top</a></h3><ul><li>The page opens in dark mode. The round button in the top right corner shows a sun while dark and a moon while light, and switches the page and keyboard between the two.</li>
+<li>The button at the right end of the drawer tabs does the same for the drawer only, so the two can differ.</li>
+<li>The round <b>i</b> icons open help popovers. They can be locked, like key popovers.</li>
+<li>Click a section title in the Controls and Bindings tabs to collapse or expand it. Your choices are remembered.</li>
+<li>Drag the right edge of the drawer to make it wider or narrower. The width is remembered.</li>
+<li>In this manual, use the contents list at the top or the search box. Press <b>Enter</b> to jump to the next match and <b>Shift+Enter</b> for the previous one. Every <b>Top</b> link returns to the contents.</li>
+<li><b>A&minus;</b> and <b>A+</b> change the manual's text size from 70% to 200%. It starts at 140%, and clicking the percentage resets it.</li></ul>
+<h3 id="m13"><span>13. Tutorial</span><a class="topl" data-go="top">Top</a></h3><ul><li>When the page loads, it asks whether you want the tutorial. Choose <b>Yes, show me</b> or <b>No thanks</b>.</li>
+<li>Tick <b>Remember my selection</b> to stop being asked after No, or to start the tour automatically each time after Yes. Without it you are asked again next time.</li>
+<li>Replay the tour any time with <b>&#9654; Tutorial</b> on the Controls tab. A remembered choice does not affect it.</li>
+<li>During the tour use <b>Next</b> and <b>Back</b>, or the arrow keys. <b>Esc</b> or <b>Skip</b> ends it. To change a remembered choice, clear this site's data in your browser.</li></ul>
+<h3 id="m14"><span>14. Editing this manual</span><a class="topl" data-go="top">Top</a></h3><ul><li>Press <b>&#9998; Edit</b> under the search bar to switch the manual to Markdown mode. Press <b>View</b> to switch back to the formatted view. Searching also returns you to the formatted view.</li>
+<li>Headings build the contents list: <code># Heading 1</code>, <code>## Heading 2</code> and <code>### Heading 3</code>. The list follows the order of the headings in the text.</li>
+<li>Use <code>**bold**</code>, <code>*italic*</code>, a line starting with <code>- </code> for bullets, <code>1. </code> for numbered items, <code>[text](https://example.com)</code> for web links and <code>---</code> for a divider. Backticks around text make code.</li>
+<li>The toolbar inserts the syntax for you. <b>+ Section</b> adds a new heading at the end.</li>
+<li>Changes save automatically and are included in <b>Export Settings</b>. <b>Reset manual</b> restores the original text.</li></ul>
+<h3 id="m15"><span>15. Troubleshooting</span><a class="topl" data-go="top">Top</a></h3><ul><li><b>My edits vanished:</b> browser data was cleared, or you are using a different browser or private window. Import an exported settings file to restore.</li>
+<li><b>A game is missing:</b> it was removed. Built-in games come back with <b>Restore Removed Games</b>. Imported games must be added again from their file.</li>
+<li><b>Import Settings says it is not a settings file:</b> the file holds a single game. Use <b>Add New Game</b> instead.</li>
+<li><b>A modifier looks stuck:</b> press and release it once. The display resets when the window loses focus.</li>
+<li><b>A key's color is gray:</b> it has no category, or its category was removed. Set one in the Bindings tab.</li>
+<li><b>A binding is hidden on a key:</b> a key with many bindings can run out of room. Hold the modifier to bring its line to the top, or click the key to read everything.</li>
+<li><b>An added game has a different name:</b> the name was already used, so a number was added.</li>
+<li><b>The tutorial no longer appears:</b> you chose No with Remember my selection. Use <b>&#9654; Tutorial</b> on the Controls tab.</li></ul>
+</div><textarea id="mdedit" spellcheck="false" aria-label="Manual (Markdown)"></textarea></div></div>
+</div>
+<div class="impop" id="impop" style="display:none"><div class="ih2">Add new game</div><div id="dropz"><b>Drag a file here</b><br><small>or click to choose a .json file</small></div><div id="ifound" style="display:none"></div><div id="ihint">Adds only the game's keyboard mappings, tab notes and mouse bindings, plus any legend categories and mouse rows from the file. Your other settings are not changed.</div><div class="iact"><button id="iadd" disabled>Add game</button><button id="icancel">Cancel</button></div></div>
+<div class="impop" id="dlgdel" style="display:none"><div class="ih2">Delete game</div><label for="delsel">Choose the game to remove</label><select id="delsel"></select><div id="delhint"></div><div class="iact"><button id="delgo">Delete</button><button id="delcancel">Cancel</button></div></div>
+<button id="rbtn" type="button" aria-label="Mouse view"></button>
+<div id="rdrawer"><div id="rhead"><span class="rtt">Mouse view</span><button id="rtheme" type="button"></button></div>
+<div id="rnote">Click a callout to edit its binding. <b>Drag a dot</b> onto either drawing to move that button to its real position. To remove buttons, use the <b>Bindings</b> tab &rsaquo; <b>Mouse bindings</b> in the left drawer.</div>
+<div id="rtools"><label>Mouse <select id="rpre"></select></label><button id="radd" type="button">+ Add button</button><button id="rrst" type="button" title="Put every button back at its default spot">Reset positions</button></div><div id="rlay"></div><div id="rhold">Hold Shift, Ctrl or Alt on your keyboard to preview that layer.</div>
+<div id="rbody"><div id="rview"><div id="rcanvas"></div></div></div></div>
+<div id="bar"><input id="q" placeholder="Search keys / actions (e.g. fire, map, crouch)..." autofocus> <button onclick="q.value='';f()">Clear</button> <span class="info" data-info="main" title="Help">i</span><span id="gtitle"></span></div>
+<div id="tabrow"><div id="tabs"></div><button id="addtab" title="Add a tab">+ Tab</button></div>
+<div id="main"><div class="wrap"><div class="board"><div class="kb" id="kb"></div></div><div class="leg" id="leg"></div></div><div class="note" id="note"></div></div>
+<script>
+const LAY=[{"id": "Esc", "x": 0, "y": 0, "w": 56, "h": 82, "l": "Esc", "sym": null}, {"id": "F1", "x": 120, "y": 0, "w": 56, "h": 82, "l": "F1", "sym": null}, {"id": "F2", "x": 180, "y": 0, "w": 56, "h": 82, "l": "F2", "sym": null}, {"id": "F3", "x": 240, "y": 0, "w": 56, "h": 82, "l": "F3", "sym": null}, {"id": "F4", "x": 300, "y": 0, "w": 56, "h": 82, "l": "F4", "sym": null}, {"id": "F5", "x": 390.0, "y": 0, "w": 56, "h": 82, "l": "F5", "sym": null}, {"id": "F6", "x": 450.0, "y": 0, "w": 56, "h": 82, "l": "F6", "sym": null}, {"id": "F7", "x": 510.0, "y": 0, "w": 56, "h": 82, "l": "F7", "sym": null}, {"id": "F8", "x": 570.0, "y": 0, "w": 56, "h": 82, "l": "F8", "sym": null}, {"id": "F9", "x": 660.0, "y": 0, "w": 56, "h": 82, "l": "F9", "sym": null}, {"id": "F10", "x": 720.0, "y": 0, "w": 56, "h": 82, "l": "F10", "sym": null}, {"id": "F11", "x": 780.0, "y": 0, "w": 56, "h": 82, "l": "F11", "sym": null}, {"id": "F12", "x": 840.0, "y": 0, "w": 56, "h": 82, "l": "F12", "sym": null}, {"id": "`", "x": 0, "y": 86, "w": 56, "h": 82, "l": "`", "sym": "~"}, {"id": "1", "x": 60, "y": 86, "w": 56, "h": 82, "l": "1", "sym": "!"}, {"id": "2", "x": 120, "y": 86, "w": 56, "h": 82, "l": "2", "sym": "@"}, {"id": "3", "x": 180, "y": 86, "w": 56, "h": 82, "l": "3", "sym": "#"}, {"id": "4", "x": 240, "y": 86, "w": 56, "h": 82, "l": "4", "sym": "$"}, {"id": "5", "x": 300, "y": 86, "w": 56, "h": 82, "l": "5", "sym": "%"}, {"id": "6", "x": 360, "y": 86, "w": 56, "h": 82, "l": "6", "sym": "^"}, {"id": "7", "x": 420, "y": 86, "w": 56, "h": 82, "l": "7", "sym": "&"}, {"id": "8", "x": 480, "y": 86, "w": 56, "h": 82, "l": "8", "sym": "*"}, {"id": "9", "x": 540, "y": 86, "w": 56, "h": 82, "l": "9", "sym": "("}, {"id": "0", "x": 600, "y": 86, "w": 56, "h": 82, "l": "0", "sym": ")"}, {"id": "-", "x": 660, "y": 86, "w": 56, "h": 82, "l": "-", "sym": "_"}, {"id": "=", "x": 720, "y": 86, "w": 56, "h": 82, "l": "=", "sym": "+"}, {"id": "Backspace", "x": 780, "y": 86, "w": 116, "h": 82, "l": "Backspace", "sym": null}, {"id": "Tab", "x": 0, "y": 172, "w": 86.0, "h": 82, "l": "Tab", "sym": null}, {"id": "Q", "x": 90.0, "y": 172, "w": 56, "h": 82, "l": "Q", "sym": null}, {"id": "W", "x": 150.0, "y": 172, "w": 56, "h": 82, "l": "W", "sym": null}, {"id": "E", "x": 210.0, "y": 172, "w": 56, "h": 82, "l": "E", "sym": null}, {"id": "R", "x": 270.0, "y": 172, "w": 56, "h": 82, "l": "R", "sym": null}, {"id": "T", "x": 330.0, "y": 172, "w": 56, "h": 82, "l": "T", "sym": null}, {"id": "Y", "x": 390.0, "y": 172, "w": 56, "h": 82, "l": "Y", "sym": null}, {"id": "U", "x": 450.0, "y": 172, "w": 56, "h": 82, "l": "U", "sym": null}, {"id": "I", "x": 510.0, "y": 172, "w": 56, "h": 82, "l": "I", "sym": null}, {"id": "O", "x": 570.0, "y": 172, "w": 56, "h": 82, "l": "O", "sym": null}, {"id": "P", "x": 630.0, "y": 172, "w": 56, "h": 82, "l": "P", "sym": null}, {"id": "[", "x": 690.0, "y": 172, "w": 56, "h": 82, "l": "[", "sym": "{"}, {"id": "]", "x": 750.0, "y": 172, "w": 56, "h": 82, "l": "]", "sym": "}"}, {"id": "\\", "x": 810.0, "y": 172, "w": 86.0, "h": 82, "l": "\\", "sym": "|"}, {"id": "Caps", "x": 0, "y": 258, "w": 101.0, "h": 82, "l": "Caps", "sym": null}, {"id": "A", "x": 105.0, "y": 258, "w": 56, "h": 82, "l": "A", "sym": null}, {"id": "S", "x": 165.0, "y": 258, "w": 56, "h": 82, "l": "S", "sym": null}, {"id": "D", "x": 225.0, "y": 258, "w": 56, "h": 82, "l": "D", "sym": null}, {"id": "F", "x": 285.0, "y": 258, "w": 56, "h": 82, "l": "F", "sym": null}, {"id": "G", "x": 345.0, "y": 258, "w": 56, "h": 82, "l": "G", "sym": null}, {"id": "H", "x": 405.0, "y": 258, "w": 56, "h": 82, "l": "H", "sym": null}, {"id": "J", "x": 465.0, "y": 258, "w": 56, "h": 82, "l": "J", "sym": null}, {"id": "K", "x": 525.0, "y": 258, "w": 56, "h": 82, "l": "K", "sym": null}, {"id": "L", "x": 585.0, "y": 258, "w": 56, "h": 82, "l": "L", "sym": null}, {"id": ";", "x": 645.0, "y": 258, "w": 56, "h": 82, "l": ";", "sym": ":"}, {"id": "'", "x": 705.0, "y": 258, "w": 56, "h": 82, "l": "'", "sym": "\""}, {"id": "Enter", "x": 765.0, "y": 258, "w": 131.0, "h": 82, "l": "Enter", "sym": null}, {"id": "LShift", "x": 0, "y": 344, "w": 131.0, "h": 82, "l": "Shift", "sym": null}, {"id": "Z", "x": 135.0, "y": 344, "w": 56, "h": 82, "l": "Z", "sym": null}, {"id": "X", "x": 195.0, "y": 344, "w": 56, "h": 82, "l": "X", "sym": null}, {"id": "C", "x": 255.0, "y": 344, "w": 56, "h": 82, "l": "C", "sym": null}, {"id": "V", "x": 315.0, "y": 344, "w": 56, "h": 82, "l": "V", "sym": null}, {"id": "B", "x": 375.0, "y": 344, "w": 56, "h": 82, "l": "B", "sym": null}, {"id": "N", "x": 435.0, "y": 344, "w": 56, "h": 82, "l": "N", "sym": null}, {"id": "M", "x": 495.0, "y": 344, "w": 56, "h": 82, "l": "M", "sym": null}, {"id": ",", "x": 555.0, "y": 344, "w": 56, "h": 82, "l": ",", "sym": "<"}, {"id": ".", "x": 615.0, "y": 344, "w": 56, "h": 82, "l": ".", "sym": ">"}, {"id": "/", "x": 675.0, "y": 344, "w": 56, "h": 82, "l": "/", "sym": "?"}, {"id": "RShift", "x": 735.0, "y": 344, "w": 161.0, "h": 82, "l": "Shift", "sym": null}, {"id": "LCtrl", "x": 0, "y": 430, "w": 71.0, "h": 82, "l": "Ctrl", "sym": null}, {"id": "LWin", "x": 75.0, "y": 430, "w": 71.0, "h": 82, "l": "Win", "sym": null}, {"id": "LAlt", "x": 150.0, "y": 430, "w": 71.0, "h": 82, "l": "Alt", "sym": null}, {"id": "Space", "x": 225.0, "y": 430, "w": 371.0, "h": 82, "l": "Space", "sym": null}, {"id": "RAlt", "x": 600.0, "y": 430, "w": 71.0, "h": 82, "l": "Alt", "sym": null}, {"id": "RWin", "x": 675.0, "y": 430, "w": 71.0, "h": 82, "l": "Win", "sym": null}, {"id": "Menu", "x": 750.0, "y": 430, "w": 71.0, "h": 82, "l": "Menu", "sym": null}, {"id": "RCtrl", "x": 825.0, "y": 430, "w": 71.0, "h": 82, "l": "Ctrl", "sym": null}, {"id": "PrtSc", "x": 930.0, "y": 0, "w": 56, "h": 82, "l": "PrtSc", "sym": null}, {"id": "ScrLk", "x": 990.0, "y": 0, "w": 56, "h": 82, "l": "ScrLk", "sym": null}, {"id": "Pause", "x": 1050.0, "y": 0, "w": 56, "h": 82, "l": "Pause", "sym": null}, {"id": "Ins", "x": 930.0, "y": 86, "w": 56, "h": 82, "l": "Ins", "sym": null}, {"id": "Home", "x": 990.0, "y": 86, "w": 56, "h": 82, "l": "Home", "sym": null}, {"id": "PgUp", "x": 1050.0, "y": 86, "w": 56, "h": 82, "l": "PgUp", "sym": null}, {"id": "Del", "x": 930.0, "y": 172, "w": 56, "h": 82, "l": "Del", "sym": null}, {"id": "End", "x": 990.0, "y": 172, "w": 56, "h": 82, "l": "End", "sym": null}, {"id": "PgDn", "x": 1050.0, "y": 172, "w": 56, "h": 82, "l": "PgDn", "sym": null}, {"id": "\u2191", "x": 990.0, "y": 344, "w": 56, "h": 82, "l": "\u2191", "sym": null}, {"id": "\u2190", "x": 930.0, "y": 430, "w": 56, "h": 82, "l": "\u2190", "sym": null}, {"id": "\u2193", "x": 990.0, "y": 430, "w": 56, "h": 82, "l": "\u2193", "sym": null}, {"id": "\u2192", "x": 1050.0, "y": 430, "w": 56, "h": 82, "l": "\u2192", "sym": null}, {"id": "npNum", "x": 1170.0, "y": 86, "w": 56, "h": 82, "l": "Num", "sym": null}, {"id": "np/", "x": 1230.0, "y": 86, "w": 56, "h": 82, "l": "/", "sym": null}, {"id": "np*", "x": 1290.0, "y": 86, "w": 56, "h": 82, "l": "*", "sym": null}, {"id": "np-", "x": 1350.0, "y": 86, "w": 56, "h": 82, "l": "-", "sym": null}, {"id": "np7", "x": 1170.0, "y": 172, "w": 56, "h": 82, "l": "7", "sym": null}, {"id": "np8", "x": 1230.0, "y": 172, "w": 56, "h": 82, "l": "8", "sym": null}, {"id": "np9", "x": 1290.0, "y": 172, "w": 56, "h": 82, "l": "9", "sym": null}, {"id": "np+", "x": 1350.0, "y": 172, "w": 56, "h": 168, "l": "+", "sym": null}, {"id": "np4", "x": 1170.0, "y": 258, "w": 56, "h": 82, "l": "4", "sym": null}, {"id": "np5", "x": 1230.0, "y": 258, "w": 56, "h": 82, "l": "5", "sym": null}, {"id": "np6", "x": 1290.0, "y": 258, "w": 56, "h": 82, "l": "6", "sym": null}, {"id": "np1", "x": 1170.0, "y": 344, "w": 56, "h": 82, "l": "1", "sym": null}, {"id": "np2", "x": 1230.0, "y": 344, "w": 56, "h": 82, "l": "2", "sym": null}, {"id": "np3", "x": 1290.0, "y": 344, "w": 56, "h": 82, "l": "3", "sym": null}, {"id": "npEnter", "x": 1350.0, "y": 344, "w": 56, "h": 168, "l": "Enter", "sym": null}, {"id": "np0", "x": 1170.0, "y": 430, "w": 116, "h": 82, "l": "0", "sym": null}, {"id": "np.", "x": 1290.0, "y": 430, "w": 56, "h": 82, "l": ".", "sym": null}],PROF=[{"id": "x4", "name": "X4 Default", "note": "", "tabs": [{"id": "general", "name": "General Controls", "note": "Mouse: Middle button = fire primary at cursor | Shift + Middle button (hold) = mouse look | Mouse move = steer. 'Sh:' = Shift combo, 'Ctrl:' = Ctrl combo. Gray = unbound by default.", "map": {"Esc": {"c": "Menus", "b": "Options menu", "s": ""}, "F1": {"c": "Camera", "b": "Interior view", "s": ""}, "F2": {"c": "Camera", "b": "Exterior view", "s": ""}, "F3": {"c": "Camera", "b": "Target ext. view", "s": ""}, "F4": {"c": "Camera", "b": "Free camera", "s": ""}, "F5": {"c": "Menus", "b": "Quick save", "s": ""}, "F6": {"c": "Camera", "b": "Cinematic camera", "s": ""}, "F9": {"c": "Menus", "b": "Quick load", "s": ""}, "1": {"c": "Weapons", "b": "Primary grp 1", "s": "Travel mode"}, "2": {"c": "Weapons", "b": "Primary grp 2", "s": "Scan mode"}, "3": {"c": "Weapons", "b": "Primary grp 3", "s": "Long range scan"}, "4": {"c": "Weapons", "b": "Primary grp 4", "s": "SETA"}, "5": {"c": "Weapons", "b": "Secondary grp 1", "s": ""}, "6": {"c": "Weapons", "b": "Secondary grp 2", "s": ""}, "7": {"c": "Weapons", "b": "Secondary grp 3", "s": ""}, "8": {"c": "Weapons", "b": "Secondary grp 4", "s": ""}, "-": {"c": "Camera", "b": "Zoom out", "s": ""}, "=": {"c": "Camera", "b": "Zoom in", "s": ""}, "Backspace": {"c": "Throttle", "b": "Stop engines", "s": ""}, "Tab": {"c": "Throttle", "b": "Hold: Boost", "s": ""}, "Q": {"c": "Steering", "b": "Roll left\nSh: Exit game", "s": ""}, "W": {"c": "Steering", "b": "Strafe up", "s": ""}, "E": {"c": "Steering", "b": "Roll right\nSh: Closest enemy", "s": ""}, "T": {"c": "Targeting", "b": "Target object", "s": ""}, "I": {"c": "Menus", "b": "Sh: Player info", "s": ""}, "O": {"c": "Menus", "b": "Object info\nHold: Container magnet\nSh: Settings", "s": ""}, "P": {"c": "Menus", "b": "Sh: Owned property", "s": ""}, "A": {"c": "Steering", "b": "Strafe left\nSh: Autopilot", "s": ""}, "S": {"c": "Steering", "b": "Strafe down\nSh: Save game", "s": ""}, "D": {"c": "Steering", "b": "Strafe right\nSh: Dock\nCtrl: Leave chair", "s": ""}, "F": {"c": "Menus", "b": "Interaction menu", "s": ""}, "G": {"c": "Flight Systems", "b": "Sh: Guidance", "s": ""}, "H": {"c": "Menus", "b": "Help\nSh: Toggle HUD\nCtrl: Toggle cockpit", "s": ""}, "K": {"c": "Weapons", "b": "Next ammo", "s": ""}, "L": {"c": "Weapons", "b": "Fire secondary\nSh: Load game", "s": ""}, "Enter": {"c": "Menus", "b": "Quick-action menu\nSh: Ship info", "s": ""}, "LShift": {"c": "Unbound", "b": "Modifier", "s": ""}, "Z": {"c": "Throttle", "b": "Decelerate / reverse", "s": ""}, "X": {"c": "Throttle", "b": "Accelerate\nSh: Match target speed", "s": ""}, "C": {"c": "Menus", "b": "Object comms\nSh: Countermeasures", "s": ""}, "V": {"c": "Misc", "b": "Sh: Toggle sound", "s": ""}, "N": {"c": "Flight Systems", "b": "Sh: Direct mouse steering", "s": ""}, "M": {"c": "Menus", "b": "Map\nSh: Missions\nCtrl: Radar mode", "s": ""}, "RShift": {"c": "Unbound", "b": "Modifier", "s": ""}, "LCtrl": {"c": "Unbound", "b": "Modifier", "s": ""}, "Space": {"c": "Weapons", "b": "Fire primary\nSh: Mouse steering\nCtrl: Flight assist", "s": ""}, "RCtrl": {"c": "Unbound", "b": "Modifier", "s": ""}, "Pause": {"c": "Misc", "b": "Pause game", "s": ""}, "Home": {"c": "Targeting", "b": "Next surface element", "s": ""}, "PgUp": {"c": "Targeting", "b": "Previous target", "s": ""}, "Del": {"c": "Menus", "b": "Settings", "s": ""}, "End": {"c": "Targeting", "b": "Prev surface element", "s": ""}, "PgDn": {"c": "Targeting", "b": "Next target", "s": ""}, "\u2191": {"c": "Steering", "b": "Steer up", "s": ""}, "\u2190": {"c": "Steering", "b": "Steer left", "s": ""}, "\u2193": {"c": "Steering", "b": "Steer down", "s": ""}, "\u2192": {"c": "Steering", "b": "Steer right", "s": ""}, "np7": {"c": "Camera", "b": "Camera up/left", "s": ""}, "np8": {"c": "Camera", "b": "Camera up", "s": ""}, "np9": {"c": "Camera", "b": "Camera up/right", "s": ""}, "np4": {"c": "Camera", "b": "Camera left", "s": ""}, "np5": {"c": "Camera", "b": "Reset camera", "s": ""}, "np6": {"c": "Camera", "b": "Camera right", "s": ""}, "np1": {"c": "Camera", "b": "Camera down/left", "s": ""}, "np2": {"c": "Camera", "b": "Camera down", "s": ""}, "np3": {"c": "Camera", "b": "Camera down/right", "s": ""}, "np0": {"c": "Camera", "b": "Change camera mode", "s": ""}}, "mouse": {"mmb": {"m": {"": "Fire primary at cursor", "S": "Mouse look (hold)"}}, "mxy": {"m": {"": "Steer (mouse steering)"}}}}, {"id": "walk", "name": "Walking Controls", "note": "On foot (Platform Movement). Mouse = look; left mouse also opens the interaction menu. *Run on keyboard: Egosoft's manual lists double-tap W, but another guide says it is unbound by default, so check Settings > Controls > Platform Movement.", "map": {"Esc": {"c": "System", "b": "Options menu", "s": ""}, "F5": {"c": "System", "b": "Quick save", "s": ""}, "F9": {"c": "System", "b": "Quick load", "s": ""}, "W": {"c": "Movement", "b": "Forward\nDouble-tap: Run*", "s": ""}, "I": {"c": "Menu Access", "b": "Sh: Player info", "s": ""}, "O": {"c": "Interaction", "b": "Container magnet", "s": ""}, "P": {"c": "Menu Access", "b": "Sh: Owned property", "s": ""}, "A": {"c": "Movement", "b": "Strafe left", "s": ""}, "S": {"c": "Movement", "b": "Backward", "s": ""}, "D": {"c": "Movement", "b": "Strafe right\nCtrl: Get up from chair", "s": ""}, "F": {"c": "Interaction", "b": "Interaction menu (or left mouse)", "s": ""}, "H": {"c": "Menu Access", "b": "Help", "s": ""}, "Enter": {"c": "Menu Access", "b": "Quick-action menu", "s": ""}, "C": {"c": "Movement", "b": "Crouch", "s": ""}, "M": {"c": "Menu Access", "b": "Map\nSh: Missions", "s": ""}, "Space": {"c": "Movement", "b": "Jump / suit thrust", "s": ""}, "Pause": {"c": "System", "b": "Pause game", "s": ""}, "Del": {"c": "System", "b": "Settings", "s": ""}, "\u2191": {"c": "Look", "b": "Look up", "s": ""}, "\u2190": {"c": "Look", "b": "Look left", "s": ""}, "\u2193": {"c": "Look", "b": "Look down", "s": ""}, "\u2192": {"c": "Look", "b": "Look right", "s": ""}}, "mouse": {"lmb": {"m": {"": "Interaction menu"}}, "mxy": {"m": {"": "Look"}}}}, {"id": "menu", "name": "Menu Navigation", "note": "Menu Navigation bindings plus map controls and dialog options. Mouse: left-click and drag pans the map, scroll zooms. Gray = unused in menus.", "map": {"Esc": {"c": "Select / Back", "b": "Back one step / open options", "s": ""}, "1": {"c": "Dialog", "b": "Dialog option 1", "s": ""}, "2": {"c": "Dialog", "b": "Dialog option 2", "s": ""}, "3": {"c": "Dialog", "b": "Dialog option 3", "s": ""}, "4": {"c": "Dialog", "b": "Dialog option 4", "s": ""}, "5": {"c": "Dialog", "b": "Dialog option 5", "s": ""}, "6": {"c": "Dialog", "b": "Dialog option 6", "s": ""}, "Tab": {"c": "List Navigation", "b": "Next interactive element", "s": ""}, "Q": {"c": "Map Control", "b": "Map: rotate left", "s": ""}, "W": {"c": "Map Control", "b": "Map: pan up", "s": ""}, "E": {"c": "Map Control", "b": "Map: rotate right", "s": ""}, "Y": {"c": "Map Control", "b": "Ctrl: Redo", "s": ""}, "A": {"c": "Map Control", "b": "Map: pan left", "s": ""}, "S": {"c": "Map Control", "b": "Map: pan down", "s": ""}, "D": {"c": "Map Control", "b": "Map: pan right", "s": ""}, "Enter": {"c": "Select / Back", "b": "Select\nCtrl: Open context menu", "s": ""}, "Z": {"c": "Map Control", "b": "Map: zoom out\nCtrl: Undo", "s": ""}, "X": {"c": "Map Control", "b": "Map: zoom in", "s": ""}, "M": {"c": "Map Control", "b": "Open map", "s": ""}, ",": {"c": "Map Control", "b": "Sector view", "s": ""}, ".": {"c": "Map Control", "b": "Zone view", "s": ""}, "Space": {"c": "Select / Back", "b": "Select (options menu)", "s": ""}, "Home": {"c": "List Navigation", "b": "Jump to list start", "s": ""}, "PgUp": {"c": "List Navigation", "b": "Menu page up", "s": ""}, "Del": {"c": "Select / Back", "b": "Close menu completely\nCtrl: Remove queued order (map)", "s": ""}, "End": {"c": "List Navigation", "b": "Jump to list end", "s": ""}, "PgDn": {"c": "List Navigation", "b": "Menu page down", "s": ""}, "\u2191": {"c": "List Navigation", "b": "Scroll up", "s": ""}, "\u2190": {"c": "List Navigation", "b": "Scroll left\nCtrl: Main menu tab left", "s": ""}, "\u2193": {"c": "List Navigation", "b": "Scroll down", "s": ""}, "\u2192": {"c": "List Navigation", "b": "Scroll right\nCtrl: Main menu tab right", "s": ""}, "np-": {"c": "Map Control", "b": "Holomap zoom out", "s": ""}, "np8": {"c": "Map Control", "b": "Holomap rotate up", "s": ""}, "np+": {"c": "Map Control", "b": "Holomap zoom in", "s": ""}, "np4": {"c": "Map Control", "b": "Holomap rotate left", "s": ""}, "np6": {"c": "Map Control", "b": "Holomap rotate right", "s": ""}, "np2": {"c": "Map Control", "b": "Holomap rotate down", "s": ""}}, "mouse": {"lmb": {"m": {"": "Select / drag to pan map"}}, "wup": {"m": {"": "Zoom in (map)"}}, "wdn": {"m": {"": "Zoom out (map)"}}}}]}, {"id": "xwa", "name": "Star Wars: X-Wing Alliance", "note": "Keyboard commands from the game manual. Fire, pitch and yaw are on the mouse or joystick.", "tabs": [{"id": "flight", "name": "Flight", "note": "", "map": {"R": {"c": "Targeting", "b": "Nearest enemy fighter", "s": ""}, "E": {"c": "Targeting", "b": "Craft targeting you", "s": ""}, "T": {"c": "Targeting", "b": "Cycle targets forward", "s": ""}, "O": {"c": "Targeting", "b": "Nearest objective", "s": ""}, "N": {"c": "Targeting", "b": "Nearest nav buoy", "s": ""}, "W": {"c": "Weapons", "b": "Switch weapon system", "s": ""}, "X": {"c": "Weapons", "b": "Fire-link weapons", "s": ""}, "=": {"c": "Throttle", "b": "Increase throttle", "s": ""}, "-": {"c": "Throttle", "b": "Decrease throttle", "s": ""}, "\\": {"c": "Throttle", "b": "Full stop", "s": ""}, "[": {"c": "Throttle", "b": "1/3 throttle", "s": ""}, "]": {"c": "Throttle", "b": "2/3 throttle", "s": ""}, "Tab": {"c": "Menus", "b": "Flight commands menu", "s": ""}, ".": {"c": "Camera", "b": "Recenter view", "s": ""}, "np8": {"c": "Camera", "b": "Look view", "s": ""}, "np2": {"c": "Camera", "b": "Look view", "s": ""}, "np4": {"c": "Camera", "b": "Look view", "s": ""}, "np6": {"c": "Camera", "b": "Look view", "s": ""}}, "mouse": {"mxy": {"m": {"": "Pitch / yaw (or joystick)"}}}}]}, {"id": "sqd", "name": "Star Wars: Squadrons", "note": "Mouse: left = primary weapon, X/Y axes = pitch/yaw, wheel = shield/power direction, wheel click = balance. Mouse 4/5 also work for auxiliaries and countermeasures.", "tabs": [{"id": "flight", "name": "Flight", "note": "", "map": {"W": {"c": "Throttle", "b": "Throttle increase", "s": ""}, "S": {"c": "Throttle", "b": "Throttle decrease", "s": ""}, "A": {"c": "Steering", "b": "Roll left", "s": ""}, "D": {"c": "Steering", "b": "Roll right", "s": ""}, "Space": {"c": "Throttle", "b": "Boost", "s": ""}, "LShift": {"c": "Throttle", "b": "Drift (while boosting)", "s": ""}, "L": {"c": "Camera", "b": "Free look", "s": ""}, "Q": {"c": "Weapons", "b": "Fire left auxiliary", "s": ""}, "E": {"c": "Weapons", "b": "Fire right auxiliary", "s": ""}, "R": {"c": "Weapons", "b": "Deploy countermeasures", "s": ""}, "C": {"c": "Flight Systems", "b": "Shield focus / power conversion", "s": ""}, "1": {"c": "Flight Systems", "b": "Power to engines", "s": ""}, "2": {"c": "Flight Systems", "b": "Power to weapons", "s": ""}, "3": {"c": "Flight Systems", "b": "Power to shields", "s": ""}, "4": {"c": "Flight Systems", "b": "Balance power", "s": ""}, "T": {"c": "Targeting", "b": "Select target ahead", "s": ""}, "F": {"c": "Targeting", "b": "Cycle targets", "s": ""}, "G": {"c": "Targeting", "b": "Target my attacker", "s": ""}, "5": {"c": "Targeting", "b": "Targeting menu", "s": ""}, "6": {"c": "Menus", "b": "Comm menu", "s": ""}, "Y": {"c": "Menus", "b": "Team chat", "s": ""}, "H": {"c": "Menus", "b": "Ping target", "s": ""}, "B": {"c": "Menus", "b": "Acknowledge ping", "s": ""}, "I": {"c": "Menus", "b": "Toggle chat visibility", "s": ""}, "Tab": {"c": "Menus", "b": "Show loadout", "s": ""}, "Esc": {"c": "Menus", "b": "Menu", "s": ""}}, "mouse": {"lmb": {"m": {"": "Primary weapon"}}, "mmb": {"m": {"": "Balance power"}}, "wup": {"m": {"": "Shield / power direction"}}, "wdn": {"m": {"": "Shield / power direction"}}, "mxy": {"m": {"": "Pitch / yaw"}}}}]}, {"id": "elite", "name": "Elite Dangerous", "note": "Mouse commonly handles pitch and yaw on keyboard setups. Screenshot is F10.", "tabs": [{"id": "ship", "name": "Ship Flight", "note": "", "map": {"A": {"c": "Steering", "b": "Yaw left", "s": ""}, "D": {"c": "Steering", "b": "Yaw right", "s": ""}, "Q": {"c": "Steering", "b": "Thrust left", "s": ""}, "E": {"c": "Steering", "b": "Thrust right", "s": ""}, "R": {"c": "Steering", "b": "Thrust up", "s": ""}, "F": {"c": "Steering", "b": "Thrust down", "s": ""}, "W": {"c": "Throttle", "b": "Increase throttle", "s": ""}, "S": {"c": "Throttle", "b": "Decrease throttle", "s": ""}, "X": {"c": "Throttle", "b": "Set speed to zero", "s": ""}, "Tab": {"c": "Throttle", "b": "Engine boost", "s": ""}, "Z": {"c": "Flight Systems", "b": "Disable flight assist", "s": ""}, "J": {"c": "Ship Modes", "b": "Frame shift drive", "s": ""}, "N": {"c": "Weapons", "b": "Next fire group", "s": ""}, "U": {"c": "Weapons", "b": "Deploy hardpoints", "s": ""}, "T": {"c": "Targeting", "b": "Select target ahead", "s": ""}, "G": {"c": "Targeting", "b": "Cycle next ship", "s": ""}, "H": {"c": "Targeting", "b": "Select highest threat", "s": ""}, "Y": {"c": "Targeting", "b": "Cycle next subsystem", "s": ""}, "Del": {"c": "Flight Systems", "b": "Silent running", "s": ""}, "V": {"c": "Flight Systems", "b": "Deploy heat sink", "s": ""}, "Ins": {"c": "Flight Systems", "b": "Ship lights", "s": ""}, "Home": {"c": "Flight Systems", "b": "Cargo scoop", "s": ""}, "End": {"c": "Flight Systems", "b": "Jettison all cargo", "s": ""}, "L": {"c": "Flight Systems", "b": "Landing gear", "s": ""}, "PgUp": {"c": "Camera", "b": "Sensor zoom in", "s": ""}, "PgDn": {"c": "Camera", "b": "Sensor zoom out", "s": ""}, "\u2191": {"c": "Flight Systems", "b": "Power to engines", "s": ""}, "\u2192": {"c": "Flight Systems", "b": "Power to weapons", "s": ""}, "\u2190": {"c": "Flight Systems", "b": "Power to systems", "s": ""}, "\u2193": {"c": "Flight Systems", "b": "Balance power", "s": ""}, "F10": {"c": "Misc", "b": "Screenshot", "s": ""}}, "mouse": {"mxy": {"m": {"": "Pitch / yaw (commonly)"}}}}]}, {"id": "sc", "name": "Star Citizen", "note": "Mouse: look/aim, LMB fires group 1 (and launches missiles), RMB group 2, MMB missile operator mode, Mouse 2 precision targeting. Weapons and shields only work in SCM mode.", "tabs": [{"id": "flight", "name": "Flight", "note": "", "map": {"W": {"c": "Throttle", "b": "Throttle up", "s": ""}, "S": {"c": "Throttle", "b": "Throttle down", "s": ""}, "A": {"c": "Steering", "b": "Strafe left", "s": ""}, "D": {"c": "Steering", "b": "Strafe right", "s": ""}, "Q": {"c": "Steering", "b": "Roll left", "s": ""}, "E": {"c": "Steering", "b": "Roll right", "s": ""}, "LShift": {"c": "Throttle", "b": "Boost / afterburner", "s": ""}, "X": {"c": "Throttle", "b": "Space brake", "s": ""}, "C": {"c": "Flight Systems", "b": "Coupled / decoupled", "s": ""}, "Space": {"c": "Steering", "b": "Strafe up", "s": ""}, "LCtrl": {"c": "Steering", "b": "Strafe down", "s": ""}, ",": {"c": "Camera", "b": "Hold: look behind", "s": ""}, "B": {"c": "Ship Modes", "b": "Hold: NAV mode\nThen Mouse 1: quantum travel", "s": ""}, "U": {"c": "Flight Systems", "b": "Power: all", "s": ""}, "I": {"c": "Flight Systems", "b": "Power: thrusters", "s": ""}, "O": {"c": "Flight Systems", "b": "Power: shields", "s": ""}, "P": {"c": "Flight Systems", "b": "Power: weapons", "s": ""}, "L": {"c": "Flight Systems", "b": "Ship lights", "s": ""}, "N": {"c": "Flight Systems", "b": "Landing gear", "s": ""}, "K": {"c": "Flight Systems", "b": "VTOL toggle", "s": ""}, "H": {"c": "Weapons", "b": "Decoy (flares)", "s": ""}, "J": {"c": "Weapons", "b": "Noise", "s": ""}, "G": {"c": "Weapons", "b": "Cycle gimbal assist", "s": ""}, "V": {"c": "Targeting", "b": "Scanning mode", "s": ""}, "Y": {"c": "Flight Systems", "b": "Hold: exit seat", "s": ""}, "F": {"c": "Misc", "b": "Interact", "s": ""}, "F1": {"c": "Menus", "b": "mobiGlas", "s": ""}, "F2": {"c": "Menus", "b": "Starmap", "s": ""}, "F4": {"c": "Camera", "b": "Cycle camera", "s": ""}, "F5": {"c": "Flight Systems", "b": "Power to weapons", "s": ""}, "F6": {"c": "Flight Systems", "b": "Power to thrusters", "s": ""}, "F7": {"c": "Flight Systems", "b": "Power to shields", "s": ""}, "F8": {"c": "Flight Systems", "b": "Reset power", "s": ""}, "F11": {"c": "Menus", "b": "Contacts", "s": ""}, "F12": {"c": "Menus", "b": "Chat toggle", "s": ""}, "Enter": {"c": "Menus", "b": "Open chat / send", "s": ""}, "np8": {"c": "Flight Systems", "b": "Shield: front", "s": ""}, "np2": {"c": "Flight Systems", "b": "Shield: back", "s": ""}, "np4": {"c": "Flight Systems", "b": "Shield: left", "s": ""}, "np6": {"c": "Flight Systems", "b": "Shield: right", "s": ""}, "np7": {"c": "Flight Systems", "b": "Shield: top", "s": ""}, "np1": {"c": "Flight Systems", "b": "Shield: bottom", "s": ""}, "np5": {"c": "Flight Systems", "b": "Shield: reset", "s": ""}}, "mouse": {"lmb": {"m": {"": "Fire weapon group 1"}}, "rmb": {"m": {"": "Fire weapon group 2"}}, "mmb": {"m": {"": "Missile operator mode"}}, "mxy": {"m": {"": "Look / aim"}}}}, {"id": "eva", "name": "EVA (partial)", "note": "", "map": {"A": {"c": "Steering", "b": "Strafe left", "s": ""}, "D": {"c": "Steering", "b": "Strafe right", "s": ""}, "Q": {"c": "Steering", "b": "Roll left", "s": ""}, "E": {"c": "Steering", "b": "Roll right", "s": ""}, "Space": {"c": "Steering", "b": "Thrust up", "s": ""}, "C": {"c": "Steering", "b": "Thrust down", "s": ""}}, "mouse": {}}]}, {"id": "eve", "name": "EVE Online", "note": "Many commands are hold-key-then-click, e.g. hold Q and click a target to approach, W to orbit, E to keep at range, A to align. Alt+ and Ctrl+ combos open windows and fire modules.", "tabs": [{"id": "ship", "name": "Ship & Combat", "note": "", "map": {"A": {"c": "Steering", "b": "Align to", "s": ""}, "Q": {"c": "Steering", "b": "Approach", "s": ""}, "W": {"c": "Steering", "b": "Orbit", "s": ""}, "E": {"c": "Steering", "b": "Keep at range", "s": ""}, "D": {"c": "Steering", "b": "Dock / jump / gate", "s": ""}, "S": {"c": "Steering", "b": "Warp to", "s": ""}, "C": {"c": "Targeting", "b": "Track\nSh: Auto tracking", "s": ""}, "T": {"c": "Targeting", "b": "Show info", "s": ""}, "V": {"c": "Targeting", "b": "Directional scan", "s": ""}, "B": {"c": "Targeting", "b": "Refresh scan probe", "s": ""}, "LCtrl": {"c": "Targeting", "b": "Lock target\nCtrl+Shift: unlock", "s": ""}, "LShift": {"c": "Targeting", "b": "Select", "s": ""}, "LAlt": {"c": "Camera", "b": "Look at", "s": ""}, "1": {"c": "Ship Modes", "b": "Tag item 1", "s": "Defense mode"}, "2": {"c": "Ship Modes", "b": "Tag item 2", "s": "Sharpshooter mode"}, "3": {"c": "Ship Modes", "b": "Tag item 3", "s": "Propulsion mode"}, "F1": {"c": "Weapons", "b": "High slot 1\nAlt: med 1\nCtrl: low 1", "s": ""}, "F2": {"c": "Weapons", "b": "High slot 2\nAlt: med 2\nCtrl: low 2", "s": ""}, "F3": {"c": "Weapons", "b": "High slot 3\nAlt: med 3\nCtrl: low 3", "s": ""}, "F4": {"c": "Weapons", "b": "High slot 4\nAlt: med 4\nCtrl: low 4", "s": ""}, "F5": {"c": "Weapons", "b": "High slot 5\nAlt: med 5\nCtrl: low 5", "s": ""}, "F6": {"c": "Weapons", "b": "High slot 6\nAlt: med 6\nCtrl: low 6", "s": ""}, "F7": {"c": "Weapons", "b": "High slot 7\nAlt: med 7\nCtrl: low 7", "s": ""}, "F8": {"c": "Weapons", "b": "High slot 8\nAlt: med 8\nCtrl: low 8", "s": ""}, "R": {"c": "Weapons", "b": "Ctrl: Reload ammo", "s": ""}, "Space": {"c": "Throttle", "b": "Ctrl: Stop ship\nCtrl+Alt: Full speed", "s": ""}, "np+": {"c": "Throttle", "b": "Accelerate", "s": ""}, "np-": {"c": "Throttle", "b": "Decelerate", "s": ""}, "\u2191": {"c": "Steering", "b": "Pitch up", "s": ""}, "\u2193": {"c": "Steering", "b": "Pitch down", "s": ""}, "\u2190": {"c": "Steering", "b": "Turn left", "s": ""}, "\u2192": {"c": "Steering", "b": "Turn right", "s": ""}, "Z": {"c": "Misc", "b": "Alt: Show all brackets\nBroadcast: spotted enemy", "s": ""}}, "mouse": {}}, {"id": "windows", "name": "Windows & Maps", "note": "", "map": {"A": {"c": "Menus", "b": "Alt: Character sheet", "s": ""}, "C": {"c": "Menus", "b": "Alt: Inventory", "s": ""}, "D": {"c": "Menus", "b": "Alt: Directional scanner\nCtrl: Tactical overlay", "s": ""}, "E": {"c": "Menus", "b": "Alt: Contacts", "s": ""}, "F": {"c": "Menus", "b": "Alt: Fitting\nCtrl: FPS monitor", "s": ""}, "G": {"c": "Menus", "b": "Alt: Item hangar", "s": ""}, "I": {"c": "Menus", "b": "Alt: Mail", "s": ""}, "J": {"c": "Menus", "b": "Alt: Opportunities", "s": ""}, "L": {"c": "Menus", "b": "Locations", "s": ""}, "M": {"c": "Menus", "b": "Alt: The Agency", "s": ""}, "N": {"c": "Menus", "b": "Alt: Ship hangar", "s": ""}, "O": {"c": "Menus", "b": "Ctrl: Sensor overlay", "s": ""}, "P": {"c": "Menus", "b": "Alt: Probe scanner", "s": ""}, "R": {"c": "Menus", "b": "Alt: Regional market", "s": ""}, "S": {"c": "Menus", "b": "Alt: Industry\nCtrl: Autopilot", "s": ""}, "T": {"c": "Menus", "b": "Alt: Personal assets", "s": ""}, "V": {"c": "Menus", "b": "Alt: Activity tracker", "s": ""}, "W": {"c": "Menus", "b": "Alt: Wallet\nCtrl: Close window", "s": ""}, "X": {"c": "Menus", "b": "Alt: Skills", "s": ""}, "Y": {"c": "Menus", "b": "Alt: Redeem items", "s": ""}, "4": {"c": "Menus", "b": "Alt: New Eden Store", "s": ""}, "F9": {"c": "Menus", "b": "Solar system map", "s": ""}, "F10": {"c": "Menus", "b": "Map", "s": ""}, "F11": {"c": "Menus", "b": "Map browser", "s": ""}, "F12": {"c": "Menus", "b": "Help", "s": ""}, "\\": {"c": "Menus", "b": "Neocom menu", "s": ""}, "LAlt": {"c": "Camera", "b": "Alt+1 tactical cam\nAlt+2 orbit cam\nAlt+3 first person", "s": ""}}, "mouse": {}}]}, {"id": "es2", "name": "Everspace 2", "note": "Mouse: LMB primary, RMB secondary, MMB lock/unlock target, wheel cycles primary, mouse moves pitch and yaw.", "tabs": [{"id": "flight", "name": "Flight", "note": "", "map": {"W": {"c": "Throttle", "b": "Thrust forward", "s": ""}, "S": {"c": "Throttle", "b": "Thrust backward", "s": ""}, "A": {"c": "Steering", "b": "Strafe left", "s": ""}, "D": {"c": "Steering", "b": "Strafe right", "s": ""}, "Q": {"c": "Steering", "b": "Roll left", "s": ""}, "E": {"c": "Steering", "b": "Roll right", "s": ""}, "R": {"c": "Weapons", "b": "Cycle secondary", "s": ""}, "F": {"c": "Flight Systems", "b": "Hold: cruise drive\nTap: interact", "s": ""}, "LShift": {"c": "Throttle", "b": "Hold: boost", "s": ""}, "C": {"c": "Ship Modes", "b": "Hold: supralight drive", "s": ""}, "Space": {"c": "Steering", "b": "Hover up", "s": ""}, "LCtrl": {"c": "Steering", "b": "Hover down", "s": ""}, "1": {"c": "Weapons", "b": "Device 1", "s": ""}, "2": {"c": "Weapons", "b": "Device 2", "s": ""}, "3": {"c": "Weapons", "b": "Device 3", "s": ""}, "4": {"c": "Weapons", "b": "Device 4", "s": ""}, "5": {"c": "Misc", "b": "Consumable 5", "s": ""}, "6": {"c": "Misc", "b": "Consumable 6", "s": ""}, "7": {"c": "Misc", "b": "Consumable 7", "s": ""}, "8": {"c": "Misc", "b": "Consumable 8", "s": ""}, "G": {"c": "Weapons", "b": "Use ULT", "s": ""}, "Tab": {"c": "Menus", "b": "Inventory / in-game menu", "s": ""}, "U": {"c": "Menus", "b": "Crafting", "s": ""}, "L": {"c": "Menus", "b": "Data", "s": ""}, "O": {"c": "Menus", "b": "Ship", "s": ""}, "Z": {"c": "Camera", "b": "Photo mode", "s": ""}, "P": {"c": "Menus", "b": "Pause menu", "s": ""}, "Esc": {"c": "Menus", "b": "Cancel", "s": ""}, "F1": {"c": "Menus", "b": "Help (controls)", "s": ""}}, "mouse": {"lmb": {"m": {"": "Primary weapon"}}, "rmb": {"m": {"": "Secondary weapon"}}, "mmb": {"m": {"": "Lock / unlock target"}}, "wup": {"m": {"": "Cycle primary weapon"}}, "wdn": {"m": {"": "Cycle primary weapon"}}, "mxy": {"m": {"": "Pitch / yaw"}}}}]}, {"id": "ksp", "name": "Kerbal Space Program", "note": "Keys from the KSP wiki default list. Time warp and map/SAS keys come from community lists.", "tabs": [{"id": "flight", "name": "Flight", "note": "", "map": {"W": {"c": "Steering", "b": "Pitch down", "s": ""}, "S": {"c": "Steering", "b": "Pitch up", "s": ""}, "A": {"c": "Steering", "b": "Yaw left", "s": ""}, "D": {"c": "Steering", "b": "Yaw right", "s": ""}, "Q": {"c": "Steering", "b": "Roll left", "s": ""}, "E": {"c": "Steering", "b": "Roll right", "s": ""}, "Caps": {"c": "Steering", "b": "Precision controls", "s": ""}, "LShift": {"c": "Throttle", "b": "Increase throttle", "s": ""}, "LCtrl": {"c": "Throttle", "b": "Decrease throttle", "s": ""}, "Z": {"c": "Throttle", "b": "Full throttle", "s": ""}, "X": {"c": "Throttle", "b": "Cut throttle", "s": ""}, "Space": {"c": "Weapons", "b": "Launch / stage", "s": ""}, "F": {"c": "Flight Systems", "b": "Hold: invert SAS", "s": ""}, "R": {"c": "Flight Systems", "b": "Toggle RCS", "s": ""}, "T": {"c": "Flight Systems", "b": "Toggle SAS", "s": ""}, "G": {"c": "Flight Systems", "b": "Landing gear", "s": ""}, "U": {"c": "Flight Systems", "b": "Lights", "s": ""}, "B": {"c": "Flight Systems", "b": "Wheel brake", "s": ""}, "M": {"c": "Menus", "b": "Map view", "s": ""}, ".": {"c": "Misc", "b": "Time warp up", "s": ""}, ",": {"c": "Misc", "b": "Time warp down", "s": ""}, "Ins": {"c": "Menus", "b": "Staging controls", "s": ""}, "Del": {"c": "Menus", "b": "Docking controls", "s": ""}}, "mouse": {}}]}, {"id": "sf", "name": "Starfield", "note": "Ship flight keys. Mouse 1 and 2 fire weapons 1 and 2, mouse moves pitch/yaw. Arrow keys manage ship power (alt keys V/C and Z/X).", "tabs": [{"id": "ship", "name": "Ship Flight", "note": "", "map": {"W": {"c": "Throttle", "b": "Increase speed", "s": ""}, "S": {"c": "Throttle", "b": "Decrease speed", "s": ""}, "LShift": {"c": "Throttle", "b": "Engine boost", "s": ""}, "Space": {"c": "Ship Modes", "b": "Switch flight mode / undock", "s": ""}, "Q": {"c": "Camera", "b": "Toggle POV", "s": ""}, "E": {"c": "Targeting", "b": "Select target", "s": ""}, "G": {"c": "Weapons", "b": "Fire weapon 3", "s": ""}, "Backspace": {"c": "Weapons", "b": "Fire weapon 3 (alt)", "s": ""}, "R": {"c": "Weapons", "b": "Ship action 1", "s": ""}, "F": {"c": "Flight Systems", "b": "Open scanner", "s": ""}, "O": {"c": "Flight Systems", "b": "Repair", "s": ""}, "LAlt": {"c": "Flight Systems", "b": "Alternate control hold", "s": ""}, "\u2191": {"c": "Flight Systems", "b": "More system power", "s": ""}, "\u2193": {"c": "Flight Systems", "b": "Less system power", "s": ""}, "\u2190": {"c": "Flight Systems", "b": "Previous system", "s": ""}, "\u2192": {"c": "Flight Systems", "b": "Next system", "s": ""}, "V": {"c": "Flight Systems", "b": "More power (alt)", "s": ""}, "C": {"c": "Flight Systems", "b": "Less power (alt)", "s": ""}, "Z": {"c": "Flight Systems", "b": "Previous system (alt)", "s": ""}, "X": {"c": "Flight Systems", "b": "Next system (alt)\nExit ship", "s": ""}, "H": {"c": "Menus", "b": "Quick-ship", "s": ""}, "Tab": {"c": "Menus", "b": "Data menu", "s": ""}, "Esc": {"c": "Menus", "b": "Cancel", "s": ""}}, "mouse": {"lmb": {"m": {"": "Fire weapon 1"}}, "rmb": {"m": {"": "Fire weapon 2"}}, "mxy": {"m": {"": "Pitch / yaw"}}}}, {"id": "foot", "name": "On Foot", "note": "", "map": {"W": {"c": "Steering", "b": "Forward", "s": ""}, "S": {"c": "Steering", "b": "Back", "s": ""}, "A": {"c": "Steering", "b": "Strafe left", "s": ""}, "D": {"c": "Steering", "b": "Strafe right", "s": ""}, "E": {"c": "Misc", "b": "Activate", "s": ""}, "F": {"c": "Misc", "b": "Hand scanner / flashlight", "s": ""}, "G": {"c": "Weapons", "b": "Throw grenade", "s": ""}, "Q": {"c": "Menus", "b": "Open quick-keys", "s": ""}, "H": {"c": "Menus", "b": "Quick-ship", "s": ""}, "Tab": {"c": "Menus", "b": "Data menu", "s": ""}, "LCtrl": {"c": "Steering", "b": "Sneak", "s": ""}, "Caps": {"c": "Steering", "b": "Toggle always-run", "s": ""}, "npNum": {"c": "Steering", "b": "Auto-move", "s": ""}}, "mouse": {}}]}, {"id": "se", "name": "Space Engineers", "note": "Keys from the official wiki table. Mouse handles pitch and yaw; LMB uses tool/weapon.", "tabs": [{"id": "foot", "name": "On Foot / Jetpack", "note": "", "map": {"W": {"c": "Steering", "b": "Walk / jetpack forward", "s": ""}, "S": {"c": "Steering", "b": "Walk / jetpack backward", "s": ""}, "A": {"c": "Steering", "b": "Side step / jetpack left", "s": ""}, "D": {"c": "Steering", "b": "Side step / jetpack right", "s": ""}, "LShift": {"c": "Steering", "b": "Hold: sprint", "s": ""}, "Caps": {"c": "Steering", "b": "Toggle walk", "s": ""}, "Space": {"c": "Steering", "b": "Jump / jetpack up", "s": ""}, "C": {"c": "Steering", "b": "Crouch / jetpack down", "s": ""}, "Q": {"c": "Steering", "b": "Jetpack roll left", "s": ""}, "E": {"c": "Steering", "b": "Jetpack roll right", "s": ""}, "X": {"c": "Flight Systems", "b": "Jetpack / magnetic boots", "s": ""}, "Z": {"c": "Flight Systems", "b": "Jetpack dampers\nCtrl: match target grid speed", "s": ""}, "G": {"c": "Menus", "b": "Configure engineer toolbar", "s": ""}, "F": {"c": "Misc", "b": "Use / interact", "s": ""}, "J": {"c": "Flight Systems", "b": "Helmet", "s": ""}, "L": {"c": "Flight Systems", "b": "Lights", "s": ""}, "O": {"c": "Menus", "b": "Broadcasting", "s": ""}, "Esc": {"c": "Menus", "b": "Game menu", "s": ""}, "-": {"c": "Menus", "b": "Control menu", "s": ""}}, "mouse": {"lmb": {"m": {"": "Use tool / weapon"}}, "mxy": {"m": {"": "Look"}}}}, {"id": "pilot", "name": "Piloting", "note": "", "map": {"W": {"c": "Throttle", "b": "Thrust forward", "s": ""}, "S": {"c": "Throttle", "b": "Thrust backward", "s": ""}, "A": {"c": "Steering", "b": "Side thrust left", "s": ""}, "D": {"c": "Steering", "b": "Side thrust right", "s": ""}, "Space": {"c": "Steering", "b": "Thrust up\nBrake (wheeled)", "s": ""}, "C": {"c": "Steering", "b": "Thrust down", "s": ""}, "Q": {"c": "Steering", "b": "Roll left", "s": ""}, "E": {"c": "Steering", "b": "Roll right", "s": ""}, "X": {"c": "Flight Systems", "b": "Charge suspension jump (wheeled)", "s": ""}, "Z": {"c": "Flight Systems", "b": "Grid dampers\nCtrl: match target grid speed", "s": ""}, "Y": {"c": "Flight Systems", "b": "Ctrl: toggle power, all grids", "s": ""}, "P": {"c": "Flight Systems", "b": "Landing gear / connectors / handbrake", "s": ""}, "G": {"c": "Menus", "b": "Configure grid toolbar", "s": ""}, "]": {"c": "Camera", "b": "Next camera", "s": ""}, "Esc": {"c": "Menus", "b": "Game menu", "s": ""}, "-": {"c": "Menus", "b": "Control menu", "s": ""}}, "mouse": {"lmb": {"m": {"": "Fire / use tool"}}, "mxy": {"m": {"": "Pitch / yaw"}}}}]}, {"id": "nms", "name": "No Man's Sky (partial)", "note": "Only the keyboard defaults I could confirm are listed (starship thrust, brake, pulse engine, scanner, disembark). Mouse: LMB fires, cursor aims in tethered mode.", "tabs": [{"id": "ship", "name": "Starship", "note": "", "map": {"W": {"c": "Throttle", "b": "Thrust", "s": ""}, "S": {"c": "Throttle", "b": "Brake", "s": ""}, "Space": {"c": "Ship Modes", "b": "Hold: pulse engine\nTake off / land", "s": ""}, "C": {"c": "Flight Systems", "b": "Ship scanner", "s": ""}, "E": {"c": "Flight Systems", "b": "Disembark", "s": ""}}, "mouse": {"lmb": {"m": {"": "Fire weapon (starship)"}}, "mxy": {"m": {"": "Aim / steer"}}}}]}],VIB={"Steering": "#FF7A1A", "Throttle": "#1E90FF", "Flight Systems": "#00D1FF", "Weapons": "#FF2D2D", "Targeting": "#FFD500", "Ship Modes": "#A6FF00", "Camera": "#B040FF", "Menus": "#00E5A0", "Misc": "#B0B8C4", "Movement": "#FF7A1A", "Interaction": "#FFD500", "Menu Access": "#00E5A0", "Look": "#00D1FF", "System": "#B0B8C4", "List Navigation": "#1E90FF", "Select / Back": "#FF7A1A", "Map Control": "#B040FF", "Dialog": "#FFD500", "Unbound": "#8a8f98"},KW=1410,KH=516;
+const q=document.getElementById('q'),$=id=>document.getElementById(id);
+
+const CPAL=['#ff3b30','#ff7a1a','#ffd500','#00e5a0','#00d1ff','#1e90ff','#b040ff','#ff66cc','#ffffff','#b0b8c4','#8a8f98','#444444'];
+function hsv2hex(h,s,v){const f=n=>{const k=(n+h/60)%6;return v-v*s*Math.max(0,Math.min(k,4-k,1))};return '#'+[f(5),f(3),f(1)].map(x=>Math.round(x*255).toString(16).padStart(2,'0')).join('')}
+function hex2hsv(hex){const n=parseInt(hex.slice(1),16),r=(n>>16)/255,g=((n>>8)&255)/255,b=(n&255)/255,mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;let hh=0;if(d){if(mx==r)hh=((g-b)/d+6)%6;else if(mx==g)hh=(b-r)/d+2;else hh=(r-g)/d+4;hh*=60}return[hh,mx?d/mx:0,mx]}
+let CPK=null;
+function closePicker(){if(!CPK)return;CPK.el.remove();window.removeEventListener('mousedown',CPK.od,true);window.removeEventListener('keydown',CPK.ok,true);CPK=null}
+function openPicker(anchor,hex,cb){closePicker();if(!/^#[0-9a-f]{6}$/i.test(hex))hex='#8a8f98';let [H,S,V]=hex2hsv(hex);
+ const el=document.createElement('div');el.className='cpick';
+ el.innerHTML='<div class="cpsv"><i class="cpk"></i></div><input type="range" class="cphue" min="0" max="360" step="1"><div class="cprow"><span class="cpprev"></span><input class="cphex" maxlength="7" spellcheck="false" aria-label="Hex color"></div><div class="cpsws"></div><div class="cprow"><button type="button" class="cpdone">Done</button></div>';
+ const sv=el.querySelector('.cpsv'),kn=el.querySelector('.cpk'),hue=el.querySelector('.cphue'),hx=el.querySelector('.cphex'),pv=el.querySelector('.cpprev'),sws=el.querySelector('.cpsws');
+ const upd=(fire,ov,skipHex)=>{const c=ov||hsv2hex(H,S,V);sv.style.background='linear-gradient(to top,#000,rgba(0,0,0,0)),linear-gradient(to right,#fff,hsl('+H+',100%,50%))';kn.style.left=(S*100)+'%';kn.style.top=((1-V)*100)+'%';hue.value=H;if(!skipHex)hx.value=c;pv.style.background=c;if(fire)cb(c)};
+ const pick=e=>{const r=sv.getBoundingClientRect();S=Math.max(0,Math.min(1,(e.clientX-r.left)/r.width));V=1-Math.max(0,Math.min(1,(e.clientY-r.top)/r.height));upd(true)};
+ sv.onpointerdown=e=>{e.preventDefault();sv.setPointerCapture(e.pointerId);pick(e);sv.onpointermove=pick};sv.onpointerup=()=>{sv.onpointermove=null};
+ hue.oninput=()=>{H=+hue.value;upd(true)};
+ hx.oninput=()=>{let v=hx.value.trim();if(v[0]!='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v)){v=v.toLowerCase();[H,S,V]=hex2hsv(v);upd(true,v,true)}};
+ CPAL.forEach(c=>{const b=document.createElement('button');b.type='button';b.className='cpsw';b.style.background=c;b.title=c;b.onclick=()=>{[H,S,V]=hex2hsv(c);upd(true,c)};sws.appendChild(b)});
+ el.querySelector('.cpdone').onclick=closePicker;
+ document.body.appendChild(el);upd(false,hex.toLowerCase());
+ const r=anchor.getBoundingClientRect(),w=el.offsetWidth,ht=el.offsetHeight;let x=Math.max(8,Math.min(r.left,innerWidth-w-8)),y=r.bottom+8;if(y+ht>innerHeight-8)y=Math.max(8,r.top-ht-8);el.style.left=x+'px';el.style.top=y+'px';
+ CPK={el,anchor,od:e=>{if(el.contains(e.target)||anchor.contains(e.target))return;closePicker()},ok:e=>{if(e.key=='Escape'){e.stopPropagation();closePicker()}}};
+ window.addEventListener('mousedown',CPK.od,true);window.addEventListener('keydown',CPK.ok,true)}
+function mkSwatch(hex,el){const b=el||document.createElement('button');b.type='button';b.className='csw';b._v=hex;b.style.background=hex;
+ Object.defineProperty(b,'value',{get(){return b._v},set(v){b._v=v;b.style.background=v}});
+ b.onclick=e=>{e.stopPropagation();if(CPK&&CPK.anchor==b){closePicker();return}openPicker(b,b._v,v=>{b.value=v;if(b.oninput)b.oninput()})};return b}
+
+const SEC=JSON.parse(localStorage.getItem('x4sec')||'{}');
+document.querySelectorAll('.sec').forEach(s=>{if(SEC[s.dataset.sec]===true||(SEC[s.dataset.sec]===undefined&&s.dataset.closed))s.classList.add('closed');s.querySelector('.sh').onclick=()=>{s.classList.toggle('closed');SEC[s.dataset.sec]=s.classList.contains('closed');localStorage.setItem('x4sec',JSON.stringify(SEC))}});
+const S=JSON.parse(localStorage.getItem('x4v3')||'{}');S.saved=S.saved||{};
+const LED=Object.assign({mode:'off',spd:1,lo:45,hi:65},JSON.parse(localStorage.getItem('x4led')||'{}'));
+const LC=Object.assign({},VIB,JSON.parse(localStorage.getItem('x4leg')||'{}'));Object.keys(LC).forEach(k=>{if(!/^#[0-9a-f]{6}$/i.test(LC[k]))LC[k]=VIB[k]||'#8a8f98'});
+
+let CATS=JSON.parse(localStorage.getItem('x4catlist')||'null')||Object.keys(VIB).filter(c=>c!='Unbound');
+let prof,tabs,cur;const KEYD={},TAS={};
+const clone=o=>JSON.parse(JSON.stringify(o));
+function defTab(pid,tid){const p=PROF.find(x=>x.id==pid);return p&&p.tabs.find(t=>t.id==tid)}
+function loadProfile(id){if(!PROF.find(p=>p.id==id))id=PROF[0].id;prof=id;tabs=norm(clone(S.saved[id]||PROF.find(p=>p.id==id).tabs));tabs.forEach(t=>{if(!t.mouse){const d=defTab(id,t.id);t.mouse=d&&d.mouse?clone(d.mouse):{}}});cur=tabs.find(t=>t.id==S.tab)?S.tab:tabs[0].id}
+function meta(){S.profile=prof;S.tab=cur;localStorage.setItem('x4v3',JSON.stringify(S))}
+function persist(){S.saved[prof]=tabs;meta()}
+const T=()=>tabs.find(t=>t.id==cur),PF=()=>PROF.find(p=>p.id==prof);
+const EMPTY={c:'Unbound',m:{}};
+const get=(t,id)=>t.map[id]||EMPTY;
+function ent(id){const t=T();return t.map[id]||(t.map[id]={c:'Unbound',m:{}})}
+const COMBOS=['','S','C','SC','A','SA','CA','SCA'];
+const dn=c=>[c.includes('C')&&'Ctrl',c.includes('S')&&'Shift',c.includes('A')&&'Alt'].filter(Boolean).join('+');
+const pfx=(c,k)=>c===''?'':(c=='S'&&k.sym)?k.sym:[c.includes('C')&&'CTR',c.includes('S')&&'SH',c.includes('A')&&'ALT'].filter(Boolean).join('+')+':';
+const comboList=(e,k)=>COMBOS.filter(c=>c===''||(c=='S'&&k.sym)||(c in e.m));
+function normEntry(e){if(e.m)return e;const m={};const add=(c,t)=>{if(!t)return;m[c]=m[c]?m[c]+'\n'+t:t};
+ (e.b||'').split('\n').forEach(l=>{const mm=l.match(/^((?:Sh|Shift|Ctrl|Alt)(?:\+(?:Sh|Shift|Ctrl|Alt))*):\s*(.*)$/);
+  if(mm){const p=mm[1].split('+');let c='';if(p.includes('Sh')||p.includes('Shift'))c+='S';if(p.includes('Ctrl'))c+='C';if(p.includes('Alt'))c+='A';add(c,mm[2])}else add('',l)});
+ add('S',e.s||'');return {c:e.c||'Unbound',m}}
+function norm(tabs){tabs.forEach(t=>{Object.keys(t.map).forEach(id=>{t.map[id]=normEntry(t.map[id])})});return tabs}
+const kcol=c=>CATS.includes(c)?(LC[c]||'#8a8f98'):(LC.Unbound||VIB.Unbound);
+function shade(h,f){const n=parseInt(h.slice(1),16);return '#'+[n>>16,(n>>8)&255,n&255].map(v=>Math.round(v*f).toString(16).padStart(2,'0')).join('')}
+const isDark=()=>document.body.classList.contains('dark');
+let shiftOn=false;function labelOf(k,sh){if(k.sym)return sh?k.sym:k.l;if(/^[A-Z]$/.test(k.l))return sh?k.l:k.l.toLowerCase();return k.l}
+let curMod='';const modStr=e=>(e.shiftKey?'S':'')+(e.ctrlKey?'C':'')+(e.altKey?'A':'');
+function setMods(m){curMod=m;shiftOn=m.includes('S');Object.values(KEYD).forEach(d=>{d._l.textContent=labelOf(d._k,shiftOn)});if(window.mrLayer)mrLayer()}
+window.addEventListener('keydown',e=>{if(e.key=='Alt')e.preventDefault();const m=modStr(e);if(m!==curMod)setMods(m)});window.addEventListener('keyup',e=>{if(e.key=='Alt')e.preventDefault();const m=modStr(e);if(m!==curMod)setMods(m)});window.addEventListener('blur',()=>setMods(''));
+function ink(h){const n=parseInt(h.slice(1),16),r=n>>16,g=(n>>8)&255,b=n&255;return (0.299*r+0.587*g+0.114*b)>150?'#111':'#fff'}
+function saveLeg(){localStorage.setItem('x4leg',JSON.stringify(LC))}
+function mkLeg(names){const L=$('leg');L.innerHTML='';names.forEach(n=>{const d=document.createElement('div');d.dataset.cat=n;d.title='Click to recolor';const s=document.createElement('span');s.textContent=n;d.onclick=()=>{if(CPK&&CPK.anchor==d){closePicker();return}openPicker(d,kcol(n),v=>{LC[n]=v;saveLeg();applyColors();renderCats()})};d.append(s);L.appendChild(d)})}
+function relegend(){const seen=[];LAY.forEach(k=>{const c=get(T(),k.id).c;if(c!='Unbound'&&CATS.includes(c)&&!seen.includes(c))seen.push(c)});mkLeg(seen)}
+function applyColors(){const t=T();Object.entries(KEYD).forEach(([id,d])=>{d._c=kcol(get(t,id).c);d._cl=shade(d._c,.55);d.style.setProperty('--c',d._c)});
+ document.querySelectorAll('#leg div').forEach(d=>{const c=kcol(d.dataset.cat);d.style.background=c;d.style.color=ink(c);});
+ document.querySelectorAll('#vlist tr.br').forEach(r=>r.style.setProperty('--c',kcol(get(t,r.dataset.id).c)));
+ document.querySelectorAll('#vlist tr.gh[data-cat]').forEach(g=>g.querySelector('.gt').style.color=kcol(g.dataset.cat));
+ document.querySelectorAll('#vlist select').forEach(s=>{s.style.color=kcol(s.value);[...s.options].forEach(o=>o.style.color=kcol(o.value))})}
+function setField(id,c,val,src){const e=ent(id);e.m[c]=val;let catChanged=false;
+ if(e.c=='Unbound'&&val.trim()){e.c=CATS.includes('Misc')?'Misc':(CATS[0]||'Unbound');catChanged=e.c!='Unbound'}
+ persist();const d=KEYD[id];
+ if(src!='key'&&d){const o=d._lines.find(x=>x.c==c);if(o)o.tx.textContent=val}
+ if(src!='list'){const ta=TAS[id+'|'+c];if(ta)ta.value=val}
+ POPS.forEach(p=>{if(p.id==id&&src!='pop'&&p.tas[c])p.tas[c].value=val});
+ if(catChanged){relegend();applyColors();const sel=document.querySelector('#vlist tr.br[data-id="'+CSS.escape(id)+'"] select');if(sel){sel.value=e.c;sel.style.color=kcol(e.c)}}
+ f()}
+function refreshKey(id){const d=KEYD[id];if(d)buildBody(d,d._k);POPS.filter(p=>p.id==id).forEach(popBody)}
+function addCombo(id,c){const e=ent(id);if(!(c in e.m))e.m[c]='';persist();refreshKey(id);buildList();f();const p=POPS.find(x=>x.id==id);if(p&&p.tas[c])p.tas[c].focus()}
+function delCombo(id,c){const e=ent(id);delete e.m[c];persist();refreshKey(id);buildList();f()}
+function setCat(id,c){ent(id).c=c;persist();relegend();applyColors()}
+function buildBody(d,k){const e=get(T(),k.id),body=d.querySelector('.body');body.innerHTML='';d._lines=[];
+ comboList(e,k).forEach(c=>{const ln=document.createElement('div');ln.className='ln';const pf=document.createElement('span');pf.className='pf';
+  const tx=document.createElement('span');tx.className='tx';tx.textContent=e.m[c]||'';
+  
+  const p=pfx(c,k);if(p)pf.textContent=p+' ';else pf.style.display='none';ln.append(pf,tx);body.appendChild(ln);d._lines.push({c,ln,tx})})}
+const noteEl=$('note');noteEl.contentEditable='true';noteEl.spellcheck=false;noteEl.title='Click to edit this note';
+function defNote(){return ((T().note||'')+' '+(PF().note||'')).trim()}
+function renderNote(){const t=T();noteEl.textContent=(typeof t.noteText=='string')?t.noteText:defNote()}
+noteEl.addEventListener('input',()=>{T().noteText=noteEl.innerText;persist()});
+noteEl.addEventListener('blur',()=>{const t=T();if(!noteEl.innerText.trim()){delete t.noteText;persist();renderNote()}});
+noteEl.addEventListener('paste',e=>{e.preventDefault();document.execCommand('insertText',false,(e.clipboardData||window.clipboardData).getData('text'))});
+function renderKb(){closeAllPops();const kb=$('kb');kb.innerHTML='';for(const k in KEYD)delete KEYD[k];
+ LAY.forEach(k=>{const d=document.createElement('div');d.className='k';
+  d.style.cssText=`left:${k.x}px;top:${k.y}px;width:${k.w}px;height:${k.h}px`;d._cx=k.x+k.w/2;d._cy=k.y+k.h/2;d._k=k;
+  d.innerHTML='<div class="l"></div><div class="body"></div>';d._l=d.querySelector('.l');d._l.textContent=labelOf(k,shiftOn);buildBody(d,k);
+  d.addEventListener('click',()=>openPop(k,d));
+  KEYD[k.id]=d;kb.appendChild(d)});
+ relegend();applyColors();renderNote()}
+function renderTabs(){const g=$('tabs');g.innerHTML='';const sg=$('stabs');sg.innerHTML='';
+ tabs.forEach(t=>{const b=document.createElement('div');b.className='t'+(t.id==cur?' on':'');b.dataset.id=t.id;
+  b.innerHTML='<span></span><small></small>'+(tabs.length>1?'<i title="Remove tab">&#10005;</i>':'');b.firstChild.textContent=t.name;
+  b.onclick=()=>selectTab(t.id);b.ondblclick=e=>{const n=prompt('Rename tab:',t.name);if(n&&n.trim()){t.name=n.trim();persist();renderTabs()}};
+  const x=b.querySelector('i');if(x)x.onclick=e=>{e.stopPropagation();if(confirm('Remove the tab "'+t.name+'" and its bindings?'))removeTab(t.id)};
+  g.appendChild(b);
+  const s=document.createElement('div');s.className=t.id==cur?'on':'';s.textContent=t.name;s.title=t.name;s.dataset.id=t.id;s.onclick=()=>selectTab(t.id);s.ondblclick=()=>{const n=prompt('Rename tab:',t.name);if(n&&n.trim()){t.name=n.trim();persist();renderTabs()}};sg.appendChild(s)});counts()}
+function selectTab(id){if(id==cur)return;cur=id;meta();document.querySelectorAll('#tabs .t,#stabs div').forEach(e=>e.classList.toggle('on',e.dataset.id==cur));renderKb();buildList();f()}
+function removeTab(id){if(tabs.length<2)return;const i=tabs.findIndex(t=>t.id==id);tabs.splice(i,1);if(cur==id)cur=tabs[Math.max(0,i-1)].id;persist();renderTabs();renderKb();buildList();f()}
+$('addtab').onclick=()=>{const n=prompt('Name for the new tab:');if(!n||!n.trim())return;
+ const copy=confirm('Start with a copy of the current tab\'s bindings?\nOK = copy, Cancel = blank tab');
+ const t={id:'t'+Date.now(),name:n.trim(),note:'',map:copy?clone(T().map):{},mouse:copy?clone(T().mouse||{}):{}};tabs.push(t);cur=t.id;persist();renderTabs();renderKb();buildList();f()};
+const MPRE=[{"id": "std", "name": "Standard (5-button)", "rows": [["lmb", "Left button"], ["rmb", "Right button"], ["mmb", "Middle button"], ["mb4", "Back (Mouse 4)"], ["mb5", "Forward (Mouse 5)"], ["wup", "Wheel up"], ["wdn", "Wheel down"], ["mxy", "Move (X / Y axes)"]]}, {"id": "g604", "name": "Logitech G604 (15 controls)", "rows": [["lmb", "Left click"], ["rmb", "Right click"], ["mmb", "Wheel click"], ["wup", "Wheel up"], ["wdn", "Wheel down"], ["wtl", "Wheel tilt left"], ["wtr", "Wheel tilt right"], ["dpu", "DPI up (left edge)"], ["dpd", "DPI down (left edge)"], ["g4", "G4 thumb"], ["g5", "G5 thumb"], ["g6", "G6 thumb"], ["g7", "G7 thumb"], ["g8", "G8 thumb"], ["g9", "G9 thumb"], ["mxy", "Move (X / Y axes)"]]}, {"id": "g502", "name": "Logitech G502 HERO (11 buttons)", "rows": [["lmb", "Left (Button 1)"], ["rmb", "Right (Button 2)"], ["mmb", "Wheel click (Button 3)"], ["mb4", "Back (Button 4)"], ["mb5", "Forward (Button 5)"], ["wup", "Wheel up"], ["wdn", "Wheel down"], ["wtl", "Wheel tilt left"], ["wtr", "Wheel tilt right"], ["g6", "DPI Shift (G6)"], ["g7", "DPI Down (G7)"], ["g8", "DPI Up (G8)"], ["g9", "Profile select (G9)"], ["mxy", "Move (X / Y axes)"]]}, {"id": "naga12", "name": "Razer Naga V2 Pro (12-thumb plate)", "rows": [["lmb", "Left button"], ["rmb", "Right button"], ["mmb", "Middle button"], ["wup", "Wheel up"], ["wdn", "Wheel down"], ["th1", "Thumb 1"], ["th2", "Thumb 2"], ["th3", "Thumb 3"], ["th4", "Thumb 4"], ["th5", "Thumb 5"], ["th6", "Thumb 6"], ["th7", "Thumb 7"], ["th8", "Thumb 8"], ["th9", "Thumb 9"], ["th10", "Thumb 10"], ["th11", "Thumb 11"], ["th12", "Thumb 12"], ["mxy", "Move (X / Y axes)"]]}];
+let MST=JSON.parse(localStorage.getItem('x4mouse')||'null')||{preset:'std',rows:MPRE[0].rows.map(([id,name])=>({id,name}))};let MROWS=MST.rows,MPRESET=MST.preset,MPOS=(MST.pos&&typeof MST.pos=='object'&&!Array.isArray(MST.pos))?MST.pos:{};
+function saveMouse(){localStorage.setItem('x4mouse',JSON.stringify({preset:MPRESET,rows:MROWS,pos:MPOS}))}
+const mouseOf=t=>t.mouse||(t.mouse={});
+const LAYK={};LAY.forEach(k=>LAYK[k.id]=k);
+const LAYERS=[['all','All',['','S','C','SC','A']],['none','None',['']],['S','Shift',['S']],['C','Ctrl',['C']],['SC','Ctrl+Shift',['SC']],['A','Alt',['A']],['more','More',['SA','CA','SCA']]];
+let layer=localStorage.getItem('x4layer')||'all',gby=localStorage.getItem('x4gby')||'type';
+const GCOL=JSON.parse(localStorage.getItem('x4gcol')||'{}');
+const KGROUPS=['Letters','Numbers & symbols','Function keys','Navigation','Numpad','Modifiers & special'];
+function keyGroup(k){const i=k.id;if(/^[A-Z]$/.test(i))return 'Letters';if(k.sym)return 'Numbers & symbols';if(/^F\d+$/.test(i))return 'Function keys';if(i.startsWith('np'))return 'Numpad';
+ if(['\u2191','\u2193','\u2190','\u2192','Home','End','PgUp','PgDn','Ins','Del','PrtSc','ScrLk','Pause'].includes(i))return 'Navigation';return 'Modifiers & special'}
+const colsNow=()=>(LAYERS.find(x=>x[0]==layer)||LAYERS[0])[2];
+function cntLayer(cs){let n=0;const t=T();LAY.forEach(k=>{const e=get(t,k.id);cs.forEach(c=>{if((e.m[c]||'').trim())n++})});const mm=mouseOf(t);MROWS.forEach(({id})=>{const e=mm[id];if(e)cs.forEach(c=>{if((e.m[c]||'').trim())n++})});return n}
+function layerCounts(){document.querySelectorAll('#layers button').forEach(b=>{const L=LAYERS.find(x=>x[0]==b.dataset.l);b.querySelector('small').textContent=cntLayer(L[2])})}
+function renderLayers(){const D=$('layers');D.innerHTML='';LAYERS.forEach(([id,name])=>{const b=document.createElement('button');b.dataset.l=id;b.className=id==layer?'on':'';b.innerHTML='<span></span><small></small>';b.firstChild.textContent=name;
+ b.onclick=()=>{layer=id;localStorage.setItem('x4layer',id);buildList()};D.appendChild(b)});layerCounts()}
+function mkTable(withCat,cols){const t=document.createElement('table');t.className='bt';const th=document.createElement('thead'),tr=document.createElement('tr');
+ const add=(x,c)=>{const e=document.createElement('th');e.textContent=x;if(c)e.className=c;tr.appendChild(e)};add('Key','hk');if(withCat)add('Category','hc');cols.forEach(c=>add(c===''?'None':dn(c)));
+ th.appendChild(tr);t.appendChild(th);t.appendChild(document.createElement('tbody'));return t}
+function cell(txt,pre,fn){const td=document.createElement('td'),w=document.createElement('div');w.className='cw';
+ if(pre){const p=document.createElement('span');p.className='cp';p.textContent=pre;w.appendChild(p)}
+ const ta=document.createElement('textarea');ta.value=txt;ta.rows=Math.max(1,txt.split('\n').length);ta.addEventListener('input',()=>fn(ta.value));w.appendChild(ta);td.appendChild(w);return [td,ta]}
+function setCell(id,c,val){const k=LAYK[id],e=ent(id),keep=c===''||(c=='S'&&k.sym);
+ if(val===''&&!keep)delete e.m[c];else e.m[c]=val;
+ if(e.c=='Unbound'&&val.trim()){e.c=CATS.includes('Misc')?'Misc':(CATS[0]||'Unbound');const sel=document.querySelector('#vlist tr.br[data-id="'+CSS.escape(id)+'"] select');if(sel)sel.value=e.c}
+ persist();refreshKey(id);relegend();applyColors();hl();layerCounts()}
+function buildList(){renderLayers();const L=$('vlist');L.innerHTML='';for(const k in TAS)delete TAS[k];const t=T(),cols=colsNow();
+ $('vnote').textContent=PF().name+' / '+t.name;
+ const groups={},order=gby=='cat'?CATS.concat(['Unassigned']):gby=='type'?KGROUPS:['All keys'];
+ LAY.forEach(k=>{const e=get(t,k.id);const g=gby=='cat'?(CATS.includes(e.c)?e.c:'Unassigned'):gby=='type'?keyGroup(k):'All keys';(groups[g]=groups[g]||[]).push(k)});
+ const tbl=mkTable(true,cols),tb=tbl.querySelector('tbody');
+ order.forEach(g=>{const ks=groups[g];if(!ks)return;
+  if(gby!='none'){const gh=document.createElement('tr');gh.className='gh';gh.dataset.t='k';gh.dataset.g=g;if(gby=='cat'&&g!='Unassigned')gh.dataset.cat=g;
+   const td=document.createElement('td');td.colSpan=cols.length+2;td.innerHTML='<span class="gc">&#9662;</span><span class="gt"></span><small></small>';td.querySelector('.gt').textContent=g;gh.appendChild(td);
+   gh.onclick=()=>{const gk='k|'+g;GCOL[gk]=!GCOL[gk];localStorage.setItem('x4gcol',JSON.stringify(GCOL));filt()};tb.appendChild(gh)}
+  ks.forEach(k=>{const e=get(t,k.id);const r=document.createElement('tr');r.className='br';r._k=k;r.dataset.id=k.id;r.dataset.t='k';r.dataset.g=gby=='none'?'':g;
+   const kc=document.createElement('td');kc.className='kc';kc.textContent=k.l;if(k.sym){const s=document.createElement('small');s.textContent=k.sym;kc.appendChild(s)}r.appendChild(kc);
+   const ct=document.createElement('td'),sel=document.createElement('select');['Unbound'].concat(CATS).forEach(cc=>{const o=document.createElement('option');o.value=cc;o.textContent=cc=='Unbound'?'None':cc;sel.appendChild(o)});
+   sel.value=CATS.includes(e.c)?e.c:'Unbound';sel.onchange=()=>setCat(k.id,sel.value);ct.appendChild(sel);r.appendChild(ct);
+   cols.forEach(c=>{const [td,ta]=cell(e.m[c]||'',(c=='S'&&k.sym)?k.sym:'',v=>setCell(k.id,c,v));TAS[k.id+'|'+c]=ta;r.appendChild(td)});
+   tb.appendChild(r)})});
+ L.appendChild(tbl);buildMouse();applyColors();filt()}
+let mRel=null;
+function applyPreset(id){const p=MPRE.find(x=>x.id==id);MPRESET=id;if(p){MROWS=p.rows.map(([i,n])=>({id:i,name:n}));MPOS={}}saveMouse();buildMouse();filt();layerCounts();if(window.mrRender)mrRender()}
+function addMouseButton(){const n=prompt('Name for the new mouse button:');if(!n||!n.trim())return;MROWS.push({id:'x'+Date.now(),name:n.trim()});MPRESET='custom';saveMouse();buildMouse();filt();layerCounts();if(window.mrRender)mrRender()}
+function holdMouse(){const L=$('mlist');if(!L.style.minHeight)L.style.minHeight=L.offsetHeight+'px'}
+function releaseMouse(){const L=$('mlist');L.style.minHeight='';if(L.querySelector('tr.ghost')){const dp=$('d-vals'),st=dp.scrollTop;buildMouse();dp.scrollTop=st}}
+function ghostify(r,rowObj){const hgt=r.offsetHeight,n=r.children.length;r.className='ghost';r.style.height=hgt+'px';r.innerHTML='';const td=document.createElement('td');td.colSpan=n;td.append('Removed "'+rowObj.name+'" ');
+ const u=document.createElement('button');u.className='undo';u.textContent='Undo';
+ u.onclick=()=>{const kids=[...r.parentNode.children];const idx=kids.slice(0,kids.indexOf(r)).filter(x=>x.classList.contains('br')).length;MROWS.splice(idx,0,rowObj);MPRESET='custom';holdMouse();saveMouse();buildMouse();filt();layerCounts();if(window.mrRender)mrRender()};
+ td.appendChild(u);r.appendChild(td)}
+function buildMouse(){const dp=$('d-vals'),st=dp.scrollTop;const tool=$('mtool');tool.innerHTML='';
+ const refresh=()=>{holdMouse();saveMouse();buildMouse();filt();layerCounts();if(window.mrRender)mrRender()};
+ const sel=document.createElement('select');MPRE.concat([{id:'custom',name:'Custom'}]).forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;sel.appendChild(o)});sel.value=MPRESET;
+ sel.onchange=()=>{holdMouse();applyPreset(sel.value)};
+ const lab=(t,el)=>{const l=document.createElement('label');l.textContent=t+' ';l.appendChild(el);return l};
+ const exCount=()=>MROWS.filter(r=>/^ex\d+$/.test(r.id)).length;
+ const ex=document.createElement('input');ex.type='number';ex.min=0;ex.max=40;ex.value=exCount();ex.style.width='60px';
+ ex.onchange=()=>{const v=Math.max(0,Math.min(40,parseInt(ex.value)||0)),exs=MROWS.filter(r=>/^ex\d+$/.test(r.id));
+  if(v>exs.length){for(let i=exs.length+1;i<=v;i++)MROWS.push({id:'ex'+i,name:'Extra button '+i})}else{const rm=exs.slice(v).map(r=>r.id);MROWS=MROWS.filter(r=>!rm.includes(r.id))}
+  MPRESET='custom';refresh()};
+ const add=document.createElement('button');add.textContent='+ Add button';add.onclick=()=>{const n=prompt('Name for the new mouse button:');if(!n||!n.trim())return;MROWS.push({id:'x'+Date.now(),name:n.trim()});MPRESET='custom';refresh()};
+ const hint=document.createElement('div');hint.className='mhint';hint.textContent='Pick your mouse, or set how many extra buttons it has. Double-click a name to rename it; the \u2715 removes a row and leaves a gap (with Undo) so the rows below stay put.';
+ tool.append(lab('Mouse',sel),lab('Extra buttons',ex),add,hint);
+ const L=$('mlist');L.innerHTML='';const mm=mouseOf(T()),cols=colsNow();const tbl=mkTable(false,cols),tb=tbl.querySelector('tbody');tbl.querySelector('th.hk').style.width='150px';
+ MROWS.forEach(rowObj=>{const {id,name}=rowObj;const r=document.createElement('tr');r.className='br';r._m=id;r._name=name;r.dataset.t='m';r.dataset.g='';
+  const k=document.createElement('td');k.className='kc';k.style.setProperty('--c','#0bd');k.style.fontSize='12px';
+  const nm=document.createElement('span');nm.textContent=name;nm.title='Double-click to rename';nm.ondblclick=()=>{const n=prompt('Rename button:',name);if(n&&n.trim()){rowObj.name=n.trim();MPRESET='custom';refresh()}};
+  const x=document.createElement('button');x.textContent='\u2715';x.title='Remove this button row';
+  x.onclick=()=>{holdMouse();const i=MROWS.indexOf(rowObj);if(i<0)return;MROWS.splice(i,1);MPRESET='custom';sel.value='custom';ex.value=exCount();saveMouse();ghostify(r,rowObj);layerCounts();if(window.mrRender)mrRender()};
+  k.append(nm,x);r.appendChild(k);
+  cols.forEach(c=>{const e=mm[id];const [td]=cell(e?(e.m[c]||''):'','',v=>{const ee=mm[id]||(mm[id]={m:{}});if(v===''&&c!=='')delete ee.m[c];else ee.m[c]=v;persist();layerCounts();if(window.mrRender&&!mrEdit())mrRender()});r.appendChild(td)});
+  tb.appendChild(r)});L.appendChild(tbl);dp.scrollTop=st}
+function filt(){const v=q.value.trim().toLowerCase(),v2=$('vq').value.trim().toLowerCase(),unb=$('unb').checked,t=T(),cols=colsNow(),vis={};
+ document.querySelectorAll('#vlist tr.br,#mlist tr.br').forEach(r=>{let tx,has;
+  if(r._k){tx=keyText(t,r._k);const e=get(t,r._k.id);has=cols.some(c=>(e.m[c]||'').trim())}
+  else{const e=mouseOf(t)[r._m]||{m:{}};tx=('mouse '+r._name+' '+Object.values(e.m).join(' ')).toLowerCase();has=cols.some(c=>(e.m[c]||'').trim())}
+  const hide=(v&&!tx.includes(v))||(v2&&!tx.includes(v2))||(!unb&&!has);const gk=r.dataset.t+'|'+r.dataset.g;
+  r.style.display=(hide||GCOL[gk])?'none':'';if(!hide)vis[gk]=(vis[gk]||0)+1});
+ document.querySelectorAll('tr.gh').forEach(g=>{const gk=g.dataset.t+'|'+g.dataset.g,n=vis[gk]||0;g.style.display=n?'':'none';g.querySelector('small').textContent=n;g.classList.toggle('closed',!!GCOL[gk])})}
+function keyText(t,k){const e=get(t,k.id);return (k.l+' '+(k.sym||'')+' '+Object.values(e.m).join(' ')).toLowerCase()}
+function counts(){const v=q.value.trim().toLowerCase();document.querySelectorAll('#tabs .t').forEach(b=>{const t=tabs.find(x=>x.id==b.dataset.id),s=b.querySelector('small');
+ const n=v?LAY.filter(k=>keyText(t,k).includes(v)).length:0;s.textContent=n;s.style.display=v?'inline':'none'})}
+function hl(){const v=q.value.trim().toLowerCase();document.body.classList.toggle('s',!!v);const t=T();
+ LAY.forEach(k=>{const d=KEYD[k.id];if(d)d.classList.toggle('hit',!!v&&keyText(t,k).includes(v))});counts()}
+function f(){hl();filt();layerCounts()}
+q.addEventListener('input',f);q.addEventListener('contextmenu',e=>{e.preventDefault();q.value='';f();q.focus()});
+$('unb').onchange=filt;const vq=$('vq');vq.addEventListener('input',filt);vq.addEventListener('contextmenu',e=>{e.preventDefault();vq.value='';filt()});
+const gbyEl=$('gby');gbyEl.value=gby;gbyEl.onchange=()=>{gby=gbyEl.value;localStorage.setItem('x4gby',gby);buildList()};
+const dbtn=$('dbtn');function drawer(open){document.body.classList.toggle('open',open);dbtn.innerHTML=open?'&#10005;':'&#9776;'}
+dbtn.onclick=()=>drawer(!document.body.classList.contains('open'));
+document.addEventListener('mousedown',e=>{if(!document.body.classList.contains('open'))return;if(e.target.closest('#drawer,#dbtn,#rdrawer,#rbtn,.pop,.ipop,.impop,.tourx,.cpick'))return;drawer(false)});
+document.querySelectorAll('#dtabs span').forEach(s=>s.onclick=()=>{document.querySelectorAll('#dtabs span').forEach(x=>x.classList.toggle('on',x==s));document.querySelectorAll('.dp').forEach(p=>p.classList.toggle('on',p.id=='d-'+s.dataset.d))});
+const BUILTIN=PROF.slice();let HID=[];try{HID=JSON.parse(localStorage.getItem('kmhidden')||'[]')}catch(e){}if(!Array.isArray(HID))HID=[];
+function saveHid(){localStorage.setItem('kmhidden',JSON.stringify(HID))}
+const CUSTOM=JSON.parse(localStorage.getItem('x4custom')||'[]');
+function rebuildProf(){PROF.length=0;BUILTIN.forEach(p=>{if(!HID.includes(p.id))PROF.push(p)});CUSTOM.forEach(c=>PROF.push(c))}
+rebuildProf();if(!PROF.length){HID=[];saveHid();rebuildProf()}
+function saveCustom(){localStorage.setItem('x4custom',JSON.stringify(CUSTOM))}
+function renderPills(){const PL=$('pills');PL.innerHTML='';PROF.forEach(p=>{const b=document.createElement('button');b.className='pill';b.dataset.id=p.id;const s=document.createElement('span');s.textContent=p.name;b.appendChild(s);
+ b.onclick=()=>{S.tab=null;loadProfile(p.id);meta();drawer(false);renderAll()};
+ if(PROF.length>1){const x=document.createElement('span');x.className='px2';x.textContent='\u2715';x.title='Remove this game';x.onclick=ev=>{ev.stopPropagation();removeGame(p.id)};b.appendChild(x)}
+ PL.appendChild(b)});updRestore()}
+function updRestore(){$('rsth').style.display=HID.length?'':'none'}
+function doRemove(id){const i=PROF.findIndex(p=>p.id==id);if(i<0||PROF.length<=1)return;PROF.splice(i,1);const ci=CUSTOM.findIndex(c=>c.id==id);
+ if(ci>=0){CUSTOM.splice(ci,1);saveCustom()}else if(BUILTIN.some(b=>b.id==id)){if(!HID.includes(id))HID.push(id);saveHid()}
+ delete S.saved[id];if(prof==id){S.tab=null;loadProfile(PROF[0].id)}meta();renderPills();renderAll()}
+function removeGame(id){const p=PROF.find(x=>x.id==id);if(!p)return;if(PROF.length<=1){alert('You cannot remove the last game.');return}if(!confirm('Remove "'+p.name+'" and its bindings?'))return;doRemove(id)}
+renderPills();updRestore();
+function renderAll(){renderTabs();renderKb();buildList();document.querySelectorAll('.pill').forEach(b=>b.classList.toggle('on',b.dataset.id==prof));
+ $('pinfo').textContent='Showing '+PF().name+' ('+tabs.length+' tab'+(tabs.length>1?'s':'')+'). '+(PF().note||'');f();if(window.mrRender)mrRender();$('gtitle').textContent=PF().name;document.title='Keymap \u2013 '+PF().name}
+const MODES=[['off','RGB Off (legend colors) - default'],['wave','Rainbow Wave (left to right)'],['breathe','Breathing Color Cycle'],['ripple','Center Ripple'],['cascade','Diagonal Cascade']];
+MODES.forEach(([id,n])=>{const l=document.createElement('label');l.className='r';l.innerHTML='<input type="radio" name="led" value="'+id+'"> '+n;
+ const r=l.firstChild;r.checked=LED.mode==id;r.onchange=()=>{LED.mode=id;saveLed()};$('modes').appendChild(l)});
+const spd=$('spd'),lo=$('lo'),hi=$('hi');spd.value=LED.spd;lo.value=LED.lo;hi.value=LED.hi;
+function saveLed(){localStorage.setItem('x4led',JSON.stringify(LED))}
+spd.oninput=()=>{LED.spd=+spd.value;saveLed()};
+function dual(){const a=+lo.min,b=+lo.max;$('fill').style.left=((LED.lo-a)/(b-a)*100)+'%';$('fill').style.right=(100-(LED.hi-a)/(b-a)*100)+'%';
+ $('brd').textContent='Darkest '+LED.lo+'%  -  Brightest '+LED.hi+'%  (breathing mode fades between them)'}
+lo.oninput=()=>{if(+lo.value>LED.hi-5)lo.value=LED.hi-5;LED.lo=+lo.value;saveLed();dual()};
+hi.oninput=()=>{if(+hi.value<LED.lo+5)hi.value=LED.lo+5;LED.hi=+hi.value;saveLed();dual()};dual();
+function saveCats(){localStorage.setItem('x4catlist',JSON.stringify(CATS))}
+function renderCats(){const L=$('catlist');L.innerHTML='';CATS.forEach(n=>{const r=document.createElement('div');r.className='cr';
+ const i=mkSwatch(LC[n]||'#8a8f98');const s=document.createElement('span');s.className='cn';s.textContent=n;s.style.color=i.value;
+ i.oninput=()=>{LC[n]=i.value;saveLeg();s.style.color=i.value;applyColors()};
+ const x=document.createElement('button');x.textContent='\u2715';x.title='Remove category';
+ x.onclick=()=>{if(confirm('Remove the category "'+n+'"? Keys using it become uncolored.')){CATS=CATS.filter(c=>c!=n);saveCats();renderCats();relegend();buildList()}};
+ r.append(i,s,x);L.appendChild(r)})}
+$('cadd').onclick=()=>{const n=$('cname').value.trim();if(!n||n=='Unbound'||CATS.includes(n)){alert(!n?'Enter a category name.':'That category already exists.');return}
+ CATS.push(n);LC[n]=$('ccol').value;saveCats();saveLeg();$('cname').value='';renderCats();buildList()};
+$('lrst').onclick=()=>{if(!confirm('Reset the legend categories and colors to the defaults?'))return;Object.keys(LC).forEach(k=>delete LC[k]);Object.assign(LC,VIB);CATS=Object.keys(VIB).filter(c=>c!='Unbound');localStorage.removeItem('x4leg');localStorage.removeItem('x4catlist');renderCats();relegend();buildList()};
+mkSwatch('#ff66cc',$('ccol'));renderCats();
+$('rstg').onclick=()=>{if(confirm('Reset "'+PF().name+'" to its default tabs and bindings?')){delete S.saved[prof];S.tab=null;loadProfile(prof);meta();renderAll()}};
+$('rst').onclick=()=>{if(confirm('Reset ALL games to their default tabs and bindings?')){localStorage.removeItem('x4v3');location.reload()}};
+const SETKEYS=['x4v3','x4custom','x4leg','x4catlist','x4mouse','x4led','x4layer','x4gby','x4gcol','x4sec','kmtheme','kmdrawer','x4dw','kmmfs','kmmanualmd','kmhidden','kmrdw','kmrtheme','kmrlay'];
+$('exp').onclick=()=>{persist();const data={};SETKEYS.forEach(k=>{const v=localStorage.getItem(k);if(v===null)return;try{data[k]=JSON.parse(v)}catch(e){data[k]=v}});
+ const o={format:'keymap-settings',version:5,exported:new Date().toISOString(),data};
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(o,null,2)],{type:'application/json'}));a.download='keymap-settings.json';a.click()};
+const isSettingsFile=o=>!!o&&(o.format=='keymap-settings'||o.format=='keyboard-map-settings');
+const SETTYPE={x4v3:'o',x4custom:'a',x4leg:'o',x4catlist:'a',x4mouse:'o',x4led:'o',x4layer:'s',x4gby:'s',x4gcol:'o',x4sec:'o',kmtheme:'s',kmdrawer:'s',x4dw:'n',kmmfs:'n',kmmanualmd:'s',kmhidden:'a',kmrdw:'n',kmrtheme:'s',kmrlay:'s'};
+function okType(k,v){const t=SETTYPE[k];if(t=='a')return Array.isArray(v);if(t=='o')return v&&typeof v=='object'&&!Array.isArray(v);if(t=='s')return typeof v=='string'&&v.length<2000000;if(t=='n')return typeof v=='number'&&isFinite(v);return false}
+function applySettings(o){if(!confirm('Replace ALL your current settings, games, bindings and manual edits with the contents of this file?'))return false;
+ SETKEYS.forEach(k=>localStorage.removeItem(k));Object.keys(o.data).forEach(k0=>{let k=k0,v=o.data[k0];if(k0=='kmmanual'&&typeof v=='string'&&!('kmmanualmd' in o.data)){k='kmmanualmd';v=mdFromHtml(v)}if(!SETKEYS.includes(k)||!okType(k,v))return;if(k=='x4leg')Object.keys(v).forEach(c=>{if(!/^#[0-9a-f]{6}$/i.test(v[c]))delete v[c]});localStorage.setItem(k,typeof v=='string'?v:JSON.stringify(v))});location.reload();return true}
+function splitSh(k,txt){if(!k.sym)return{b:txt,s:''};const ls=txt?txt.split('\n'):[];return{b:ls.filter(l=>!l.startsWith('Sh:')).join('\n'),s:ls.filter(l=>l.startsWith('Sh:')).map(l=>l.slice(3).trim()).join('\n')}}
+$('imp').onclick=()=>$('impf').click();
+$('impf').onchange=e=>{const fl=e.target.files[0];if(!fl)return;const rd=new FileReader();rd.onload=()=>{try{const o=JSON.parse(rd.result);
+  if(isSettingsFile(o)&&o.data&&typeof o.data=='object'){applySettings(o);return}
+  alert('That is not a settings file. To add a single game from a file, use "Add New Game (JSON)" instead.')}catch(err){alert('Could not read that file: '+err.message)}};rd.readAsText(fl);e.target.value=''};
+const ip=$('impop'),dz=$('dropz'),found=$('ifound'),iadd=$('iadd');let pend=null,gseq=0;
+function uniqueName(n){const has=x=>PROF.some(p=>p.name.toLowerCase()==x.toLowerCase());if(!has(n))return n;let i=2;while(has(n+' '+i))i++;return n+' '+i}
+function singleTabs(o){let tin=null;
+ if(Array.isArray(o.tabs))tin=o.tabs;
+ else if(o.saved&&typeof o.saved=='object'){const pid=(o.profile&&o.saved[o.profile])?o.profile:Object.keys(o.saved)[0];tin=o.saved[pid]}
+ else if(o&&typeof o=='object'){const B=o.bindings||o;tin=clone(BUILTIN[0].tabs);let any=false;tin.forEach(t=>{const mb=B[t.name];if(!mb||typeof mb!='object')return;any=true;t.map={};
+  Object.keys(mb).forEach(kk=>{const i=+kk.split('#').pop(),k=LAY[i];if(!k||!mb[kk])return;const sp=splitSh(k,String(mb[kk]));t.map[k.id]={c:'Misc',b:sp.b,s:sp.s}})});if(!any)return null}
+ return Array.isArray(tin)&&tin.length&&tin.every(t=>t&&typeof t.map=='object')?tin:null}
+function addGameTabs(name,tin0,ex,notes){let tin;try{tin=norm(clone(tin0))}catch(e){notes.push('"'+name+'" could not be read.');return null}
+ let n=0;tin.forEach((t,i)=>{t.id=t.id||('t'+Date.now()+i);t.name=t.name||('Tab '+(i+1));t.note=t.note||'';t.mouse=t.mouse||{};n+=Object.keys(t.map).length});
+ if(!n){notes.push('"'+name+'" has no bindings, so it was skipped.');return null}
+ const fin=uniqueName(name);const p={id:'c'+Date.now()+'_'+(gseq++),name:fin,note:'Imported bindings.',tabs:tin};
+ if(ex){if(Array.isArray(ex.cats))ex.cats.forEach(c=>{if(typeof c=='string'&&c&&c!='Unbound'&&!CATS.includes(c))CATS.push(c)});
+  if(ex.legendColors&&typeof ex.legendColors=='object')Object.keys(ex.legendColors).forEach(c=>{if(/^#[0-9a-f]{6}$/i.test(ex.legendColors[c])&&!(c in LC))LC[c]=ex.legendColors[c]});
+  if(Array.isArray(ex.mouseRows)){ex.mouseRows.forEach(r=>{if(r&&r.id&&r.name&&!MROWS.some(x=>x.id==r.id))MROWS.push({id:String(r.id),name:String(r.name)})});MPRESET='custom';saveMouse()}}
+ saveCats();saveLeg();renderCats();PROF.push(p);CUSTOM.push(p);saveCustom();
+ if(fin!==name)notes.push('A game named "'+name+'" already exists, so it was added as "'+fin+'".');return p}
+function refreshAdd(){if(!pend){iadd.disabled=true;return}iadd.disabled=pend.kind=='one'?!($('iname').value.trim()):!found.querySelector('input.gchk:checked')}
+function openAdd(){ip.style.display='block';pend=null;found.style.display='none';found.innerHTML='';dz.style.display='block';iadd.disabled=true}
+function inspectAdd(o,fname){found.style.display='block';found.innerHTML='';pend=null;
+ if(isSettingsFile(o)&&o.data&&typeof o.data=='object'){const d=o.data,sv=(d.x4v3&&d.x4v3.saved)||{},games=[],cu=Array.isArray(d.x4custom)?d.x4custom:[],cids=new Set(cu.map(c=>c&&c.id));
+  cu.forEach(c=>{const t=c&&(sv[c.id]||c.tabs);if(c&&c.name&&Array.isArray(t))games.push({name:c.name,tabs:t})});
+  Object.keys(sv).forEach(id=>{if(cids.has(id))return;const b=BUILTIN.find(x=>x.id==id);if(b&&Array.isArray(sv[id]))games.push({name:b.name,tabs:sv[id]})});
+  if(!games.length){found.textContent='This settings file has no games to add.';return}
+  pend={kind:'set',games,ex:{cats:d.x4catlist,legendColors:d.x4leg,mouseRows:d.x4mouse&&d.x4mouse.rows}};
+  const nt=document.createElement('div');nt.className='gnote';nt.textContent='This is a settings file. Choose the games to add:';found.appendChild(nt);
+  games.forEach((g,i)=>{const l=document.createElement('label');l.className='grow';const c=document.createElement('input');c.type='checkbox';c.className='gchk';c.value=i;c.checked=true;c.onchange=refreshAdd;l.append(c,document.createTextNode(g.name));found.appendChild(l)})}
+ else{const tin=singleTabs(o);if(!tin){found.textContent='That file does not contain keyboard bindings.';return}
+  pend={kind:'one',tin,ex:o};const l=document.createElement('label');l.textContent='Game name (required)';l.style.cssText='display:block;font-size:12px;color:#9ad;margin-bottom:3px';
+  const inp=document.createElement('input');inp.id='iname';inp.maxLength=60;inp.value=(o.game||fname.replace(/\.json$/i,'')||'').toString().slice(0,60);inp.style.cssText='width:100%;box-sizing:border-box;background:#2b2d31;color:#fff;border:1px solid #666;border-radius:5px;padding:7px;font-size:14px';
+  inp.oninput=refreshAdd;inp.onkeydown=e=>{if(e.key=='Enter'&&!iadd.disabled)iadd.click()};found.append(l,inp);inp.focus();inp.select()}
+ refreshAdd()}
+function readAdd(f){const rd=new FileReader();rd.onload=()=>{try{inspectAdd(JSON.parse(rd.result),f.name)}catch(err){found.style.display='block';found.textContent='Could not read that file: '+err.message;pend=null;refreshAdd()}};rd.readAsText(f)}
+$('addb').onclick=openAdd;$('icancel').onclick=()=>{ip.style.display='none'};dz.onclick=()=>$('addf').click();
+$('addf').onchange=e=>{const f=e.target.files[0];if(f)readAdd(f);e.target.value=''};
+ip.addEventListener('dragover',e=>{e.preventDefault();ip.classList.add('over')});ip.addEventListener('dragleave',()=>ip.classList.remove('over'));
+ip.addEventListener('drop',e=>{e.preventDefault();ip.classList.remove('over');const f=e.dataTransfer.files[0];if(f)readAdd(f)});
+['dragover','drop'].forEach(ev=>window.addEventListener(ev,e=>{if(!e.target.closest('#impop'))e.preventDefault()}));
+iadd.onclick=()=>{if(!pend||iadd.disabled)return;const notes=[];let last=null;
+ if(pend.kind=='one'){last=addGameTabs($('iname').value.trim(),pend.tin,pend.ex,notes)}
+ else found.querySelectorAll('input.gchk:checked').forEach(c=>{const g=pend.games[+c.value],r=addGameTabs(g.name,g.tabs,pend.ex,notes);if(r)last=r});
+ if(last){S.tab=null;loadProfile(last.id);meta();renderPills();renderAll();ip.style.display='none'}
+ if(notes.length)alert(notes.join('\n'))};
+const dd=$('dlgdel'),ds=$('delsel');
+function updDel(){const last=PROF.length<=1;$('delgo').disabled=last;$('delhint').textContent=last?'You cannot remove the last game.':(BUILTIN.some(b=>b.id==ds.value)?'This built-in game will be hidden and its edits cleared. Use Restore Removed Games to bring it back with its default bindings.':'This imported game and its bindings will be deleted permanently.')}
+$('delb').onclick=()=>{ds.innerHTML='';PROF.forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name+(BUILTIN.some(b=>b.id==p.id)?' (built-in)':' (imported)');ds.appendChild(o)});ds.value=prof;updDel();dd.style.display='block'};
+ds.onchange=updDel;$('delcancel').onclick=()=>{dd.style.display='none'};$('delgo').onclick=()=>{const id=ds.value;dd.style.display='none';doRemove(id)};
+$('rsth').onclick=()=>{if(!HID.length)return;HID=[];saveHid();rebuildProf();renderPills();renderAll()};
+window.addEventListener('keydown',e=>{if(e.key!='Escape')return;if(ip.style.display=='block')ip.style.display='none';if(dd.style.display=='block')dd.style.display='none'});
+const POPS=[];let hp=null,hoverT=null,hideT=null;
+function closePop(p){const i=POPS.indexOf(p);if(i>=0)POPS.splice(i,1);p.el.remove();if(hp===p)hp=null}
+function closeAllPops(){POPS.slice().forEach(closePop)}
+function schedHide(){clearTimeout(hideT);hideT=setTimeout(()=>{if(hp&&!hp.pinned&&!hp.el.contains(document.activeElement)&&!hp.el.matches(':hover'))closePop(hp)},350)}
+function popBody(p){const k=LAY.find(x=>x.id==p.id),e=get(T(),k.id),box=p.box;box.innerHTML='';p.tas={};
+ comboList(e,k).forEach(c=>{const l=document.createElement('label');const isSym=(c=='S'&&k.sym);
+  l.textContent=c===''?(k.sym?'Key "'+k.l+'"':'Binding'):isSym?'Shift symbol "'+k.sym+'"':dn(c)+'+'+k.l;
+  if(c!==''&&!isSym){const x=document.createElement('button');x.className='rm';x.textContent='\u2715';x.title='Remove this combo';x.onclick=()=>delCombo(k.id,c);l.appendChild(x)}
+  const ta=document.createElement('textarea');ta.value=e.m[c]||'';ta.rows=Math.max(2,ta.value.split('\n').length);
+  ta.addEventListener('input',()=>setField(k.id,c,ta.value,'pop'));p.tas[c]=ta;box.append(l,ta)});
+ const ad=document.createElement('div');ad.className='addc';
+ ad.innerHTML='<span>Add combo:</span><label><input type="checkbox" value="C">Ctrl</label><label><input type="checkbox" value="S">Shift</label><label><input type="checkbox" value="A">Alt</label><button>+ Add</button>';
+ ad.querySelector('button').onclick=()=>{const cs=[...ad.querySelectorAll('input:checked')].map(i=>i.value);const c=['S','C','A'].filter(x=>cs.includes(x)).join('');if(c)addCombo(k.id,c)};
+ box.appendChild(ad)}
+function openPop(k,d){const pin=POPS.find(p=>p.id==k.id&&p.pinned);if(pin){pin.el.style.zIndex=27;const ta=Object.values(pin.tas)[0];if(ta)ta.focus();return}
+ if(hp&&hp.id==k.id){closePop(hp);return}showPop(k,d);const ta=hp&&Object.values(hp.tas)[0];if(ta)ta.focus()}
+document.addEventListener('mousedown',e=>{if(hp&&!hp.pinned&&!e.target.closest('.pop,.k,.ipop'))closePop(hp)});
+document.addEventListener('keydown',e=>{if(e.key=='Escape'&&hp&&!hp.pinned)closePop(hp)});
+function showPop(k,d){if(POPS.some(p=>p.id==k.id&&(p.pinned||p===hp)))return;if(hp&&!hp.pinned)closePop(hp);
+ const el=document.createElement('div');el.className='pop';
+ el.innerHTML='<div class="ph"><span class="pk"></span><span class="pb"><button class="pp" title="Lock in view">&#128275;</button><button class="px" title="Close">&#10005;</button></span></div><div class="box"></div>';
+ el.querySelector('.pk').textContent=k.sym?k.l+'  /  \u21E7 '+k.sym:k.l;
+ const p={id:k.id,el,pinned:false,tas:{},box:el.querySelector('.box')};popBody(p);
+ document.body.appendChild(el);POPS.push(p);hp=p;
+ const r=d.getBoundingClientRect();let left=r.right+8;if(left+290>innerWidth)left=Math.max(8,r.left-290);let top=Math.min(r.top,innerHeight-el.offsetHeight-8);el.style.left=left+'px';el.style.top=Math.max(8,top)+'px';
+ 
+ const pp=el.querySelector('.pp');pp.onclick=()=>{p.pinned=!p.pinned;el.classList.toggle('pinned',p.pinned);pp.innerHTML=p.pinned?'&#128274;':'&#128275;';pp.title=p.pinned?'Unlock':'Lock in view';if(p.pinned&&hp===p)hp=null;else if(!p.pinned)hp=p};
+ el.querySelector('.px').onclick=()=>closePop(p);
+ const hd=el.querySelector('.ph');hd.onpointerdown=ev=>{if(ev.target.closest('button'))return;const ox=ev.clientX-el.offsetLeft,oy=ev.clientY-el.offsetTop;hd.setPointerCapture(ev.pointerId);
+  hd.onpointermove=m=>{el.style.left=(m.clientX-ox)+'px';el.style.top=(m.clientY-oy)+'px'};hd.onpointerup=()=>{hd.onpointermove=null;hd.onpointerup=null}}}
+let tphase=0,last=performance.now();const MAXD=Math.hypot(KW/2,KH/2);
+function col(d,t){const L0=LED.hi;let h,L=L0;
+ if(LED.mode=='wave')h=d._cx/KW*360-t*70;
+ else if(LED.mode=='breathe'){h=t*40;L=LED.lo+(LED.hi-LED.lo)*(0.5+0.5*Math.sin(t*2.2))}
+ else if(LED.mode=='ripple')h=Math.hypot(d._cx-KW/2,d._cy-KH/2)/MAXD*360-t*90;
+ else h=(d._cx/KW*200+d._cy/KH*200)-t*80;
+ return [((h%360)+360)%360,L]}
+function loop(now){const dt=(now-last)/1000;last=now;tphase+=dt*LED.spd;const dk=isDark(),gray=dk?'#6f747c':'#a3a8b0';
+ Object.values(KEYD).forEach(d=>{let lc,sh='';
+  if(LED.mode=='off')lc=dk?d._c:d._cl;
+  else{const [h,L0]=col(d,tphase);const L=dk?L0:L0*0.72;lc='hsl('+h+',100%,'+L+'%)';if(dk)sh=';text-shadow:0 0 5px hsl('+h+',100%,'+Math.max(LED.lo-12,L-8)+'%)'}
+  d._l.style.cssText='color:'+lc+sh;
+  d._lines.forEach(o=>{o.ln.style.cssText=o.c==curMod?'color:'+lc+sh+';font-weight:800;order:-1':'color:'+gray+';font-weight:500'})});
+ requestAnimationFrame(loop)}
+const INFO={"ctl": ["Controls help", ["<b>Keyboard LED:</b> pick a lighting pattern, speed and the darkest / brightest levels (two handles). RGB Off (default) colors the active bindings by legend category. The darkest level only affects Breathing.", "<b>Legend categories:</b> recolor a category with its swatch, remove it with &#10005;, or add your own. You can also click a legend block under the keyboard to recolor it. A removed category leaves its keys uncolored.", "<b>Sections:</b> click a section title to collapse or expand it. Your choice is remembered.", "<b>Tabs:</b> double-click a tab to rename it, press its &#10005; to remove it, or press + Tab to add one.", "<b>Tip:</b> right-click the search box to clear it."]], "vals": ["Bindings help", ["The table has one row per key and one column per modifier layer. Type in a cell to set that binding; clearing a combo cell removes it.", "<b>Layer buttons</b> (All, None, Shift, Ctrl, Ctrl+Shift, Alt, More) choose which columns show. The count on each button is how many bindings are set. <b>More</b> holds Shift+Alt, Ctrl+Alt and Ctrl+Shift+Alt.", "<b>Group by</b> sorts rows by key type or by legend category. Click a group heading to collapse it.", "<b>Mouse bindings:</b> pick your mouse from the list (it sets the rows), or choose <b>Custom</b> and set the number of <b>Extra buttons</b>. <b>+ Add button</b> adds a named row, double-click a name to rename it, and &#10005; removes a row. Your mouse layout is shared by every game.", "The Category dropdown sets a key's color. Type in the filter to narrow the rows; right-click it to clear."]], "games": ["Games help", ["Pick a game to load its bindings and its own set of tabs. The drawer closes after you choose.", "You can add, rename or remove tabs afterwards, and edit any binding.", "<b>Export Settings</b> saves everything you can edit, for all games, to one JSON file: bindings, tabs, notes, mouse rows, categories, LED settings, the manual and view choices.", "<b>Import Settings</b> loads a settings file and replaces your current settings after you confirm.", "<b>Add New Game</b> adds one game from a file (drag it into the box or click it). A settings file lets you pick which games to add. Categories and mouse rows from the file are added too.", "<b>Delete Game</b> or the red &#10005; on a pill (shown on hover) removes a game. Built-in games are hidden and can be brought back with <b>Restore Removed Games</b>.", "The Data section stays at the bottom while the game list scrolls."]], "main": ["Keyboard help", ["Click any key to open its popover and edit its bindings there. The keys themselves are display-only.", "The popover lists the key and its set combos. Use <b>Add combo</b> to set Ctrl+E, Ctrl+Shift+E and so on, and the lock button to keep it in view.", "Hold <b>Shift</b>, <b>Ctrl</b> and/or <b>Alt</b> to see that combination: its binding lights up in the legend color and the others turn gray. Shift also swaps letters and symbols.", "Click outside or press Esc to close an unlocked popover.", "Right-click the search box to clear it."]]};const IPS=[];let iHide=null;
+function closeIp(p){const i=IPS.indexOf(p);if(i>=0)IPS.splice(i,1);p.el.remove()}
+function schedIp(){clearTimeout(iHide);iHide=setTimeout(()=>IPS.slice().forEach(p=>{if(!p.pinned&&!p.el.matches(':hover')&&!p.icon.matches(':hover'))closeIp(p)}),350)}
+function setIpLock(p,v){p.pinned=v;p.el.classList.toggle('pinned',v);const b=p.el.querySelector('.ip');b.innerHTML=v?'&#128274;':'&#128275;';b.title=v?'Unlock':'Lock in view'}
+function showInfo(icon,lock){const k=icon.dataset.info;let p=IPS.find(x=>x.k==k);
+ if(p){if(lock)setIpLock(p,!p.pinned);return}
+ const [title,items]=INFO[k],el=document.createElement('div');el.className='ipop';
+ el.innerHTML='<div class="ih"><span></span><span class="ib"><button class="ip" title="Lock in view">&#128275;</button><button class="ix" title="Close">&#10005;</button></span></div><ul></ul>';
+ el.querySelector('.ih span').textContent=title;const ul=el.querySelector('ul');items.forEach(t=>{const li=document.createElement('li');li.innerHTML=t;ul.appendChild(li)});
+ document.body.appendChild(el);p={k,el,icon,pinned:false};IPS.push(p);
+ const r=icon.getBoundingClientRect();let left=r.right+10;if(left+340>innerWidth)left=Math.max(8,r.left-340);el.style.left=left+'px';el.style.top=Math.max(8,Math.min(r.top,innerHeight-el.offsetHeight-8))+'px';
+ el.onmouseenter=()=>clearTimeout(iHide);el.onmouseleave=schedIp;
+ el.querySelector('.ip').onclick=()=>setIpLock(p,!p.pinned);el.querySelector('.ix').onclick=()=>closeIp(p);
+ if(lock)setIpLock(p,true);
+ const hd=el.querySelector('.ih');hd.onpointerdown=ev=>{if(ev.target.closest('button'))return;const ox=ev.clientX-el.offsetLeft,oy=ev.clientY-el.offsetTop;hd.setPointerCapture(ev.pointerId);
+  hd.onpointermove=m=>{el.style.left=(m.clientX-ox)+'px';el.style.top=(m.clientY-oy)+'px'};hd.onpointerup=()=>{hd.onpointermove=null;hd.onpointerup=null}}}
+document.querySelectorAll('.info').forEach(ic=>{ic.onmouseenter=()=>{clearTimeout(iHide);showInfo(ic,false)};ic.onmouseleave=schedIp;ic.onclick=()=>showInfo(ic,true)});
+const bmsSec=document.querySelector('.sec[data-sec="bms"]');bmsSec.addEventListener('mouseleave',()=>{clearTimeout(mRel);mRel=setTimeout(releaseMouse,500)});bmsSec.addEventListener('mouseenter',()=>clearTimeout(mRel));
+
+const MDSKIP=new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','NOSCRIPT','TEMPLATE','SVG','MATH','LINK','META']);
+function mdFromHtml(html){const doc=new DOMParser().parseFromString('<body>'+String(html)+'</body>','text/html'),out=[];
+ const inl=n=>{let s='';n.childNodes.forEach(c=>{if(c.nodeType==3)s+=c.nodeValue.replace(/\s+/g,' ');else if(c.nodeType==1){const t=c.tagName;if(MDSKIP.has(t)||(t=='A'&&c.classList.contains('topl'))||t=='MARK'&&false)return;
+  if(t=='B'||t=='STRONG'){const x=inl(c).trim();if(x)s+='**'+x+'**'}else if(t=='I'||t=='EM'){const x=inl(c).trim();if(x)s+='*'+x+'*'}else if(t=='CODE')s+='`'+c.textContent+'`';else if(t=='BR')s+=' ';else s+=inl(c)}});return s};
+ const blk=n=>{n.childNodes.forEach(c=>{if(c.nodeType==3){const t=c.nodeValue.replace(/\s+/g,' ').trim();if(t)out.push(t,'')}
+  else if(c.nodeType==1){const t=c.tagName;if(MDSKIP.has(t))return;
+   if(/^H[1-6]$/.test(t)){const x=inl(c).trim();if(x)out.push((t=='H1'?'# ':'## ')+x,'')}
+   else if(t=='UL'||t=='OL'){let i=0;[...c.children].forEach(li=>{if(li.tagName=='LI'){i++;out.push((t=='OL'?i+'. ':'- ')+inl(li).trim())}});out.push('')}
+   else if(c.querySelector('h1,h2,h3,ul,ol,p,div'))blk(c);else{const x=inl(c).trim();if(x)out.push(x,'')}}})};
+ blk(doc.body);return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n'}
+function mdInlineTo(p,text){const re=/(`[^`]+`)|(\*\*[^*]+\*\*)|(\*[^*\s][^*]*\*)|(\[([^\]]+)\]\((https?:\/\/[^\s)]+)\))/g;let last=0,m;
+ while((m=re.exec(text))){if(m.index>last)p.append(text.slice(last,m.index));
+  if(m[1]){const e=document.createElement('code');e.textContent=m[1].slice(1,-1);p.append(e)}
+  else if(m[2]){const e=document.createElement('b');mdInlineTo(e,m[2].slice(2,-2));p.append(e)}
+  else if(m[3]){const e=document.createElement('i');mdInlineTo(e,m[3].slice(1,-1));p.append(e)}
+  else{const a=document.createElement('a');a.href=m[6];a.target='_blank';a.rel='noopener noreferrer';a.textContent=m[5];p.append(a)}
+  last=re.lastIndex}
+ if(last<text.length)p.append(text.slice(last))}
+function renderMD(src,root){root.textContent='';const L=src.replace(/\r\n?/g,'\n').split('\n');let hi=0,para=[],list=null;
+ const flushP=()=>{if(para.length){const p=document.createElement('p');mdInlineTo(p,para.join(' '));root.appendChild(p);para=[]}};
+ for(let i=0;i<L.length;i++){const ln=L[i];let m;
+  if(/^```/.test(ln)){flushP();list=null;const pre=document.createElement('pre'),code=[];i++;while(i<L.length&&!/^```/.test(L[i])){code.push(L[i]);i++}pre.textContent=code.join('\n');root.appendChild(pre);continue}
+  if(m=ln.match(/^(#{1,3})\s+(.*)$/)){flushP();list=null;const hd=document.createElement('h'+m[1].length);hd.id='mdh'+(hi++);const s=document.createElement('span');mdInlineTo(s,m[2].trim());const t=document.createElement('a');t.className='topl';t.dataset.go='top';t.textContent='Top';hd.append(s,t);root.appendChild(hd);continue}
+  if(/^\s*(-{3,}|\*{3,})\s*$/.test(ln)){flushP();list=null;root.appendChild(document.createElement('hr'));continue}
+  if(m=ln.match(/^\s*[-*+]\s+(.*)$/)){flushP();if(!list||list.tagName!='UL'){list=document.createElement('ul');root.appendChild(list)}const li=document.createElement('li');mdInlineTo(li,m[1]);list.appendChild(li);continue}
+  if(m=ln.match(/^\s*\d+[.)]\s+(.*)$/)){flushP();if(!list||list.tagName!='OL'){list=document.createElement('ol');root.appendChild(list)}const li=document.createElement('li');mdInlineTo(li,m[1]);list.appendChild(li);continue}
+  if(!ln.trim()){flushP();list=null;continue}
+  list=null;para.push(ln.trim())}
+ flushP()}
+function mdHeads(src){const L=src.replace(/\r\n?/g,'\n').split('\n'),r=[];let off=0,fence=false;
+ L.forEach((ln,i)=>{if(/^```/.test(ln))fence=!fence;else if(!fence){const m=ln.match(/^(#{1,3})\s+(.*)$/);if(m)r.push({lv:m[1].length,t:m[2].replace(/\[([^\]]+)\]\([^)]*\)/g,'$1').replace(/[*`]/g,'').trim(),off,line:i})}off+=ln.length+1});return r}
+const MNC=$('mncontent'),MND=MNC.innerHTML,MDDEF=mdFromHtml(MND),mta=$('mdedit');let MDSRC=MDDEF,mHits=[],mCur=-1,mEdit=false;
+{let sv=localStorage.getItem('kmmanualmd');if(sv===null){const old=localStorage.getItem('kmmanual');if(old){sv=mdFromHtml(old);localStorage.setItem('kmmanualmd',sv);localStorage.removeItem('kmmanual')}}if(typeof sv=='string')MDSRC=sv}
+function rebuildToc(){const toc=$('mtoc');toc.innerHTML='<div class="mth">Contents</div>';const hs=mdHeads(MDSRC);
+ if(!hs.length){const d=document.createElement('div');d.textContent='(no headings yet)';toc.appendChild(d)}
+ hs.forEach((x,i)=>{const a=document.createElement('a');a.dataset.go='mdh'+i;a.textContent=x.t||'(untitled)';a.style.paddingLeft=((x.lv-1)*16)+'px';toc.appendChild(a)})}
+function mdSize(){mta.style.height='auto';mta.style.height=Math.max(300,mta.scrollHeight+4)+'px'}
+function mdSave(){MDSRC=mta.value;localStorage.setItem('kmmanualmd',MDSRC);rebuildToc();mdSize()}
+function mdScrollTo(off){const cs=getComputedStyle(mta),m=document.createElement('div');['fontFamily','fontSize','lineHeight','letterSpacing','paddingTop','paddingLeft','paddingRight','paddingBottom','borderTopWidth','borderLeftWidth','borderRightWidth','tabSize'].forEach(p=>m.style[p]=cs[p]);
+ m.style.cssText+=';position:absolute;visibility:hidden;white-space:pre-wrap;word-wrap:break-word;box-sizing:border-box;top:0;left:-9999px;width:'+mta.offsetWidth+'px';m.textContent=mta.value.slice(0,off);const sp=document.createElement('span');sp.textContent='|';m.appendChild(sp);document.body.appendChild(m);const y=sp.offsetTop;m.remove();
+ const ms=$('mscroll');ms.scrollTo({top:mta.getBoundingClientRect().top-ms.getBoundingClientRect().top+ms.scrollTop+y-12,behavior:'smooth'})}
+function setEdit(on){mEdit=on;if(on){$('mq').value='';mHits=[];mCur=-1;$('mcount').textContent='';mta.value=MDSRC;MNC.style.display='none';mta.style.display='block';mdSize()}else{mta.style.display='none';MNC.style.display='';renderMD(MDSRC,MNC)}
+ $('medtools').style.display=on?'flex':'none';$('mdhint').style.display=on?'block':'none';$('medit').innerHTML=on?'&#128065; View':'&#9998; Edit';if(on){mta.focus();mta.setSelectionRange(0,0)}}
+$('medit').onclick=()=>setEdit(!mEdit);
+mta.addEventListener('input',mdSave);
+function mdWrap(a,b,ph){const s=mta.selectionStart,e=mta.selectionEnd,sel=mta.value.slice(s,e)||ph;mta.setRangeText(a+sel+b,s,e,'end');if(s==e)mta.setSelectionRange(s+a.length,s+a.length+sel.length);mta.focus();mdSave()}
+function mdLines(fn){const v=mta.value;const s=v.lastIndexOf('\n',mta.selectionStart-1)+1;let e=v.indexOf('\n',mta.selectionEnd);if(e<0)e=v.length;mta.setRangeText(v.slice(s,e).split('\n').map(fn).join('\n'),s,e,'select');mta.focus();mdSave()}
+const noMk=l=>l.replace(/^\s*(#{1,3}|[-*+]|\d+[.)])\s+/,'');
+[['mb',()=>mdWrap('**','**','bold text')],['mi',()=>mdWrap('*','*','italic text')],['mh1',()=>mdLines(l=>'# '+noMk(l))],['mh2',()=>mdLines(l=>'## '+noMk(l))],['mul',()=>mdLines(l=>'- '+noMk(l))],['mol',()=>{let n=0;mdLines(l=>(++n)+'. '+noMk(l))}]].forEach(([id,fn])=>{const b=$(id);b.onmousedown=e=>e.preventDefault();b.onclick=fn});
+$('mnsec').onclick=()=>{mta.value=mta.value.replace(/\s*$/,'')+'\n\n## New section\n\nWrite your notes here.\n';mdSave();const p=mta.value.lastIndexOf('New section');mta.focus();mta.setSelectionRange(p,p+11);mdScrollTo(p)};
+$('mrst').onclick=()=>{if(!confirm('Restore the original manual text? Your changes to it will be lost.'))return;MDSRC=MDDEF;localStorage.removeItem('kmmanualmd');if(mEdit){mta.value=MDSRC;mdSize()}else renderMD(MDSRC,MNC);$('mq').value='';mHits=[];mCur=-1;$('mcount').textContent='';rebuildToc()};
+renderMD(MDSRC,MNC);rebuildToc();
+document.getElementById('d-manual').addEventListener('click',e=>{const a=e.target.closest('[data-go]');if(!a)return;const g=a.dataset.go;
+ if(g=='top'){$('mscroll').scrollTo({top:0,behavior:'smooth'});return}
+ const idx=parseInt(g.slice(3));if(mEdit){const x=mdHeads(MDSRC)[idx];if(x){mta.focus();mta.setSelectionRange(x.off,x.off);mdScrollTo(x.off)}}else{const t=document.getElementById(g);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})}});
+function mGo(i){if(!mHits.length)return;if(mCur>=0&&mHits[mCur])mHits[mCur].classList.remove('cur');mCur=(i+mHits.length)%mHits.length;const m=mHits[mCur];m.classList.add('cur');m.scrollIntoView({block:'center',behavior:'smooth'});$('mcount').textContent=(mCur+1)+' / '+mHits.length}
+function mSearch(){if(mEdit)setEdit(false);const v=$('mq').value.trim();renderMD(MDSRC,MNC);mHits=[];mCur=-1;if(!v){$('mcount').textContent='';return}
+ const src=v.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),re=new RegExp(src,'gi'),re1=new RegExp(src,'i');
+ const w=document.createTreeWalker(MNC,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ nodes.forEach(n=>{const t=n.nodeValue;if(!re1.test(t))return;const fr=document.createDocumentFragment();let last=0,m;re.lastIndex=0;
+  while((m=re.exec(t))){fr.append(t.slice(last,m.index));const mk=document.createElement('mark');mk.textContent=m[0];fr.appendChild(mk);mHits.push(mk);last=m.index+m[0].length}
+  fr.append(t.slice(last));n.parentNode.replaceChild(fr,n)});
+ if(mHits.length)mGo(0);else $('mcount').textContent='No matches'}
+$('mq').addEventListener('input',mSearch);
+$('mq').addEventListener('keydown',e=>{if(e.key=='Enter'){e.preventDefault();mGo(mCur+(e.shiftKey?-1:1))}});
+$('mq').addEventListener('contextmenu',e=>{e.preventDefault();$('mq').value='';mSearch()});
+$('mnext').onclick=()=>mGo(mCur+1);$('mprev').onclick=()=>mGo(mCur-1);
+const MFS0=1.4;let mfs=parseFloat(localStorage.getItem('kmmfs'))||MFS0;
+function setMfs(v){mfs=Math.max(0.7,Math.min(2,Math.round(v*10)/10));$('d-manual').style.setProperty('--mfs',mfs);$('mfs').textContent=Math.round(mfs*100)+'%';localStorage.setItem('kmmfs',mfs);if(mEdit)mdSize()}
+$('mfsm').onclick=()=>setMfs(mfs-0.1);$('mfsp').onclick=()=>setMfs(mfs+0.1);$('mfs').onclick=()=>setMfs(MFS0);setMfs(mfs);
+const dr=$('drawer'),rz=document.createElement('div');rz.id='dresize';rz.title='Drag to resize the drawer';dr.appendChild(rz);
+const savedW=parseInt(localStorage.getItem('x4dw'));if(savedW)document.documentElement.style.setProperty('--dw',Math.max(320,Math.min(savedW,innerWidth-60))+'px');
+rz.onpointerdown=e=>{e.preventDefault();rz.setPointerCapture(e.pointerId);document.body.classList.add('dragging');
+ rz.onpointermove=m=>{document.documentElement.style.setProperty('--dw',Math.max(320,Math.min(m.clientX,innerWidth-60))+'px')};
+ rz.onpointerup=()=>{document.body.classList.remove('dragging');rz.onpointermove=null;rz.onpointerup=null;localStorage.setItem('x4dw',Math.round(dr.getBoundingClientRect().width))}};
+const dtb=$('dtheme'),dwr=$('drawer');
+function setDT(l){dwr.classList.toggle('dl',l);dtb.textContent=l?'\uD83C\uDF19':'\u2600\uFE0F';const t=l?'Switch drawer to dark mode':'Switch drawer to light mode';dtb.title=t;dtb.setAttribute('aria-label',t);localStorage.setItem('kmdrawer',l?'light':'dark')}
+dtb.onclick=()=>setDT(!dwr.classList.contains('dl'));setDT(localStorage.getItem('kmdrawer')=='light');
+function setAllGroups(c){document.querySelectorAll('tr.gh').forEach(g=>{GCOL[g.dataset.t+'|'+g.dataset.g]=c});localStorage.setItem('x4gcol',JSON.stringify(GCOL));filt()}
+$('gcall').onclick=()=>setAllGroups(true);$('gxall').onclick=()=>setAllGroups(false);
+
+const TSTEPS=[
+{t:'Welcome to Keymap',x:'This short tour shows each part of the app and dims everything else so you can see what is being described. Use <b>Next</b> and <b>Back</b>, or the arrow keys. Press <b>Esc</b> or <b>Skip</b> to leave. You can run it again from the <b>&#9654; Tutorial</b> button on the drawer\'s Controls tab.'},
+{t:'Search',sel:['#q','#bar button','#bar .info'],x:'Type a key name or an action, such as <b>fire</b> or <b>map</b>. The tabs show how many keys match. <b>Clear</b> empties the box, and the <b>i</b> icon opens help.'},
+{t:'Tabs (game modes)',sel:['#tabs','#addtab'],x:'Each tab is a mode for the current game. Click to switch, <b>double-click</b> to rename, <b>&#10005;</b> to remove, and <b>+ Tab</b> to add one.'},
+{t:'The keyboard',sel:['.board'],x:'Each key shows its bindings, colored by category. <b>Hold Shift, Ctrl or Alt</b> to see that modifier\'s bindings light up. <b>Click any key</b> to edit its bindings in a popover; add combos there, and use the lock button to keep it open.'},
+{t:'Legend',sel:['#leg'],x:'The legend lists the categories and their colors. <b>Click a color</b> to open the color picker and change it. Add or remove categories on the drawer\'s Controls tab.'},
+{t:'Your notes',sel:['#note'],x:'This text is a note for the current tab. <b>Click it to edit</b>: add your own tips or replace the default, at any length. Delete all of it to restore the default.'},
+{t:'Page theme',sel:['#theme'],x:'Switches the page and keyboard between dark and light. The icon shows what you will switch to: a sun while dark, a moon while light. The drawer has its own separate button.'},
+{t:'The options drawer',sel:['#dbtn'],before:()=>drawer(false),x:'This button opens the drawer, which holds the settings, bindings table, games and manual. Hover over it any time to see "Click for options". Click outside the drawer to close it.'},
+{t:'Controls tab',sel:['#drawer'],before:()=>{drawer(true);document.querySelector('#dtabs span[data-d="ctl"]').click()},delay:420,x:'Choose the keyboard LED pattern and brightness, and manage legend categories and colors with the built-in color picker. The <b>&#9654; Tutorial</b> button here replays this tour.'},
+{t:'Bindings tab',sel:['#drawer'],before:()=>{drawer(true);document.querySelector('#dtabs span[data-d="vals"]').click()},delay:150,x:'Every key is a row and every modifier a column. Pick layers, group by key type or category, and use <b>Collapse all</b> / <b>Expand all</b>. In <b>Mouse bindings</b>, pick a mouse or set a custom number of buttons; the &#10005; on a row leaves an <b>Undo</b> gap so the list does not jump.'},
+{t:'Games tab',sel:['#drawer'],before:()=>{drawer(true);document.querySelector('#dtabs span[data-d="games"]').click()},delay:150,x:'Pick a game to load its bindings. Hover over a pill and click the red <b>&#10005;</b> to remove that game. The list scrolls while the Data area below stays in view.'},
+{t:'Saving and sharing',sel:['#gdata'],before:()=>{drawer(true);document.querySelector('#dtabs span[data-d="games"]').click()},delay:150,x:'<b>Export Settings</b> saves everything you can edit to one file, and <b>Import Settings</b> restores it. <b>Add New Game</b> adds one game from a file (drag it in), <b>Delete Game</b> removes one, and <b>Restore Removed Games</b> brings back built-in games you removed.'},
+{t:'Manual tab',sel:['#drawer'],before:()=>{drawer(true);document.querySelector('#dtabs span[data-d="manual"]').click()},delay:150,x:'The full instructions. Use the contents list, search with Enter for the next match, change the text size with A&minus; / A+, and press <b>&#9998; Edit</b> to change the manual in Markdown.'},
+{t:'Drawer theme',sel:['#dtheme'],before:()=>drawer(true),x:'This button switches only the drawer between dark and light, separately from the page.'},
+{t:'Resize the drawer',sel:['#dresize'],before:()=>drawer(true),x:'Drag the drawer\'s right edge to make it wider or narrower. Your width is remembered.'},
+{t:'Mouse view button',sel:['#rbtn'],before:()=>drawer(false),x:'This button on the right edge opens the mouse drawer. Hover over it any time to see "Mouse view". Both drawers can stay open together.'},
+{t:'Mouse drawer',sel:['#rdrawer'],before:()=>{drawer(false);rDrawer(true)},delay:600,x:'Two drawings of your mouse, from above and the thumb side, with a numbered callout for every button you have defined. Choose a mouse or add buttons at the top, and <b>drag a dot</b> to move a button to where it really is, even from one drawing to the other. <b>Click a callout to edit its binding</b>, pick a modifier layer at the top (or hold Shift, Ctrl or Alt), and double-click a name to rename it. To add or remove buttons or change mouse, use the Bindings tab.'},
+{t:'You are ready',x:'That is the tour. Open the <b>Manual</b> tab any time for details, use <b>Export Settings</b> to back up everything you change, and replay this tour from <b>&#9654; Tutorial</b> on the Controls tab.',last:true}];
+let tourI=-1,tBlock=null,tHl=null,tCard=null;
+function tRect(sel){const els=[].concat(sel).map(s=>document.querySelector(s)).filter(Boolean);if(!els.length)return null;let L=1e9,T=1e9,R=-1e9,B=-1e9;els.forEach(e=>{const r=e.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)});return{l:L,t:T,r:R,b:B}}
+function tPlace(){if(tourI<0)return;const s=TSTEPS[tourI],vw=innerWidth,vh=innerHeight,cw=tCard.offsetWidth,ch=tCard.offsetHeight;let r=s.sel?tRect(s.sel):null;
+ if(!r){tHl.style.display='none';tBlock.classList.add('dim');tCard.style.left=Math.max(10,(vw-cw)/2)+'px';tCard.style.top=Math.max(10,(vh-ch)/2)+'px';return}
+ tBlock.classList.remove('dim');const p=6;tHl.style.display='block';tHl.style.left=(r.l-p)+'px';tHl.style.top=(r.t-p)+'px';tHl.style.width=(r.r-r.l+2*p)+'px';tHl.style.height=(r.b-r.t+2*p)+'px';
+ const g=14,cl=(v,a,b)=>Math.max(a,Math.min(v,b));let x,y;
+ if(r.b+g+ch<=vh-10){y=r.b+g+p;x=cl(r.l,10,vw-cw-10)}
+ else if(r.t-g-ch>=10){y=r.t-g-ch-p;x=cl(r.l,10,vw-cw-10)}
+ else if(r.r+g+cw<=vw-10){x=r.r+g+p;y=cl(r.t,10,vh-ch-10)}
+ else if(r.l-g-cw>=10){x=r.l-g-cw-p;y=cl(r.t,10,vh-ch-10)}
+ else{x=(vw-cw)/2;y=vh-ch-20}
+ tCard.style.left=x+'px';tCard.style.top=y+'px'}
+function tShow(i){tourI=i;const s=TSTEPS[i];rDrawer(false);if(s.before)s.before();
+ tCard.innerHTML='<div class="tc">Step '+(i+1)+' of '+TSTEPS.length+'</div><h4></h4><div class="tx"></div><div class="tb"><button class="skip" id="tskip">Skip</button><span class="sp"></span><button id="tback">Back</button><button class="pri" id="tnext"></button></div>';
+ tCard.querySelector('h4').textContent=s.t;tCard.querySelector('.tx').innerHTML=s.x;$('tback').disabled=i==0;$('tnext').textContent=s.last?'Finish':'Next';
+ $('tskip').onclick=endTour;$('tback').onclick=()=>tShow(i-1);$('tnext').onclick=()=>s.last?endTour():tShow(i+1);
+ const el=s.sel&&document.querySelector([].concat(s.sel)[0]);if(el&&!el.closest('#drawer,#dbtn'))el.scrollIntoView({block:'center',behavior:'instant'});
+ tPlace();setTimeout(()=>{if(tourI==i)tPlace()},s.delay||80)}
+function tKey(e){if(tourI<0)return;if(e.key=='Escape'){e.preventDefault();e.stopPropagation();endTour()}else if(e.key=='ArrowRight'||e.key=='Enter'){e.preventDefault();e.stopPropagation();const s=TSTEPS[tourI];s.last?endTour():tShow(tourI+1)}else if(e.key=='ArrowLeft'){e.preventDefault();e.stopPropagation();if(tourI>0)tShow(tourI-1)}}
+function startTour(){if(tourI>=0)return;closeAllPops();drawer(false);document.querySelector('#dtabs span[data-d="ctl"]').click();
+ tBlock=document.createElement('div');tBlock.id='tourblock';tBlock.className='tourx';tHl=document.createElement('div');tHl.id='tourhl';tCard=document.createElement('div');tCard.className='tourcard tourx';
+ document.body.append(tBlock,tHl,tCard);window.addEventListener('resize',tPlace);window.addEventListener('scroll',tPlace,true);window.addEventListener('keydown',tKey,true);tShow(0)}
+function endTour(){tourI=-1;[tBlock,tHl,tCard].forEach(e=>e&&e.remove());window.removeEventListener('resize',tPlace);window.removeEventListener('scroll',tPlace,true);window.removeEventListener('keydown',tKey,true);
+ localStorage.setItem('kmtour','done');drawer(false);rDrawer(false);document.querySelector('#dtabs span[data-d="ctl"]').click();window.scrollTo(0,0)}
+$('tourbtn').onclick=()=>startTour();
+function askTour(){if(tourI>=0||$('tourask'))return;const pref=localStorage.getItem('kmtourpref');
+ if(pref=='no')return;if(pref=='yes'){startTour();return}
+ const b=document.createElement('div');b.id='tourask';b.className='tourx';b.style.cssText='position:fixed;inset:0;z-index:9000;background:rgba(0,0,0,.75)';
+ const c=document.createElement('div');c.className='tourcard tourx';c.style.cssText='left:50%;top:50%;transform:translate(-50%,-50%);width:380px';
+ c.innerHTML='<h4>Welcome</h4><div>This app has a tutorial to become familiar with its use. Would you like to view it?</div><label style="display:flex;gap:8px;align-items:center;margin-top:12px;font-size:13px;cursor:pointer"><input type="checkbox" id="tremember"> Remember my selection</label><div class="tb"><span class="sp"></span><button id="tno">No thanks</button><button class="pri" id="tyes">Yes, show me</button></div>';
+ document.body.append(b,c);
+ const done=yes=>{if($('tremember').checked)localStorage.setItem('kmtourpref',yes?'yes':'no');window.removeEventListener('keydown',ek,true);b.remove();c.remove();if(yes)startTour()};
+ const ek=e=>{if(e.key=='Escape'){e.preventDefault();e.stopPropagation();done(false)}};window.addEventListener('keydown',ek,true);
+ $('tno').onclick=()=>done(false);$('tyes').onclick=()=>done(true);$('tyes').focus()}
+setTimeout(askTour,700);
+
+const RP={com:{lmb:['t',64,70],rmb:['t',136,70],mmb:['t',100,60],wup:['t',100,38],wdn:['t',100,82],wtl:['t',82,60],wtr:['t',118,60],mxy:['t',100,205]},
+ std:{mb5:['s',102,140],mb4:['s',102,184]},
+ g604:{dpu:['s',100,84],dpd:['s',100,106],g4:['s',90,140],g5:['s',116,140],g6:['s',90,172],g7:['s',116,172],g8:['s',90,204],g9:['s',116,204]},
+ g502:{mb5:['s',102,130],mb4:['s',102,168],g6:['s',100,92],g7:['t',46,130],g8:['t',46,152],g9:['t',100,114]},
+ naga12:{}};
+for(let i=1;i<=12;i++)RP.naga12['th'+i]=['s',76+((i-1)%3)*26,128+Math.floor((i-1)/3)*30];
+const RDEFS='<defs><linearGradient id="rgG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" style="stop-color:var(--ra-g1)"/><stop offset="1" style="stop-color:var(--ra-g2)"/></linearGradient></defs>';
+const TOPSVG=RDEFS+'<path class="rb2" d="M100 8 C150 8 178 42 178 100 L172 232 C166 282 136 296 100 296 C64 296 34 282 28 232 L22 100 C22 42 50 8 100 8Z"/><path class="rbt" d="M98 12 C58 14 30 42 28 100 L28 122 L98 122Z"/><path class="rbt" d="M102 12 C142 14 170 42 172 100 L172 122 L102 122Z"/><rect class="rbt" x="92" y="30" width="16" height="60" rx="8"/>';
+function sideSvg(list,ru){let o=RDEFS+'<path class="rcable" d="M97 24 C97 14 93 8 90 0"/><path class="rb2" d="M96 22 C120 22 142 50 152 96 C160 138 164 190 158 236 C153 270 136 292 108 296 C80 298 62 282 54 248 C46 212 46 160 52 112 C58 66 74 22 96 22Z"/><path class="rsm" d="M130 44 C148 90 158 150 154 234"/>';
+ if(list.length){let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;list.forEach(b=>{x0=Math.min(x0,b.p[1]);x1=Math.max(x1,b.p[1]);y0=Math.min(y0,b.p[2]);y1=Math.max(y1,b.p[2])});const px=Math.max(18,ru*1.6),py=Math.max(18,ru*1.6);
+  o+='<rect class="rpl" x="'+(x0-px)+'" y="'+(y0-py)+'" width="'+(x1-x0+2*px)+'" height="'+(y1-y0+2*py)+'" rx="14" transform="rotate(-2 100 180)"/>';
+  list.forEach(b=>{const w=b.p[0]=='s'?24:ru*2.2,hh=b.p[0]=='s'?28:ru*2.4;o+='<rect class="rpb" x="'+(b.p[1]-w/2)+'" y="'+(b.p[2]-hh/2)+'" width="'+w+'" height="'+hh+'" rx="5" transform="rotate(-2 100 180)"/>'})}
+ return o}
+const NS='http://www.w3.org/2000/svg',RCOMBOS=['','S','C','SC','A','SA','CA','SCA'];
+const rd=$('rdrawer'),rb=$('rbtn'),rcv=$('rcanvas');let rOpen=false,mlay=localStorage.getItem('kmrlay')||'';if(!RCOMBOS.includes(mlay))mlay='';
+rb.innerHTML='<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="3" x2="12" y2="10" stroke="currentColor" stroke-width="2"/></svg>';
+function rDrawer(open){rOpen=open;document.body.classList.toggle('ropen',open);rb.innerHTML=open?'&#10005;':'<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="6" fill="none" stroke="currentColor" stroke-width="2"/><line x1="12" y1="3" x2="12" y2="10" stroke="currentColor" stroke-width="2"/></svg>';if(open)setTimeout(mrRender,30)}
+rb.onclick=()=>rDrawer(!rOpen);
+document.addEventListener('mousedown',e=>{if(!rOpen)return;if(e.target.closest('#rdrawer,#rbtn,#drawer,#dbtn,.pop,.ipop,.impop,.tourx,.cpick'))return;rDrawer(false)});
+const mrEdit=()=>rcv.contains(document.activeElement)&&document.activeElement.tagName=='TEXTAREA';
+const effLay=()=>(curMod&&!mrEdit())?curMod:mlay;
+function mrBase(){if(MPRESET!='custom'&&RP[MPRESET])return MPRESET;let best='',bn=0;['std','g604','g502','naga12'].forEach(p=>{const n=MROWS.filter(r=>RP[p][r.id]).length;if(n>bn){bn=n;best=p}});return best}
+function mrLayer(){if(rOpen&&!mrEdit())mrRender()}
+function mrSyncTable(){const cols=colsNow(),mm=mouseOf(T());document.querySelectorAll('#mlist tr.br').forEach(r=>{const e=mm[r._m],tas=r.querySelectorAll('textarea');cols.forEach((c,i)=>{const ta=tas[i];if(ta&&ta!==document.activeElement){const v=e?(e.m[c]||''):'';if(ta.value!==v)ta.value=v}})})}
+const rpre=$('rpre');MPRE.concat([{id:'custom',name:'Custom'}]).forEach(p=>{const o=document.createElement('option');o.value=p.id;o.textContent=p.name;rpre.appendChild(o)});
+rpre.onchange=()=>applyPreset(rpre.value);$('radd').onclick=addMouseButton;$('rrst').onclick=()=>{MPOS={};saveMouse();mrRender()};
+function mrRender(){if(!rOpen)return;const mm=mouseOf(T()),eff=effLay(),base=mrBase(),body=$('rbody'),st=body.scrollTop;
+ rpre.value=MPRESET;
+ const lay=$('rlay');lay.innerHTML='';RCOMBOS.forEach(c=>{const b=document.createElement('button');b.textContent=c===''?'None':dn(c);if(c===eff)b.className='on';b.onclick=()=>{mlay=c;localStorage.setItem('kmrlay',c);mrRender()};lay.appendChild(b)});
+ const btns=MROWS.map((r,i)=>({id:r.id,name:r.name,n:i+1,row:r}));
+ btns.forEach(b=>{const mp=MPOS[b.id];if(mp&&(mp[0]=='t'||mp[0]=='s')&&isFinite(mp[1])&&isFinite(mp[2])){b.p=[mp[0],+mp[1],+mp[2]];b.moved=true}else b.p=RP.com[b.id]||(base&&RP[base][b.id])||null});
+ const extras=btns.filter(b=>!b.p),fixedSide=btns.filter(b=>b.p&&b.p[0]=='s'&&!b.moved),anySide=btns.some(b=>b.p&&b.p[0]=='s');
+ const Wc=$('rview').clientWidth||400,artW=Math.max(150,Math.min(240,Wc*0.4)),s=artW/200,ox=(Wc-artW)/2,cx=Wc/2,wc=Math.max(100,(Wc-artW)/2-12);
+ rcv.innerHTML='';const capH=18,artH=300*s,topY=capH,sideY=topY+artH+14+capH;let y=sideY+artH,rr=7*s,padY=0;
+ const mk=(tag,at,par)=>{const e=document.createElementNS(NS,tag);for(const k in at)e.setAttribute(k,at[k]);if(par)par.appendChild(e);return e};
+ const art=(yy,hh,inner)=>{const sv=mk('svg',{viewBox:'0 0 200 '+(hh/s),width:artW,height:hh});sv.style.left=ox+'px';sv.style.top=yy+'px';sv.innerHTML=inner;rcv.appendChild(sv)};
+ const cap=(t,yy)=>{const d=document.createElement('div');d.className='rcap';d.textContent=t;d.style.cssText='left:'+ox+'px;width:'+artW+'px;top:'+yy+'px';rcv.appendChild(d)};
+ const grid=(l,x0,y0,w,hh,cell,typ)=>{const n=l.length;if(!n)return null;let cols=Math.max(1,Math.min(n,Math.ceil(Math.sqrt(n*w/hh))));if(cell)cols=Math.max(1,Math.min(n,Math.floor(w/cell)));const rows=Math.ceil(n/cols),cw=w/cols,ch=cell?cell:hh/rows;l.forEach((b,i)=>{b.p=[typ,x0+(i%cols+.5)*cw,y0+(Math.floor(i/cols)+.5)*ch]});return{rows,cw,ch}};
+ let panel=fixedSide.slice(),padRows=0;
+ if(extras.length){if(!anySide){const g=grid(extras,70,126,60,120,0,'b');rr=Math.max(5,Math.min(7*s,Math.min(g.cw,g.ch)*s*.42));panel=panel.concat(extras)}
+  else{const g=grid(extras,10,22,180,0,26,'x');padRows=g.rows}}
+ cap('Top view',0);art(topY,artH,TOPSVG);cap('Thumb side',sideY-capH);art(sideY,artH,sideSvg(panel,rr/s));
+ if(padRows){const padH=(padRows*26+34)*s;padY=sideY+artH+14+capH;cap('Other buttons',padY-capH);art(padY,padH,'<rect class="rb" x="4" y="6" width="192" height="'+(padH/s-12)+'" rx="14"/>');y=padY+padH}
+ const arts=[{v:'t',x:ox,y:topY,w:artW,h:artH},{v:'s',x:ox,y:sideY,w:artW,h:artH}];
+ btns.forEach(b=>{const p=b.p;if(p[0]=='t'){b.x=ox+p[1]*s;b.y=topY+p[2]*s}else if(p[0]=='x'){b.x=ox+p[1]*s;b.y=padY+p[2]*s}else{b.x=ox+p[1]*s;b.y=sideY+p[2]*s}});
+ const list=btns,left=[],right=[];[...list].sort((a,b)=>a.y-b.y).forEach(b=>{const dx=b.x-cx;if(Math.abs(dx)<=9*s)(left.length<=right.length?left:right).push(b);else (dx<0?left:right).push(b)});
+ const mkLabel=(b,side)=>{const d=document.createElement('div');d.className='rl';d.dataset.i=b.n;d.style.width=wc+'px';d.style[side]='0px';
+  const hd=document.createElement('div');hd.className='rlh';const nn=document.createElement('span');nn.className='rn';nn.textContent=b.n;const nm=document.createElement('span');nm.className='rnm';nm.textContent=b.name;hd.title=b.name+' (double-click to rename)';hd.append(nn,nm);
+  hd.ondblclick=()=>{const v=prompt('Rename button:',b.row.name);if(v&&v.trim()){b.row.name=v.trim();MPRESET='custom';saveMouse();buildMouse();filt();layerCounts();mrRender()}};
+  const e=mm[b.id],ta=document.createElement('textarea');ta.value=e?(e.m[eff]||''):'';ta.rows=Math.max(1,ta.value.split('\n').length);ta.placeholder='unbound';
+  ta.addEventListener('input',()=>{ta.rows=Math.max(1,ta.value.split('\n').length);const ee=mm[b.id]||(mm[b.id]={m:{}});if(ta.value===''&&eff!=='')delete ee.m[eff];else ee.m[eff]=ta.value;persist();layerCounts();mrSyncTable();mrPlace()});
+  ta.addEventListener('blur',()=>setTimeout(mrLayer,60));
+  d.append(hd,ta);rcv.appendChild(d);b.el=d;b.ta=ta;b.side=side;return d};
+ left.forEach(b=>mkLabel(b,'left'));right.forEach(b=>mkLabel(b,'right'));
+ const ov=mk('svg',{id:'rov'});ov.style.cssText='left:0;top:0';rcv.appendChild(ov);
+ const lineD=(b,x,yy)=>{const L=b.side=='left',inner=L?wc:Wc-wc,ex=L?Math.min(inner+22,x):Math.max(inner-22,x);return 'M'+x+' '+yy+' L'+ex+' '+b.ly+' L'+inner+' '+b.ly};
+ function mrPlaceInner(){ov.innerHTML='';let bottom=y;[left,right].forEach(col=>{let prev=0;col.forEach(b=>{const hh=b.el.offsetHeight,ty=Math.max(b.y-hh/2,prev);b.el.style.top=ty+'px';b.ly=ty+hh/2;prev=ty+hh+6;bottom=Math.max(bottom,prev)})});
+  const H=bottom+8;rcv.style.height=H+'px';ov.setAttribute('width',Wc);ov.setAttribute('height',H);
+  list.forEach(b=>{b.lnEl=mk('path',{d:lineD(b,b.x,b.y),class:'ln','data-i':b.n},ov);mk('circle',{cx:b.side=='left'?wc:Wc-wc,cy:b.ly,r:2.5,class:'lnd'},ov)});
+  list.forEach(b=>{const g=mk('g',{class:'dt','data-i':b.n},ov);mk('circle',{cx:b.x,cy:b.y,r:rr},g);const t=mk('text',{x:b.x,y:b.y,style:'font-size:'+Math.max(7,Math.min(10,rr*1.25))+'px'},g);t.textContent=b.id=='mxy'?'\u2725':b.n;
+   g.onmouseenter=()=>hov(b.n,true);g.onmouseleave=()=>hov(b.n,false);
+   g.onpointerdown=e=>{e.preventDefault();g.setPointerCapture(e.pointerId);const r0=rcv.getBoundingClientRect(),sx=e.clientX,sy=e.clientY;let moved=false;
+    g.onpointermove=m=>{const dx=m.clientX-sx,dy=m.clientY-sy;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;g.classList.add('drag');g.setAttribute('transform','translate('+dx+' '+dy+')');b.lnEl.setAttribute('d',lineD(b,b.x+dx,b.y+dy))};
+    const done=m=>{g.onpointermove=null;g.onpointerup=null;g.onpointercancel=null;g.classList.remove('drag');
+     if(!moved){b.ta.focus();b.el.scrollIntoView({block:'nearest'});return}
+     const nx=m.clientX-r0.left,ny=m.clientY-r0.top,a=arts.find(a=>nx>=a.x&&nx<=a.x+a.w&&ny>=a.y&&ny<=a.y+a.h);
+     if(a){const cl=(v,lo,hi)=>Math.round(Math.max(lo,Math.min(hi,v))*10)/10;MPOS[b.id]=[a.v,cl((nx-a.x)/s,6,194),cl((ny-a.y)/s,6,294)];saveMouse()}
+     mrRender()};
+    g.onpointerup=done;g.onpointercancel=done}})}
+ const hov=(n,on)=>{rcv.querySelectorAll('[data-i="'+n+'"]').forEach(e=>e.classList.toggle('hov',on))};
+ rcv.querySelectorAll('.rl').forEach(d=>{d.onmouseenter=()=>hov(d.dataset.i,true);d.onmouseleave=()=>hov(d.dataset.i,false)});
+ window.mrPlace=mrPlaceInner;mrPlaceInner();body.scrollTop=st}
+let mrRaf=0;new ResizeObserver(()=>{if(!rOpen)return;cancelAnimationFrame(mrRaf);mrRaf=requestAnimationFrame(()=>{if(!mrEdit())mrRender()})}).observe($('rview'));
+const rtb=$('rtheme');function setRT(l){rd.classList.toggle('rlt',l);rtb.textContent=l?'\uD83C\uDF19':'\u2600\uFE0F';const t=l?'Switch mouse drawer to dark mode':'Switch mouse drawer to light mode';rtb.title=t;rtb.setAttribute('aria-label',t);localStorage.setItem('kmrtheme',l?'light':'dark')}
+rtb.onclick=()=>setRT(!rd.classList.contains('rlt'));setRT(localStorage.getItem('kmrtheme')=='light');
+{const rz2=document.createElement('div');rz2.id='rresize';rz2.title='Drag to resize the drawer';rd.appendChild(rz2);const sw=parseInt(localStorage.getItem('kmrdw'));if(sw)document.documentElement.style.setProperty('--rw',Math.max(420,Math.min(sw,innerWidth-60))+'px');
+ rz2.onpointerdown=e=>{e.preventDefault();rz2.setPointerCapture(e.pointerId);document.body.classList.add('dragging');rz2.onpointermove=m=>{document.documentElement.style.setProperty('--rw',Math.max(420,Math.min(innerWidth-m.clientX,innerWidth-60))+'px')};
+  rz2.onpointerup=()=>{document.body.classList.remove('dragging');rz2.onpointermove=null;rz2.onpointerup=null;localStorage.setItem('kmrdw',Math.round(rd.getBoundingClientRect().width))}}}
+const th=$('theme');function setTheme(d){document.body.classList.toggle('dark',d);th.textContent=d?'\u2600\uFE0F':'\uD83C\uDF19';const t=d?'Switch to light mode':'Switch to dark mode';th.title=t;th.setAttribute('aria-label',t);localStorage.setItem('kmtheme',d?'dark':'light')}
+th.onclick=()=>setTheme(!document.body.classList.contains('dark'));setTheme(localStorage.getItem('kmtheme')!='light');
+loadProfile(S.profile||'x4');renderAll();requestAnimationFrame(loop);
+</script></body></html>
