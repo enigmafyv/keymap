@@ -3,6 +3,11 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.29.0] - 2026-12-23
+
+### Changed
+- The **Add New Game (JSON)** dialog now says that you can add several games at once by putting their JSON files in one zip and dropping or choosing the zip, then picking which games to add. The manual (Games section and Games help) and README say the same.
+
 ## [0.28.0] - 2026-12-23
 
 ### Changed
