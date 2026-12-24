@@ -7,7 +7,6 @@
 Archive/
 Thumbs.db
 *.sh
-*.png
 
 # Logs and scratch files
 *.log
