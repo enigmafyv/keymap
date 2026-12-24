@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.33.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.33.1. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -16,10 +16,7 @@ Older versions and release notes are on the [Releases page](../../releases).
 
 ## Screenshots
 
-Screenshots are not added yet. Save each image under `docs/screenshots/` with the file name shown, then replace its placeholder block below with the image line shown in the comment.
-
-<!-- ![Keyboard view](docs/screenshots/01-keyboard.png) -->
-> **Screenshot placeholder:** `docs/screenshots/01-keyboard.png`
+![Keyboard view](docs/screenshots/01-keyboard.png)
 > *The keyboard view for a game, with keys colored by legend category, the game title next to the search field, and the tabs above the keyboard.*
 
 ## What it does
@@ -29,8 +26,7 @@ Each key shows what it does. Keys are colored by category, and a legend under th
 
 Click any key to edit its bindings in a popover, including Ctrl, Shift and Alt combinations. Search finds a key by name or by what it does, and starting with a quote (such as `"i` or `"F5`) finds only that one key. **Undo** and **Redo** buttons (also Ctrl+Z and Ctrl+Y) step back through your keyboard and mouse changes, with a matching pair in the mouse view. The **Hide keyboard** button next to the search box hides the keyboard, legend and note so you can see your background, and brings them back again.
 
-<!-- ![Key popover](docs/screenshots/02-key-popover.png) -->
-> **Screenshot placeholder:** `docs/screenshots/02-key-popover.png`
+![Key popover](docs/screenshots/02-key-popover.png)
 > *A key popover open on a key, showing its bindings, the Add combo row and the lock button.*
 
 ### One game, several modes
@@ -38,22 +34,19 @@ Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can b
 
 **Combine modes** shows every mode on the keyboard at once, which suits games with only a few bindings per mode, such as Starfield's Ship Flight and On Foot. The tabs are numbered, and each binding on a key carries a matching colored superscript, so you can tell which mode it belongs to.
 
-<!-- ![Combined modes](docs/screenshots/14-combine-modes.png) -->
-> **Screenshot placeholder:** `docs/screenshots/14-combine-modes.png`
+![Combined modes](docs/screenshots/14-combine-modes.png)
 > *Starfield with Combine modes on: numbered tabs 1 and 2, and keys showing superscript 1 and 2 beside their bindings.*
 
 ### Modifier buttons for touch screens
 No Ctrl, Shift or Alt key on your phone or tablet? Tap the **CTRL**, **SHIFT** and **ALT** buttons above the 10-key area. Each has an LED, like the lock lights on a keyboard, that glows while the modifier is on. The keyboard and the mouse view then show that layer as if you were holding the key. The mouse view has its own small set in its header, and on narrow screens and touch devices a larger set floats along the bottom of the page. Under **Controls**, **Modifier LEDs**, you can pick any LED color (red with a glow by default). The buttons reset when you reload the page.
 
-<!-- ![Modifier buttons](docs/screenshots/16-modifier-leds.png) -->
-> **Screenshot placeholder:** `docs/screenshots/16-modifier-leds.png`
+![Modifier buttons](docs/screenshots/16-modifier-leds.png)
 > *The CTRL, SHIFT and ALT buttons above the 10-key area with SHIFT lit, and the shifted symbols on the keys.*
 
 ### Intro splash
 When the page loads, the Super Keymap box art fades in: a red and gold 16-bit era box with the title, a sword, keycaps, a mouse and a controller, a black bar on the right describing the app, and a seal and publisher mark along the bottom. A soft sheen sweeps across the title letters only. The first pass happens within three seconds, and later passes are spaced further apart. The first time you open the app it stays up until you click anywhere, press any key or press **Skip**. On every later load it closes by itself after 3 seconds, and you can still dismiss it sooner. Turn it off under **Controls**, **Intro splash**, or watch it again with **Preview** or by clicking the small box art beside the search box. The art is original, in the style of a retro box. The seal is a stylized homage and does not mean Nintendo has approved this app.
 
-<!-- ![Intro splash](docs/screenshots/15-intro-splash.png) -->
-> **Screenshot placeholder:** `docs/screenshots/15-intro-splash.png`
+![Intro splash](docs/screenshots/15-intro-splash.png)
 > *The Super Keymap box art splash with the sheen passing across the title.*
 
 ### Many games
@@ -61,72 +54,61 @@ Super Keymap includes X4 and nine other games. You can add your own from a JSON 
 
 **Blank Game Template (JSON)** on the Games tab downloads an empty game file that lists every key, your categories and the mouse buttons, with written instructions inside. Fill it in by hand, or give it to an AI assistant with the name of a game and ask it to fill in the values, then load the finished file with **Add New Game**. The manual's section 6, "Getting more keybindings with an AI assistant", walks through it step by step and gives wording you can paste into the AI.
 
-<!-- ![Games tab](docs/screenshots/03-games.png) -->
-> **Screenshot placeholder:** `docs/screenshots/03-games.png`
+![Games tab](docs/screenshots/03-games.png)
 > *The Games tab with game buttons, the red remove button showing on hover, and the Data area at the bottom with Export, Import, Add New Game and Delete Games.*
 
 ### Bindings table
 The Bindings tab lists every key as a row with a column for each modifier layer. Group rows by key type or category, collapse or expand all groups, filter, and hide unbound keys.
 
-<!-- ![Bindings table](docs/screenshots/04-bindings.png) -->
-> **Screenshot placeholder:** `docs/screenshots/04-bindings.png`
+![Bindings table](docs/screenshots/04-bindings.png)
 > *The Bindings tab with layer buttons, the Group by menu, Collapse all and Expand all, and a grouped table of keys.*
 
 ### Mouse bindings and mouse drawer
 Choose a preset (Standard, Logitech G604, Logitech G502 HERO, Razer Naga V2 Pro) or build a custom mouse with up to 40 extra buttons. The mouse drawer on the right shows the mouse from above and from the thumb side. Every button gets a numbered dot and a callout where you can edit its binding. Drag a dot between the two drawings to put a button where it really is. Both drawers have a padlock button: lock a drawer open and clicking keys on the keyboard no longer closes it.
 
-<!-- ![Mouse drawer](docs/screenshots/05-mouse-drawer.png) -->
-> **Screenshot placeholder:** `docs/screenshots/05-mouse-drawer.png`
+![Mouse drawer](docs/screenshots/05-mouse-drawer.png)
 > *The right-hand mouse drawer with the top view and thumb side drawings, numbered dots, leader lines and editable callouts.*
 
 ### Colors and LED effects
 Edit the legend categories and their colors with the built-in color picker. The Controls tab also has animated keyboard LED effects, with RGB Off as the default.
 
-<!-- ![Color picker](docs/screenshots/06-color-picker.png) -->
-> **Screenshot placeholder:** `docs/screenshots/06-color-picker.png`
+![Color picker](docs/screenshots/06-color-picker.png)
 > *The built-in color picker open over the legend categories list.*
 
 ### Background image and matching legend colors
 Upload a picture on the Controls tab to use as the page background, with Fit and Dim controls to keep text readable. Turn on **Set legend colors from the image** and Super Keymap finds the picture's main colors, one per color family, and gives the legend vibrant versions of them. You choose how many colors to sample (default 8). A gradient counts as one color, a single-color picture gets lighter and darker versions of it, and any color you set yourself stays pinned.
 
-<!-- ![Background image](docs/screenshots/10-background.png) -->
-> **Screenshot placeholder:** `docs/screenshots/10-background.png`
+![Background image](docs/screenshots/10-background.png)
 > *The Controls tab Background image section with the thumbnail, Dim slider and sampled color strip, next to the keyboard over a background picture with matching legend colors.*
 
 ### Hex pattern
 A faint honeycomb of hexagons, 40 px wide by default, sits over the page background and any background image. Change the line color and opacity (the color picker has an opacity slider here), resize the hexagons from 20 to 120 px, set the line thickness from 0.5 to 6 px, or switch it off. By default the lines are white in dark mode and black in light mode.
 
-<!-- ![Hex pattern](docs/screenshots/11-hex-pattern.png) -->
-> **Screenshot placeholder:** `docs/screenshots/11-hex-pattern.png`
+![Hex pattern](docs/screenshots/11-hex-pattern.png)
 > *The page background with the hex pattern, and the Controls tab Hex pattern section showing the line color swatch and thickness slider.*
 
 ### Seasonal themes
 Gentle animated effects follow the calendar. Holiday themes run for the week leading up to the holiday, and season themes run for the season: falling snow in winter, petals in spring, fireflies in summer, leaves in autumn, a flickering fire glow for Halloween, plus Christmas, New Year's, Valentine's Day, St. Patrick's Day, Easter, Independence Day and Thanksgiving. Turn them on or off, skip individual themes, set the amount, show them behind the keyboard and drawers instead of over them, or pick any theme from the Theme menu. Nine more styles are available there whatever the date: Bladerunner (dark and dilapidated), Cyberpunk, Monochrome Orange, Green, Blue and Red, Neon Nights, Fantasy and Sci-Fi. Each theme also has an optional animated 16-bit pixel-art scene to use as the page background. Dates assume the northern hemisphere and US holidays.
 
-<!-- ![Seasonal themes](docs/screenshots/12-seasonal-themes.png) -->
-> **Screenshot placeholder:** `docs/screenshots/12-seasonal-themes.png`
+![Seasonal themes](docs/screenshots/12-seasonal-themes.png)
 > *The keyboard with falling snow over it, and the Controls tab Seasonal themes section listing each theme with its dates.*
 
-<!-- ![Pixel-art scenes](docs/screenshots/13-pixel-scenes.png) -->
-> **Screenshot placeholder:** `docs/screenshots/13-pixel-scenes.png`
+![Pixel-art scenes](docs/screenshots/13-pixel-scenes.png)
 > *A pixel-art scene behind the keyboard, such as the Halloween haunted house with a flickering orange glow and flying bats.*
 
 ### Built-in manual and tutorial
 The Manual tab has a collapsible contents list, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.
 
-<!-- ![Manual](docs/screenshots/07-manual.png) -->
-> **Screenshot placeholder:** `docs/screenshots/07-manual.png`
+![Manual](docs/screenshots/07-manual.png)
 > *The Manual tab with the contents list, search bar and text size buttons.*
 
-<!-- ![Tutorial](docs/screenshots/08-tutorial.png) -->
-> **Screenshot placeholder:** `docs/screenshots/08-tutorial.png`
+![Tutorial](docs/screenshots/08-tutorial.png)
 > *A tutorial step with the rest of the page dimmed, one area highlighted and a description card.*
 
 ### Light and dark themes
 The page, the left drawer and the mouse drawer each have their own dark or light setting. The app starts in dark mode.
 
-<!-- ![Light theme](docs/screenshots/09-light-theme.png) -->
-> **Screenshot placeholder:** `docs/screenshots/09-light-theme.png`
+![Light theme](docs/screenshots/09-light-theme.png)
 > *The app in light mode with a dark drawer, showing that themes are set separately.*
 
 ## Getting started

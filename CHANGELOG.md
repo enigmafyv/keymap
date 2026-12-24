@@ -3,6 +3,11 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.33.1] - 2026-12-24
+
+### Changed
+- README: the 16 screenshots are now shown (the image lines were uncommented, the "screenshot placeholder" notes and the "not added yet" paragraph were removed, and each image keeps its caption). No change to how the app works; only the version number shown on the Controls tab changed.
+
 ## [0.33.0] - 2026-12-23
 
 ### Added
