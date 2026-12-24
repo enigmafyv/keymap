@@ -3,6 +3,14 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.40.0] - 2026-12-24
+
+### Added
+- **Burn-in** in the Old monitor (CRT) section: a faint ghost of your own picture on the screen, like a logo burned into an old tube. Choose any PNG, WebP, SVG, GIF or JPEG file. Its white or see-through parts form the shape. A picture with no transparency can use its brightness, its inverted brightness, or be shown solid (set **If the image has no transparency** before choosing the file).
+- Adjustable **color and opacity** (swatch, plus **Monitor color** and **White** buttons), **Layer** (in front of everything, or behind the keyboard and menus), **Position** (nine places), **Burn-in size** (5 to 100% of the screen's shorter side) and **Burn-in blur** (0 to 12 px). **Remove** deletes the image.
+- The image is shrunk to 512 px at most, saved in your browser, kept after a reload and included in Export Settings. Bad or unreadable files show a message. The burn-in ignores the mouse.
+- This completes the Old monitor (CRT) set: monochrome monitor, scan lines, flicker, glow, vertical hold, glass reflection and burn-in. Manual and README updated.
+
 ## [0.39.0] - 2026-12-24
 
 ### Added
