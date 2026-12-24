@@ -3,6 +3,24 @@
 All notable changes to Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.11.1] - 2026-12-23
+
+### Changed
+- Removed the repository setup instructions and the `setup_repo.sh` entry from the README.
+
+## [0.11.0] - 2026-12-23
+
+### Added
+- **Pixel-art scene background (16-bit)** option in the Seasonal themes section, with a **Scene dim** slider. Each of the 12 themes has its own animated scene with a dithered banded-gradient sky: Winter (pines, snow, moon), Christmas (house, lit tree, snow), New Year's (city skyline and fireworks), Valentine's Day (heart sun, rising hearts), St. Patrick's Day (rainbow, pot of gold), Easter (eggs, butterflies), Independence Day (fireworks, waving flag), Halloween (moon, haunted house, bats, flickering pumpkins and embers), Thanksgiving (barn, corn, falling leaves), Autumn (colored trees, leaves), Spring (cherry tree, petals, flowers) and Summer (sunset over water with shimmer and fireflies).
+- Scenes are drawn at 320 pixels wide and scaled up with sharp pixels. While a scene is on, it replaces the particle effects and covers the background image, and the hex pattern still shows over it. The setting is saved and exported.
+- Manual, help popover and README updated.
+
+## [0.10.0] - 2026-12-23
+
+### Added
+- **Show behind the keyboard and drawers** toggle in the Seasonal themes section. When ticked, the theme animation moves behind the keyboard and drawers (over only the page background) instead of over the keyboard. The choice is saved and exported.
+- Manual and README updated.
+
 ## [0.9.0] - 2026-12-23
 
 ### Added

@@ -6,6 +6,7 @@
 .DS_Store
 Archive/
 Thumbs.db
+setup_repo.sh
 
 # Logs and scratch files
 *.log
