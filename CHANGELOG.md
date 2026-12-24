@@ -3,6 +3,15 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.21.0] - 2026-12-23
+
+### Added
+- New manual section, **6. Getting more keybindings with an AI assistant**. It explains how to download the blank template, upload it to an AI assistant (attach button, drag and drop, or paste if file uploads are not available), what to ask, how to check and save the reply as a `.json` file, and how to load it with Add New Game. It includes ready-to-use wording for a basic request, several modes, your own bindings, a specific version or platform, fixing a failed import and a reply that was cut off, plus tips on accuracy and privacy.
+
+### Changed
+- Manual sections after the new one are renumbered 7 to 16, and the cross-reference in the notes section now points to section 11. If you have edited your own copy of the manual, use **Reset manual** in the manual editor to get the new section.
+- README points to the new manual section.
+
 ## [0.20.0] - 2026-12-23
 
 ### Added

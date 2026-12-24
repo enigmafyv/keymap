@@ -1,0 +1,623 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "instructions": [
+    "This is a blank Super Keymap game file. Fill it in by hand, or give it to an AI assistant with the name of a game and ask it to fill in the values. Then import it with Games > Add New Game (JSON).",
+    "Only edit the values. Keep the structure, and keep \"format\" and \"version\" as they are. The result must be valid JSON. The fields \"instructions\", \"keyIds\" and \"categories\" are notes for you and are ignored on import.",
+    "game: the name of the game.",
+    "tabs: one object per control mode, such as On Foot or In Ship. Copy the whole tab object to add another mode, and give each one a different name. note is an optional one-line description of the mode.",
+    "tabs[].map: one entry per keyboard key that has a binding. The key is a key id from keyIds (letters are uppercase, np is the numpad, arrows are the arrow symbols). Delete the entries for keys the game does not use, and add entries for keys it does.",
+    "Each entry has c (a category) and m (the bindings). Choose c from categories, or invent a new category and add it to cats, with a #rrggbb color for it in legendColors. A key that is not used stays \"Unbound\".",
+    "m holds the bindings by modifier layer. The key \"\" is the plain key press. Other layers: \"S\" is Shift, \"C\" is Ctrl, \"A\" is Alt, and the combinations \"SC\", \"SA\", \"CA\" and \"SCA\". For number and symbol keys, \"S\" is the shifted symbol. Only include the layers that have an action, and keep each value short, such as \"Fire primary weapon\". Use \\n for a second line.",
+    "tabs[].mouse: the same idea for the mouse, using the ids in mouseRows (lmb is the left button, wup is wheel up, and so on). Each entry looks like {\"m\": {\"\": \"Action\"}}. Delete the mouse buttons the game does not use. mouseRows can list extra buttons for your mouse.",
+    "For an AI assistant: use the game's default controls unless the user says otherwise, put every action on the correct key and layer, and reply with the finished JSON only."
+  ],
+  "game": "Minecraft (Java Edition)",
+  "tabs": [
+    {
+      "name": "Gameplay",
+      "note": "Default Java Edition controls while in the world",
+      "map": {
+        "W": {
+          "c": "Movement",
+          "m": {
+            "": "Move forward",
+            "C": "Sprint (hold)"
+          }
+        },
+        "A": {
+          "c": "Movement",
+          "m": {
+            "": "Strafe left"
+          }
+        },
+        "S": {
+          "c": "Movement",
+          "m": {
+            "": "Move backward"
+          }
+        },
+        "D": {
+          "c": "Movement",
+          "m": {
+            "": "Strafe right"
+          }
+        },
+        "Space": {
+          "c": "Movement",
+          "m": {
+            "": "Jump / swim up / fly up",
+            "C": "Sprint-jump (with W)"
+          }
+        },
+        "LShift": {
+          "c": "Movement",
+          "m": {
+            "": "Sneak / fly down / descend"
+          }
+        },
+        "LCtrl": {
+          "c": "Movement",
+          "m": {
+            "": "Sprint"
+          }
+        },
+        "E": {
+          "c": "Interaction",
+          "m": {
+            "": "Open inventory"
+          }
+        },
+        "Q": {
+          "c": "Interaction",
+          "m": {
+            "": "Drop one item",
+            "C": "Drop whole stack"
+          }
+        },
+        "F": {
+          "c": "Interaction",
+          "m": {
+            "": "Swap item with offhand"
+          }
+        },
+        "C": {
+          "c": "Interaction",
+          "m": {
+            "": "Hold + 1-9: save hotbar"
+          }
+        },
+        "X": {
+          "c": "Interaction",
+          "m": {
+            "": "Hold + 1-9: load hotbar"
+          }
+        },
+        "L": {
+          "c": "Menu Access",
+          "m": {
+            "": "Advancements"
+          }
+        },
+        "T": {
+          "c": "Menu Access",
+          "m": {
+            "": "Open chat"
+          }
+        },
+        "/": {
+          "c": "Menu Access",
+          "m": {
+            "": "Open chat with / command"
+          }
+        },
+        "Tab": {
+          "c": "Menu Access",
+          "m": {
+            "": "Show player list (hold)"
+          }
+        },
+        "Esc": {
+          "c": "Select / Back",
+          "m": {
+            "": "Pause menu / close screen"
+          }
+        },
+        "Enter": {
+          "c": "Select / Back",
+          "m": {
+            "": "Send chat message"
+          }
+        },
+        "F1": {
+          "c": "System",
+          "m": {
+            "": "Hide HUD"
+          }
+        },
+        "F2": {
+          "c": "System",
+          "m": {
+            "": "Take screenshot"
+          }
+        },
+        "F3": {
+          "c": "System",
+          "m": {
+            "": "Debug screen\nF3+Esc pause, F3+B hitboxes\nF3+G chunk borders, F3+H tooltips"
+          }
+        },
+        "F5": {
+          "c": "Look",
+          "m": {
+            "": "Cycle camera perspective"
+          }
+        },
+        "F11": {
+          "c": "System",
+          "m": {
+            "": "Toggle fullscreen"
+          }
+        },
+        "1": {
+          "c": "Interaction",
+          "m": {
+            "": "Select hotbar slot 1",
+            "S": ""
+          }
+        },
+        "2": {
+          "c": "Interaction",
+          "m": {
+            "": "Select hotbar slot 2"
+          }
+        },
+        "3": {
+          "c": "Interaction",
+          "m": {
+            "": "Select hotbar slot 3"
+          }
+        },
+        "4": {
+          "c": "Interaction",
+          "m": {
+            "": "Select hotbar slot 4"
+          }
+        },
+        "5": {
+          "c": "Interaction",
+          "m": {
+            "": "Select hotbar slot 5"
+          }
+        },
+        "6": {
+          "c": "Interaction",
+          "m": {
+            "": "Select hotbar slot 6"
+          }
+        },
+        "7": {
+          "c": "Interaction",
+          "m": {
+            "": "Select hotbar slot 7"
+          }
+        },
+        "8": {
+          "c": "Interaction",
+          "m": {
+            "": "Select hotbar slot 8"
+          }
+        },
+        "9": {
+          "c": "Interaction",
+          "m": {
+            "": "Select hotbar slot 9"
+          }
+        },
+        "↑": {
+          "c": "List Navigation",
+          "m": {
+            "": "Previous chat message (in chat)"
+          }
+        },
+        "↓": {
+          "c": "List Navigation",
+          "m": {
+            "": "Next chat message (in chat)"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Attack / break block (hold)"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Place block / use item / interact",
+            "S": "Place block while sneaking"
+          }
+        },
+        "mmb": {
+          "m": {
+            "": "Pick block"
+          }
+        },
+        "wup": {
+          "m": {
+            "": "Previous hotbar slot"
+          }
+        },
+        "wdn": {
+          "m": {
+            "": "Next hotbar slot"
+          }
+        },
+        "mxy": {
+          "m": {
+            "": "Look around"
+          }
+        }
+      }
+    },
+    {
+      "name": "Inventory",
+      "note": "Default controls with a container or inventory open",
+      "map": {
+        "LShift": {
+          "c": "Interaction",
+          "m": {
+            "": "Hold + click: quick-move stack"
+          }
+        },
+        "LCtrl": {
+          "c": "Interaction",
+          "m": {
+            "": "Hold + click: move all matching items"
+          }
+        },
+        "Q": {
+          "c": "Interaction",
+          "m": {
+            "": "Drop hovered item",
+            "C": "Drop hovered stack"
+          }
+        },
+        "F": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with offhand"
+          }
+        },
+        "E": {
+          "c": "Select / Back",
+          "m": {
+            "": "Close inventory"
+          }
+        },
+        "Esc": {
+          "c": "Select / Back",
+          "m": {
+            "": "Close inventory"
+          }
+        },
+        "Space": {
+          "c": "Interaction",
+          "m": {
+            "": "Double-click: gather matching stacks"
+          }
+        },
+        "1": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with hotbar slot 1"
+          }
+        },
+        "2": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with hotbar slot 2"
+          }
+        },
+        "3": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with hotbar slot 3"
+          }
+        },
+        "4": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with hotbar slot 4"
+          }
+        },
+        "5": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with hotbar slot 5"
+          }
+        },
+        "6": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with hotbar slot 6"
+          }
+        },
+        "7": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with hotbar slot 7"
+          }
+        },
+        "8": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with hotbar slot 8"
+          }
+        },
+        "9": {
+          "c": "Interaction",
+          "m": {
+            "": "Hover: swap item with hotbar slot 9"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Pick up / place stack",
+            "S": "Quick-move stack"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Pick up half / place one"
+          }
+        },
+        "mmb": {
+          "m": {
+            "": "Creative: clone stack"
+          }
+        },
+        "mxy": {
+          "m": {
+            "": "Move cursor"
+          }
+        }
+      }
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ],
+  "keyIds": [
+    "Esc",
+    "F1",
+    "F2",
+    "F3",
+    "F4",
+    "F5",
+    "F6",
+    "F7",
+    "F8",
+    "F9",
+    "F10",
+    "F11",
+    "F12",
+    "`",
+    "1",
+    "2",
+    "3",
+    "4",
+    "5",
+    "6",
+    "7",
+    "8",
+    "9",
+    "0",
+    "-",
+    "=",
+    "Backspace",
+    "Tab",
+    "Q",
+    "W",
+    "E",
+    "R",
+    "T",
+    "Y",
+    "U",
+    "I",
+    "O",
+    "P",
+    "[",
+    "]",
+    "\\",
+    "Caps",
+    "A",
+    "S",
+    "D",
+    "F",
+    "G",
+    "H",
+    "J",
+    "K",
+    "L",
+    ";",
+    "'",
+    "Enter",
+    "LShift",
+    "Z",
+    "X",
+    "C",
+    "V",
+    "B",
+    "N",
+    "M",
+    ",",
+    ".",
+    "/",
+    "RShift",
+    "LCtrl",
+    "LWin",
+    "LAlt",
+    "Space",
+    "RAlt",
+    "RWin",
+    "Menu",
+    "RCtrl",
+    "PrtSc",
+    "ScrLk",
+    "Pause",
+    "Ins",
+    "Home",
+    "PgUp",
+    "Del",
+    "End",
+    "PgDn",
+    "↑",
+    "←",
+    "↓",
+    "→",
+    "npNum",
+    "np/",
+    "np*",
+    "np-",
+    "np7",
+    "np8",
+    "np9",
+    "np+",
+    "np4",
+    "np5",
+    "np6",
+    "np1",
+    "np2",
+    "np3",
+    "npEnter",
+    "np0",
+    "np."
+  ],
+  "categories": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ]
+}

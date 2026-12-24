@@ -1,0 +1,988 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T03:52:51.537Z",
+  "game": "X4: Foundations",
+  "tabs": [
+    {
+      "id": "general",
+      "name": "General Controls",
+      "note": "Mouse: Middle button = fire primary at cursor | Shift + Middle button (hold) = mouse look | Mouse move = steer. 'Sh:' = Shift combo, 'Ctrl:' = Ctrl combo. Gray = unbound by default.",
+      "map": {
+        "1": {
+          "c": "Weapons",
+          "m": {
+            "": "Primary grp 1",
+            "S": "Travel mode"
+          }
+        },
+        "2": {
+          "c": "Weapons",
+          "m": {
+            "": "Primary grp 2",
+            "S": "Scan mode"
+          }
+        },
+        "3": {
+          "c": "Weapons",
+          "m": {
+            "": "Primary grp 3",
+            "S": "Long range scan"
+          }
+        },
+        "4": {
+          "c": "Weapons",
+          "m": {
+            "": "Primary grp 4",
+            "S": "SETA"
+          }
+        },
+        "5": {
+          "c": "Weapons",
+          "m": {
+            "": "Secondary grp 1"
+          }
+        },
+        "6": {
+          "c": "Weapons",
+          "m": {
+            "": "Secondary grp 2"
+          }
+        },
+        "7": {
+          "c": "Weapons",
+          "m": {
+            "": "Secondary grp 3"
+          }
+        },
+        "8": {
+          "c": "Weapons",
+          "m": {
+            "": "Secondary grp 4"
+          }
+        },
+        "Esc": {
+          "c": "Menus",
+          "m": {
+            "": "Options menu"
+          }
+        },
+        "F1": {
+          "c": "Camera",
+          "m": {
+            "": "Interior view"
+          }
+        },
+        "F2": {
+          "c": "Camera",
+          "m": {
+            "": "Exterior view"
+          }
+        },
+        "F3": {
+          "c": "Camera",
+          "m": {
+            "": "Target ext. view"
+          }
+        },
+        "F4": {
+          "c": "Camera",
+          "m": {
+            "": "Free camera"
+          }
+        },
+        "F5": {
+          "c": "Menus",
+          "m": {
+            "": "Quick save"
+          }
+        },
+        "F6": {
+          "c": "Camera",
+          "m": {
+            "": "Cinematic camera"
+          }
+        },
+        "F9": {
+          "c": "Menus",
+          "m": {
+            "": "Quick load"
+          }
+        },
+        "-": {
+          "c": "Camera",
+          "m": {
+            "": "Zoom out"
+          }
+        },
+        "=": {
+          "c": "Camera",
+          "m": {
+            "": "Zoom in"
+          }
+        },
+        "Backspace": {
+          "c": "Throttle",
+          "m": {
+            "": "Stop engines"
+          }
+        },
+        "Tab": {
+          "c": "Throttle",
+          "m": {
+            "": "Hold: Boost"
+          }
+        },
+        "Q": {
+          "c": "Steering",
+          "m": {
+            "": "Roll left",
+            "S": "Exit game"
+          }
+        },
+        "W": {
+          "c": "Steering",
+          "m": {
+            "": "Strafe up"
+          }
+        },
+        "E": {
+          "c": "Steering",
+          "m": {
+            "": "Roll right",
+            "S": "Closest enemy"
+          }
+        },
+        "T": {
+          "c": "Targeting",
+          "m": {
+            "": "Target object"
+          }
+        },
+        "I": {
+          "c": "Menus",
+          "m": {
+            "S": "Player info",
+            "": ""
+          }
+        },
+        "O": {
+          "c": "Menus",
+          "m": {
+            "": "Object info\nHold: Container magnet",
+            "S": "Settings"
+          }
+        },
+        "P": {
+          "c": "Menus",
+          "m": {
+            "S": "Owned property",
+            "": ""
+          }
+        },
+        "A": {
+          "c": "Steering",
+          "m": {
+            "": "Strafe left",
+            "S": "Autopilot"
+          }
+        },
+        "S": {
+          "c": "Steering",
+          "m": {
+            "": "Strafe down",
+            "S": "Save game"
+          }
+        },
+        "D": {
+          "c": "Steering",
+          "m": {
+            "": "Strafe right",
+            "S": "Dock",
+            "C": "Leave chair"
+          }
+        },
+        "F": {
+          "c": "Menus",
+          "m": {
+            "": "Interaction menu"
+          }
+        },
+        "G": {
+          "c": "Flight Systems",
+          "m": {
+            "S": "Guidance",
+            "": ""
+          }
+        },
+        "H": {
+          "c": "Menus",
+          "m": {
+            "": "Help",
+            "S": "Toggle HUD",
+            "C": "Toggle cockpit"
+          }
+        },
+        "K": {
+          "c": "Weapons",
+          "m": {
+            "": "Next ammo"
+          }
+        },
+        "L": {
+          "c": "Weapons",
+          "m": {
+            "": "Fire secondary",
+            "S": "Load game"
+          }
+        },
+        "Enter": {
+          "c": "Menus",
+          "m": {
+            "": "Quick-action menu",
+            "S": "Ship info"
+          }
+        },
+        "LShift": {
+          "c": "Unbound",
+          "m": {
+            "": "Modifier"
+          }
+        },
+        "Z": {
+          "c": "Throttle",
+          "m": {
+            "": "Decelerate / reverse"
+          }
+        },
+        "X": {
+          "c": "Throttle",
+          "m": {
+            "": "Accelerate",
+            "S": "Match target speed"
+          }
+        },
+        "C": {
+          "c": "Menus",
+          "m": {
+            "": "Object comms",
+            "S": "Countermeasures"
+          }
+        },
+        "V": {
+          "c": "Misc",
+          "m": {
+            "S": "Toggle sound"
+          }
+        },
+        "N": {
+          "c": "Flight Systems",
+          "m": {
+            "S": "Direct mouse steering"
+          }
+        },
+        "M": {
+          "c": "Menus",
+          "m": {
+            "": "Map",
+            "S": "Missions",
+            "C": "Radar mode"
+          }
+        },
+        "RShift": {
+          "c": "Unbound",
+          "m": {
+            "": "Modifier"
+          }
+        },
+        "LCtrl": {
+          "c": "Unbound",
+          "m": {
+            "": "Modifier"
+          }
+        },
+        "Space": {
+          "c": "Weapons",
+          "m": {
+            "": "Fire primary",
+            "S": "Mouse steering",
+            "C": "Flight assist"
+          }
+        },
+        "RCtrl": {
+          "c": "Unbound",
+          "m": {
+            "": "Modifier"
+          }
+        },
+        "Pause": {
+          "c": "Misc",
+          "m": {
+            "": "Pause game"
+          }
+        },
+        "Home": {
+          "c": "Targeting",
+          "m": {
+            "": "Next surface element"
+          }
+        },
+        "PgUp": {
+          "c": "Targeting",
+          "m": {
+            "": "Previous target"
+          }
+        },
+        "Del": {
+          "c": "Menus",
+          "m": {
+            "": "Settings"
+          }
+        },
+        "End": {
+          "c": "Targeting",
+          "m": {
+            "": "Prev surface element"
+          }
+        },
+        "PgDn": {
+          "c": "Targeting",
+          "m": {
+            "": "Next target"
+          }
+        },
+        "↑": {
+          "c": "Steering",
+          "m": {
+            "": "Steer up"
+          }
+        },
+        "←": {
+          "c": "Steering",
+          "m": {
+            "": "Steer left"
+          }
+        },
+        "↓": {
+          "c": "Steering",
+          "m": {
+            "": "Steer down"
+          }
+        },
+        "→": {
+          "c": "Steering",
+          "m": {
+            "": "Steer right"
+          }
+        },
+        "np7": {
+          "c": "Camera",
+          "m": {
+            "": "Camera up/left"
+          }
+        },
+        "np8": {
+          "c": "Camera",
+          "m": {
+            "": "Camera up"
+          }
+        },
+        "np9": {
+          "c": "Camera",
+          "m": {
+            "": "Camera up/right"
+          }
+        },
+        "np4": {
+          "c": "Camera",
+          "m": {
+            "": "Camera left"
+          }
+        },
+        "np5": {
+          "c": "Camera",
+          "m": {
+            "": "Reset camera"
+          }
+        },
+        "np6": {
+          "c": "Camera",
+          "m": {
+            "": "Camera right"
+          }
+        },
+        "np1": {
+          "c": "Camera",
+          "m": {
+            "": "Camera down/left"
+          }
+        },
+        "np2": {
+          "c": "Camera",
+          "m": {
+            "": "Camera down"
+          }
+        },
+        "np3": {
+          "c": "Camera",
+          "m": {
+            "": "Camera down/right"
+          }
+        },
+        "np0": {
+          "c": "Camera",
+          "m": {
+            "": "Change camera mode"
+          }
+        },
+        "R": {
+          "c": "Unbound",
+          "m": {
+            "": ""
+          }
+        },
+        "Y": {
+          "c": "Unbound",
+          "m": {
+            "": ""
+          }
+        },
+        "U": {
+          "c": "Unbound",
+          "m": {
+            "": ""
+          }
+        },
+        "J": {
+          "c": "Unbound",
+          "m": {
+            "": ""
+          }
+        }
+      },
+      "mouse": {
+        "mmb": {
+          "m": {
+            "": "Fire primary at cursor",
+            "S": "Mouse look (hold)"
+          }
+        },
+        "mxy": {
+          "m": {
+            "": "Steer (mouse steering)"
+          }
+        }
+      }
+    },
+    {
+      "id": "walk",
+      "name": "Walking Controls",
+      "note": "On foot (Platform Movement). Mouse = look; left mouse also opens the interaction menu. *Run on keyboard: Egosoft's manual lists double-tap W, but another guide says it is unbound by default, so check Settings > Controls > Platform Movement.",
+      "map": {
+        "Esc": {
+          "c": "System",
+          "m": {
+            "": "Options menu"
+          }
+        },
+        "F5": {
+          "c": "System",
+          "m": {
+            "": "Quick save"
+          }
+        },
+        "F9": {
+          "c": "System",
+          "m": {
+            "": "Quick load"
+          }
+        },
+        "W": {
+          "c": "Movement",
+          "m": {
+            "": "Forward\nDouble-tap: Run*"
+          }
+        },
+        "I": {
+          "c": "Menu Access",
+          "m": {
+            "S": "Player info"
+          }
+        },
+        "O": {
+          "c": "Interaction",
+          "m": {
+            "": "Container magnet"
+          }
+        },
+        "P": {
+          "c": "Menu Access",
+          "m": {
+            "S": "Owned property"
+          }
+        },
+        "A": {
+          "c": "Movement",
+          "m": {
+            "": "Strafe left"
+          }
+        },
+        "S": {
+          "c": "Movement",
+          "m": {
+            "": "Backward"
+          }
+        },
+        "D": {
+          "c": "Movement",
+          "m": {
+            "": "Strafe right",
+            "C": "Get up from chair"
+          }
+        },
+        "F": {
+          "c": "Interaction",
+          "m": {
+            "": "Interaction menu (or left mouse)"
+          }
+        },
+        "H": {
+          "c": "Menu Access",
+          "m": {
+            "": "Help"
+          }
+        },
+        "Enter": {
+          "c": "Menu Access",
+          "m": {
+            "": "Quick-action menu"
+          }
+        },
+        "C": {
+          "c": "Movement",
+          "m": {
+            "": "Crouch"
+          }
+        },
+        "M": {
+          "c": "Menu Access",
+          "m": {
+            "": "Map",
+            "S": "Missions"
+          }
+        },
+        "Space": {
+          "c": "Movement",
+          "m": {
+            "": "Jump / suit thrust"
+          }
+        },
+        "Pause": {
+          "c": "System",
+          "m": {
+            "": "Pause game"
+          }
+        },
+        "Del": {
+          "c": "System",
+          "m": {
+            "": "Settings"
+          }
+        },
+        "↑": {
+          "c": "Look",
+          "m": {
+            "": "Look up"
+          }
+        },
+        "←": {
+          "c": "Look",
+          "m": {
+            "": "Look left"
+          }
+        },
+        "↓": {
+          "c": "Look",
+          "m": {
+            "": "Look down"
+          }
+        },
+        "→": {
+          "c": "Look",
+          "m": {
+            "": "Look right"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Interaction menu"
+          }
+        },
+        "mxy": {
+          "m": {
+            "": "Look"
+          }
+        }
+      }
+    },
+    {
+      "id": "menu",
+      "name": "Menu Navigation",
+      "note": "Menu Navigation bindings plus map controls and dialog options. Mouse: left-click and drag pans the map, scroll zooms. Gray = unused in menus.",
+      "map": {
+        "1": {
+          "c": "Dialog",
+          "m": {
+            "": "Dialog option 1"
+          }
+        },
+        "2": {
+          "c": "Dialog",
+          "m": {
+            "": "Dialog option 2"
+          }
+        },
+        "3": {
+          "c": "Dialog",
+          "m": {
+            "": "Dialog option 3"
+          }
+        },
+        "4": {
+          "c": "Dialog",
+          "m": {
+            "": "Dialog option 4"
+          }
+        },
+        "5": {
+          "c": "Dialog",
+          "m": {
+            "": "Dialog option 5"
+          }
+        },
+        "6": {
+          "c": "Dialog",
+          "m": {
+            "": "Dialog option 6"
+          }
+        },
+        "Esc": {
+          "c": "Select / Back",
+          "m": {
+            "": "Back one step / open options"
+          }
+        },
+        "Tab": {
+          "c": "List Navigation",
+          "m": {
+            "": "Next interactive element"
+          }
+        },
+        "Q": {
+          "c": "Map Control",
+          "m": {
+            "": "Map: rotate left"
+          }
+        },
+        "W": {
+          "c": "Map Control",
+          "m": {
+            "": "Map: pan up"
+          }
+        },
+        "E": {
+          "c": "Map Control",
+          "m": {
+            "": "Map: rotate right"
+          }
+        },
+        "Y": {
+          "c": "Map Control",
+          "m": {
+            "C": "Redo"
+          }
+        },
+        "A": {
+          "c": "Map Control",
+          "m": {
+            "": "Map: pan left"
+          }
+        },
+        "S": {
+          "c": "Map Control",
+          "m": {
+            "": "Map: pan down"
+          }
+        },
+        "D": {
+          "c": "Map Control",
+          "m": {
+            "": "Map: pan right"
+          }
+        },
+        "Enter": {
+          "c": "Select / Back",
+          "m": {
+            "": "Select",
+            "C": "Open context menu"
+          }
+        },
+        "Z": {
+          "c": "Map Control",
+          "m": {
+            "": "Map: zoom out",
+            "C": "Undo"
+          }
+        },
+        "X": {
+          "c": "Map Control",
+          "m": {
+            "": "Map: zoom in"
+          }
+        },
+        "M": {
+          "c": "Map Control",
+          "m": {
+            "": "Open map"
+          }
+        },
+        ",": {
+          "c": "Map Control",
+          "m": {
+            "": "Sector view"
+          }
+        },
+        ".": {
+          "c": "Map Control",
+          "m": {
+            "": "Zone view"
+          }
+        },
+        "Space": {
+          "c": "Select / Back",
+          "m": {
+            "": "Select (options menu)"
+          }
+        },
+        "Home": {
+          "c": "List Navigation",
+          "m": {
+            "": "Jump to list start"
+          }
+        },
+        "PgUp": {
+          "c": "List Navigation",
+          "m": {
+            "": "Menu page up"
+          }
+        },
+        "Del": {
+          "c": "Select / Back",
+          "m": {
+            "": "Close menu completely",
+            "C": "Remove queued order (map)"
+          }
+        },
+        "End": {
+          "c": "List Navigation",
+          "m": {
+            "": "Jump to list end"
+          }
+        },
+        "PgDn": {
+          "c": "List Navigation",
+          "m": {
+            "": "Menu page down"
+          }
+        },
+        "↑": {
+          "c": "List Navigation",
+          "m": {
+            "": "Scroll up"
+          }
+        },
+        "←": {
+          "c": "List Navigation",
+          "m": {
+            "": "Scroll left",
+            "C": "Main menu tab left"
+          }
+        },
+        "↓": {
+          "c": "List Navigation",
+          "m": {
+            "": "Scroll down"
+          }
+        },
+        "→": {
+          "c": "List Navigation",
+          "m": {
+            "": "Scroll right",
+            "C": "Main menu tab right"
+          }
+        },
+        "np-": {
+          "c": "Map Control",
+          "m": {
+            "": "Holomap zoom out"
+          }
+        },
+        "np8": {
+          "c": "Map Control",
+          "m": {
+            "": "Holomap rotate up"
+          }
+        },
+        "np+": {
+          "c": "Map Control",
+          "m": {
+            "": "Holomap zoom in"
+          }
+        },
+        "np4": {
+          "c": "Map Control",
+          "m": {
+            "": "Holomap rotate left"
+          }
+        },
+        "np6": {
+          "c": "Map Control",
+          "m": {
+            "": "Holomap rotate right"
+          }
+        },
+        "np2": {
+          "c": "Map Control",
+          "m": {
+            "": "Holomap rotate down"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Select / drag to pan map"
+          }
+        },
+        "wup": {
+          "m": {
+            "": "Zoom in (map)"
+          }
+        },
+        "wdn": {
+          "m": {
+            "": "Zoom out (map)"
+          }
+        }
+      }
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}
