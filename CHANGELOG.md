@@ -3,6 +3,12 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.17.1] - 2026-12-23
+
+### Changed
+- `update_keymap.sh` now builds a release zip, `release/keymap-X.Y.Z.zip`, containing only `keymap.html`, with no README, changelog, docs or scripts, so a GitHub release stays clean. It is rebuilt on every update, and `release/` is added to `.gitignore` so it is never committed. Use `-R` (`--no-release`) to skip it.
+- `setup_repo.sh` ignores `release/` in the `.gitignore` it creates.
+
 ## [0.17.0] - 2026-12-23
 
 ### Added

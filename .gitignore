@@ -13,3 +13,6 @@ Thumbs.db
 *.log
 *.tmp
 node_modules/
+
+# Release zips (built by update_keymap.sh)
+release/
