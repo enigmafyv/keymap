@@ -3,6 +3,12 @@
 All notable changes to Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.12.0] - 2026-12-23
+
+### Added
+- **Hide keyboard / Show keyboard** button next to the search box. It hides the keyboard, legend and note so the background shows, and brings them back. Open key popovers close when hiding. The choice is saved and included in Export Settings. The tutorial shows the keyboard while it runs and restores your choice afterwards, and has a new step for the button.
+- Manual, Keyboard help popover and README updated.
+
 ## [0.11.1] - 2026-12-23
 
 ### Changed
