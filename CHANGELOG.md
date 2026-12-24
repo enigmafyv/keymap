@@ -3,6 +3,25 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.41.2] - 2026-12-24
+
+### Fixed
+- **Round tube** showed nothing in Firefox. I could only test in a Chromium browser, so I could not confirm the exact cause, and made two changes:
+  - The bend filter is now rebuilt from scratch each time it changes (it used to be created once and updated afterwards, which some browsers do not re-draw).
+  - In Firefox, **Automatic** now bends the picture **and** draws the curved frame, so you always see the rounded screen even if Firefox still refuses to bend the page. The **Method** menu still lets you choose **Curved frame only**, or **Bend the picture** (now labeled for Chrome and Edge).
+- Manual and README updated. If Firefox still does not bend the picture after this update, please say so, and I will try another approach.
+
+## [0.41.1] - 2026-12-24
+
+### Fixed
+- **Round tube** did nothing in some browsers. Bending the page relies on an SVG filter that Safari (and every iPhone and iPad browser) does not support, so the slider changed nothing there. There is now a **Method** menu: **Automatic** (the default) bends the picture where the browser can, and otherwise draws a **curved frame** (a black frame with bowed edges, adjustable with the same **Bow amount**); **Bend the picture** and **Curved frame only** force one or the other. A line under the menu says which method is in use. Manual, README and changelog updated.
+
+## [0.41.0] - 2026-12-24
+
+### Added
+- **Round tube** in the Old monitor (CRT) section: **Bow the screen like a round tube** curves the whole picture like the glass of a round CRT, with an adjustable **Bow amount** (5 to 100%). The edges and corners bend inward, the empty corners fill with black, and the middle stays unchanged. It bends everything, including the menus and the other CRT effects.
+- It only changes how things look, so with a strong bow a click near a corner lands slightly away from where it appears to be. It needs SVG filter support on the page (current Chrome, Edge and Firefox) and uses more processing power. The presets leave it off. Manual and README updated.
+
 ## [0.40.0] - 2026-12-24
 
 ### Added
