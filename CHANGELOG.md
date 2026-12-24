@@ -3,6 +3,11 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.55.1] - 2026-12-24
+
+### Fixed
+- The browser tab and title bar say **Super Keymap - <game title>** again (for example "Super Keymap - X4: Foundations"). They had been changed to the game's name alone to get good PDF file names, but Print color and Print B&W now print from their own window titled with the game's name, so the main page no longer has to give up its title. Only if you print with Ctrl+P or the browser's Print menu does the title briefly become the game's name, so the suggested PDF name is right, and it goes back a couple of seconds after the dialog closes.
+
 ## [0.55.0] - 2026-12-24
 
 ### Changed
