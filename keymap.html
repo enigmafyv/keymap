@@ -254,6 +254,7 @@ body.kbhide #main{display:none}#kbtog{font-size:14px;padding:5px 10px;border:2px
 .tn{display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;text-align:center;font-size:12px;font-weight:bold;color:#111;margin-right:7px;padding:0 3px;box-sizing:border-box}
 .k sup.mn{font-size:9px;font-weight:bold;margin-right:2px;line-height:1}.k .ln.msep{border-top:1px dashed rgba(255,255,255,.28);margin-top:2px;padding-top:1px}body:not(.dark) .k .ln.msep{border-top-color:rgba(0,0,0,.28)}
 .pop .psec{display:flex;align-items:center;gap:6px;margin:10px 0 2px;padding-top:6px;border-top:1px solid rgba(255,255,255,.18);font-weight:bold}.pop .psec:first-child{margin-top:0;border-top:0;padding-top:0}
+.pop .ph,.ipop .ih{touch-action:none;-webkit-user-select:none;padding:4px 0}.pop.moving,.ipop.moving{opacity:.92;box-shadow:0 10px 30px rgba(0,0,0,.65)}#dresize,#rresize{touch-action:none}
 </style></head><body>
 <div id="bgimg"></div><div id="scene"><canvas id="scenecv" aria-hidden="true"></canvas></div><div id="bghex"></div><canvas id="seasonfx" aria-hidden="true"></canvas>
 <button id="theme" type="button" aria-label="Switch to light mode" title="Switch to light mode">&#9728;&#65039;</button>
@@ -279,7 +280,7 @@ body.kbhide #main{display:none}#kbtog{font-size:14px;padding:5px 10px;border:2px
 <h3 id="m3"><span>3. Editing a key</span><a class="topl" data-go="top">Top</a></h3><ol><li>Click the key. A popover opens next to it. The keys themselves are display-only.</li>
 <li>Type the binding in the box for the key. Keys with a Shift symbol have a second box for that symbol.</li>
 <li>To bind a combo such as Ctrl+Shift+E: in the popover's <b>Add combo</b> row tick Ctrl, Shift and/or Alt, then press <b>+ Add</b>. Type its binding in the new box. The &#10005; next to a combo removes it.</li>
-<li>The lock button (&#128275;/&#128274;) keeps the popover in view. An unlocked popover closes when you click elsewhere, press <b>Esc</b>, or click the same key again. A locked one stays until you press its &#10005;. Locked popovers can be dragged by their header.</li>
+<li>The lock button (&#128275;/&#128274;) keeps the popover in view. An unlocked popover closes when you click elsewhere, press <b>Esc</b>, or click the same key again. A locked one stays until you press its &#10005;. Drag a popover by its header, with a finger or a mouse; it always stays partly on screen.</li>
 <li>A key with no category gets the <b>Misc</b> category when you first give it a binding. Change the category in the Bindings tab.</li></ol>
 <h3 id="m4"><span>4. Tabs (game modes)</span><a class="topl" data-go="top">Top</a></h3><ul><li>The tabs above the keyboard are the modes for the current game, such as General, Walking and Menu for X4.</li>
 <li>Click a tab to switch. <b>Double-click</b> a tab to rename it. Press its &#10005; to remove it (a game always keeps at least one tab).</li>
@@ -983,6 +984,11 @@ function popBody(p){const k=LAY.find(x=>x.id==p.id),box=p.box;box.innerHTML='';p
   ad.innerHTML='<span>Add combo:</span><label><input type="checkbox" value="C">Ctrl</label><label><input type="checkbox" value="S">Shift</label><label><input type="checkbox" value="A">Alt</label><button>+ Add</button>';
   ad.querySelector('button').onclick=()=>{const cs=[...ad.querySelectorAll('input:checked')].map(i=>i.value);const c=['S','C','A'].filter(x=>cs.includes(x)).join('');if(c)as(()=>addCombo(k.id,c))};
   box.appendChild(ad)})}
+function dragPop(el,hd){hd.style.touchAction='none';hd.onpointerdown=ev=>{if((ev.pointerType=='mouse'&&ev.button!==0)||ev.target.closest('button'))return;ev.preventDefault();
+ const r=el.getBoundingClientRect(),ox=ev.clientX-r.left,oy=ev.clientY-r.top,id=ev.pointerId;try{hd.setPointerCapture(id)}catch(e){}el.classList.add('moving');
+ const mv=m=>{if(m.pointerId!=id)return;const w=el.offsetWidth;let x=m.clientX-ox,y=m.clientY-oy;x=Math.max(60-w,Math.min(x,innerWidth-60));y=Math.max(0,Math.min(y,innerHeight-34));el.style.left=x+'px';el.style.top=y+'px'};
+ const up=m=>{if(m.pointerId!=id)return;['pointermove','pointerup','pointercancel','lostpointercapture'].forEach((t,i)=>hd.removeEventListener(t,i?up:mv));el.classList.remove('moving');try{hd.releasePointerCapture(id)}catch(e){}};
+ hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up);hd.addEventListener('lostpointercapture',up)}}
 function openPop(k,d){const pin=POPS.find(p=>p.id==k.id&&p.pinned);if(pin){pin.el.style.zIndex=27;const ta=Object.values(pin.tas)[0];if(ta)ta.focus();return}
  if(hp&&hp.id==k.id){closePop(hp);return}showPop(k,d);const ta=hp&&Object.values(hp.tas)[0];if(ta)ta.focus()}
 document.addEventListener('mousedown',e=>{if(hp&&!hp.pinned&&!e.target.closest('.pop,.k,.ipop'))closePop(hp)});
@@ -997,8 +1003,7 @@ function showPop(k,d){if(POPS.some(p=>p.id==k.id&&(p.pinned||p===hp)))return;if(
  
  const pp=el.querySelector('.pp');pp.onclick=()=>{p.pinned=!p.pinned;el.classList.toggle('pinned',p.pinned);pp.innerHTML=p.pinned?'&#128274;':'&#128275;';pp.title=p.pinned?'Unlock':'Lock in view';if(p.pinned&&hp===p)hp=null;else if(!p.pinned)hp=p};
  el.querySelector('.px').onclick=()=>closePop(p);
- const hd=el.querySelector('.ph');hd.onpointerdown=ev=>{if(ev.target.closest('button'))return;const ox=ev.clientX-el.offsetLeft,oy=ev.clientY-el.offsetTop;hd.setPointerCapture(ev.pointerId);
-  hd.onpointermove=m=>{el.style.left=(m.clientX-ox)+'px';el.style.top=(m.clientY-oy)+'px'};hd.onpointerup=()=>{hd.onpointermove=null;hd.onpointerup=null}}}
+ dragPop(el,el.querySelector('.ph'))}
 let tphase=0,last=performance.now();const MAXD=Math.hypot(KW/2,KH/2);
 function col(d,t){const L0=LED.hi;let h,L=L0;
  if(LED.mode=='wave')h=d._cx/KW*360-t*70;
@@ -1027,8 +1032,7 @@ function showInfo(icon,lock){const k=icon.dataset.info;let p=IPS.find(x=>x.k==k)
  el.onmouseenter=()=>clearTimeout(iHide);el.onmouseleave=schedIp;
  el.querySelector('.ip').onclick=()=>setIpLock(p,!p.pinned);el.querySelector('.ix').onclick=()=>closeIp(p);
  if(lock)setIpLock(p,true);
- const hd=el.querySelector('.ih');hd.onpointerdown=ev=>{if(ev.target.closest('button'))return;const ox=ev.clientX-el.offsetLeft,oy=ev.clientY-el.offsetTop;hd.setPointerCapture(ev.pointerId);
-  hd.onpointermove=m=>{el.style.left=(m.clientX-ox)+'px';el.style.top=(m.clientY-oy)+'px'};hd.onpointerup=()=>{hd.onpointermove=null;hd.onpointerup=null}}}
+ dragPop(el,el.querySelector('.ih'))}
 document.querySelectorAll('.info').forEach(ic=>{ic.onmouseenter=()=>{clearTimeout(iHide);showInfo(ic,false)};ic.onmouseleave=schedIp;ic.onclick=()=>showInfo(ic,true)});
 const bmsSec=document.querySelector('.sec[data-sec="bms"]');bmsSec.addEventListener('mouseleave',()=>{clearTimeout(mRel);mRel=setTimeout(releaseMouse,500)});bmsSec.addEventListener('mouseenter',()=>clearTimeout(mRel));
 

@@ -3,6 +3,12 @@
 All notable changes to Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.14.1] - 2026-12-23
+
+### Fixed
+- Dragging popovers now works on touch screens. The header only nudged the popover before the browser took over the gesture; it now follows your finger all the way, and still works with a mouse. Popovers can no longer be dragged fully off screen, and they lift slightly while moving. The same fix applies to the help popovers and to the drawer resize handles.
+- Manual updated.
+
 ## [0.14.0] - 2026-12-23
 
 ### Added
