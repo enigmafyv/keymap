@@ -3,6 +3,14 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.36.0] - 2026-12-24
+
+### Added
+- **Pulse** for the scan lines: the lines fade in and out smoothly. **Pulse speed** (1 to 10) and **Pulse depth** (5 to 100%) are adjustable. It works with scan lines turned on.
+- **Glow**: a soft glowing band that sweeps down the screen like a refresh beam. It has its own on/off switch, a color and opacity swatch (with a **Monitor color** button), its own **Layer** (in front of everything, or behind the keyboard and menus), **Glow speed** and **Glow height** (5 to 60% of the screen). The band passes under the scan lines, so the lines appear to glow as it crosses.
+- The **CRT Green** and **CRT Orange** presets now also switch on a gentle pulse (speed 4, depth 30%) and glow (monitor color, 20% opacity, speed 3, height 25%). They stay off if your system asks for reduced motion, and every value can be changed afterwards.
+- Manual and README updated.
+
 ## [0.35.0] - 2026-12-24
 
 ### Added
