@@ -3,6 +3,29 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.50.0] - 2026-12-24
+
+### Added
+- With **Combine modes** on, a printout now includes a **Modes** row under the category legend that lists each mode's number and tab name (for example 1 General Controls, 2 Walking Controls), using the same colored number chips as the keys and legend (white with a black outline in the black-and-white version), so the superscript numbers on the keys can be read. It does not appear when modes are not combined. Manual and README updated.
+
+## [0.49.2] - 2026-12-24
+
+### Changed
+- Printing now shows every layer's bindings at full strength. Before, only the layer matching the held modifiers was bright and the rest (Shift, Ctrl, Alt and combinations) printed in gray. Now all bindings print in their category colors (or black in the black-and-white version), in bold, in the order they normally appear. The on-screen display is unchanged. Manual and README updated.
+
+## [0.49.1] - 2026-12-24
+
+### Fixed
+- The CTRL, SHIFT and ALT modifier buttons above the 10-key area did not follow the new **Keyboard size** settings. They now stay lined up with the 10-key block: they move with the gap sizes, match its width as the key width and gaps change, and sit centered in the top row as the key height changes.
+
+## [0.49.0] - 2026-12-24
+
+### Added
+- **Keyboard size** section in the Controls tab with five sliders, each showing its value: **Key width** (70 to 200%), **Key height** (70 to 250%), **Gap between keys** (0 to 16 px), **Gap, main keys to arrows** (0 to 150 px) and **Gap, arrows to 10-keys** (0 to 150 px). They resize the keyboard diagram live, on screen and in printouts (the printed page scales to fit the width). A line under the sliders reports the keyboard's pixel size and all five values, **Reset** returns to the standard size and **Original size** returns to the exact earlier proportions. The sizes are remembered and included in Export Settings and Import Settings.
+
+### Changed
+- Starting values (to be replaced once you settle on a size): keys 120% tall, with gaps of 20 px (main to arrows) and 30 px (arrows to 10-keys), against 34 px and 64 px before. Key width and the gap between keys are unchanged. Manual and README updated.
+
 ## [0.48.1] - 2026-12-24
 
 ### Fixed
