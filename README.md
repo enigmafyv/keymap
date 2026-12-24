@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.53.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.54.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -70,7 +70,7 @@ Choose a preset (Standard, Logitech G604, Logitech G502 HERO, Razer Naga V2 Pro)
 > *The right-hand mouse drawer with the top view and thumb side drawings, numbered dots, leader lines and editable callouts.*
 
 ### Colors and LED effects
-Edit the legend categories and their colors with the built-in color picker. The Controls tab also has animated keyboard LED effects, with RGB Off as the default.
+Edit the legend categories and their colors with the built-in color picker, and rename a category (with the pencil button, or by double-clicking it in the legend) to change it everywhere it is used. The Controls tab also has animated keyboard LED effects, with RGB Off as the default.
 
 ![Color picker](docs/screenshots/06-color-picker.png)
 > *The built-in color picker open over the legend categories list.*

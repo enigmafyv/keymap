@@ -3,6 +3,12 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.54.0] - 2026-12-24
+
+### Added
+- **Rename a category.** Double-click a block in the legend under the keyboard, or use the new pencil button (or double-click the name) in the **Legend categories** list in Controls. The new name replaces the old one on every key and layer, in every tab, and in every game, including the built-in games you have not changed, and it keeps the category's color, its position in the list and any color you pinned over a background image. A name that already exists, or that is reserved (None, Unbound, Unassigned), is refused with a message.
+- Renames are remembered, and are included in Export Settings and Import Settings. Game exports use the new name. Adding a category that has an old name brings that name back as a separate category, and **Reset legend** restores the defaults and undoes renames. Manual and README updated.
+
 ## [0.53.0] - 2026-12-24
 
 ### Added
