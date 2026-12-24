@@ -3,6 +3,11 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.25.0] - 2026-12-23
+
+### Added
+- **Padlock buttons** to lock the left drawer and the mouse drawer open. The left drawer's padlock sits in the tab row beside the theme button, and the mouse drawer's sits in its header. While a drawer is locked, clicking the keyboard or anywhere else on the page no longer closes it, and choosing a game from the Games tab leaves the drawer open. Each drawer locks on its own, and the drawer's ✕ button still closes it. The lock choices are remembered and included in Export Settings. Manual, tour text and README updated.
+
 ## [0.24.0] - 2026-12-23
 
 ### Added

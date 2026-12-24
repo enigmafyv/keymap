@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.24.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.25.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -73,7 +73,7 @@ The Bindings tab lists every key as a row with a column for each modifier layer.
 > *The Bindings tab with layer buttons, the Group by menu, Collapse all and Expand all, and a grouped table of keys.*
 
 ### Mouse bindings and mouse drawer
-Choose a preset (Standard, Logitech G604, Logitech G502 HERO, Razer Naga V2 Pro) or build a custom mouse with up to 40 extra buttons. The mouse drawer on the right shows the mouse from above and from the thumb side. Every button gets a numbered dot and a callout where you can edit its binding. Drag a dot between the two drawings to put a button where it really is.
+Choose a preset (Standard, Logitech G604, Logitech G502 HERO, Razer Naga V2 Pro) or build a custom mouse with up to 40 extra buttons. The mouse drawer on the right shows the mouse from above and from the thumb side. Every button gets a numbered dot and a callout where you can edit its binding. Drag a dot between the two drawings to put a button where it really is. Both drawers have a padlock button: lock a drawer open and clicking keys on the keyboard no longer closes it.
 
 <!-- ![Mouse drawer](docs/screenshots/05-mouse-drawer.png) -->
 > **Screenshot placeholder:** `docs/screenshots/05-mouse-drawer.png`
