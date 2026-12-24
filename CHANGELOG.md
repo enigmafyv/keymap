@@ -3,6 +3,16 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.27.0] - 2026-12-23
+
+### Added
+- **Page Down and Page Up** now load the next and previous game, in the same order as the Games tab and wrapping at the ends, the same as the ❮ ❯ buttons beside the title. The shortcut works while the search box has focus, but it steps aside while you type in other text boxes, use a slider or menu, or have the Bindings or Manual tab open in the drawer, so those still scroll normally. Keys held with Ctrl, Alt, Shift or Cmd are left alone. The buttons' tooltips show the shortcuts, and the manual and Games help are updated.
+
+## [0.26.0] - 2026-12-23
+
+### Changed
+- The next-game button (❯) now sits between the previous-game button (❮) and the game title, so both are side by side to the left of the title. The title area also reserves a fixed width, so the buttons stay in exactly the same place for every game, whatever its name length, and the cursor can stay put while you keep clicking next.
+
 ## [0.25.0] - 2026-12-23
 
 ### Added

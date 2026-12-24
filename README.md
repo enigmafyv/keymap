@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.25.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.27.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -57,7 +57,7 @@ When the page loads, the Super Keymap box art fades in: a red and gold 16-bit er
 > *The Super Keymap box art splash with the sheen passing across the title.*
 
 ### Many games
-Super Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in; the game name fills in from the file, and you can type a different one), put the games in any order you like (drag them, or sort A to Z or Z to A), cycle through them with the arrow buttons beside the title to compare bindings, rename any game, remove games you do not use, and bring back removed built-in games.
+Super Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in; the game name fills in from the file, and you can type a different one), put the games in any order you like (drag them, or sort A to Z or Z to A), cycle through them with the arrow buttons just left of the title, or the Page Up and Page Down keys, to compare bindings, rename any game, remove games you do not use, and bring back removed built-in games.
 
 **Blank Game Template (JSON)** on the Games tab downloads an empty game file that lists every key, your categories and the mouse buttons, with written instructions inside. Fill it in by hand, or give it to an AI assistant with the name of a game and ask it to fill in the values, then load the finished file with **Add New Game**. The manual's section 6, "Getting more keybindings with an AI assistant", walks through it step by step and gives wording you can paste into the AI.
 
