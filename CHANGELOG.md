@@ -3,6 +3,14 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.24.0] - 2026-12-23
+
+### Added
+- **Reorder games** on the Games tab. Drag a game pill to a new spot with the mouse, or press **Reorder** and use the ‹ and › buttons on each pill, which also works on touch screens. The order is saved, included in Export Settings, and used by the export and delete lists.
+- **Sort A→Z** and **Sort Z→A** buttons on the Games tab. Numbers sort naturally, and names are compared without regard to case.
+- **Previous and next buttons** on either side of the game title above the keyboard. They cycle through the games in the same order as the Games tab, wrapping at the ends, for quick comparison of bindings across games. They hide when only one game remains.
+- Manual, Games help popover and README updated.
+
 ## [0.23.0] - 2026-12-23
 
 ### Changed
