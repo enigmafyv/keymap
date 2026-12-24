@@ -3,6 +3,12 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.20.0] - 2026-12-23
+
+### Added
+- **Blank Game Template (JSON)** button in the Data area of the Games tab. It downloads `keymap-game-template.json`, an empty game file in the same format as Export Game. It lists every key (all start as Unbound), your current categories with their colors, the mouse buttons, and a list of the valid key ids, plus plain-language instructions inside the file explaining the name, tabs, categories, modifier layers (plain, Shift, Ctrl, Alt and their combinations) and mouse buttons. Fill it in by hand, or hand it to an AI assistant with the name of a game and ask it to fill in the values, then load it with **Add New Game (JSON)**. The note fields in the file are ignored on import.
+- Manual, Games help popover and README updated.
+
 ## [0.19.0] - 2026-12-23
 
 ### Added
