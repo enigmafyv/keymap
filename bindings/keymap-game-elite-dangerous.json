@@ -1,0 +1,314 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "Elite Dangerous",
+  "tabs": [
+    {
+      "id": "ship",
+      "name": "Ship Flight",
+      "note": "",
+      "map": {
+        "A": {
+          "c": "Steering",
+          "m": {
+            "": "Yaw left"
+          }
+        },
+        "D": {
+          "c": "Steering",
+          "m": {
+            "": "Yaw right"
+          }
+        },
+        "Q": {
+          "c": "Steering",
+          "m": {
+            "": "Thrust left"
+          }
+        },
+        "E": {
+          "c": "Steering",
+          "m": {
+            "": "Thrust right"
+          }
+        },
+        "R": {
+          "c": "Steering",
+          "m": {
+            "": "Thrust up"
+          }
+        },
+        "F": {
+          "c": "Steering",
+          "m": {
+            "": "Thrust down"
+          }
+        },
+        "W": {
+          "c": "Throttle",
+          "m": {
+            "": "Increase throttle"
+          }
+        },
+        "S": {
+          "c": "Throttle",
+          "m": {
+            "": "Decrease throttle"
+          }
+        },
+        "X": {
+          "c": "Throttle",
+          "m": {
+            "": "Set speed to zero"
+          }
+        },
+        "Tab": {
+          "c": "Throttle",
+          "m": {
+            "": "Engine boost"
+          }
+        },
+        "Z": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Disable flight assist"
+          }
+        },
+        "J": {
+          "c": "Ship Modes",
+          "m": {
+            "": "Frame shift drive"
+          }
+        },
+        "N": {
+          "c": "Weapons",
+          "m": {
+            "": "Next fire group"
+          }
+        },
+        "U": {
+          "c": "Weapons",
+          "m": {
+            "": "Deploy hardpoints"
+          }
+        },
+        "T": {
+          "c": "Targeting",
+          "m": {
+            "": "Select target ahead"
+          }
+        },
+        "G": {
+          "c": "Targeting",
+          "m": {
+            "": "Cycle next ship"
+          }
+        },
+        "H": {
+          "c": "Targeting",
+          "m": {
+            "": "Select highest threat"
+          }
+        },
+        "Y": {
+          "c": "Targeting",
+          "m": {
+            "": "Cycle next subsystem"
+          }
+        },
+        "Del": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Silent running"
+          }
+        },
+        "V": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Deploy heat sink"
+          }
+        },
+        "Ins": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Ship lights"
+          }
+        },
+        "Home": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Cargo scoop"
+          }
+        },
+        "End": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Jettison all cargo"
+          }
+        },
+        "L": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Landing gear"
+          }
+        },
+        "PgUp": {
+          "c": "Camera",
+          "m": {
+            "": "Sensor zoom in"
+          }
+        },
+        "PgDn": {
+          "c": "Camera",
+          "m": {
+            "": "Sensor zoom out"
+          }
+        },
+        "↑": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Power to engines"
+          }
+        },
+        "→": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Power to weapons"
+          }
+        },
+        "←": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Power to systems"
+          }
+        },
+        "↓": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Balance power"
+          }
+        },
+        "F10": {
+          "c": "Misc",
+          "m": {
+            "": "Screenshot"
+          }
+        }
+      },
+      "mouse": {
+        "mxy": {
+          "m": {
+            "": "Pitch / yaw (commonly)"
+          }
+        }
+      }
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}

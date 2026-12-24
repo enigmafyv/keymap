@@ -1,0 +1,394 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "Kerbal Space Program 2",
+  "tabs": [
+    {
+      "name": "Main",
+      "note": "Default flight controls",
+      "map": {
+        "0": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 10"
+          }
+        },
+        "1": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 1"
+          }
+        },
+        "2": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 2"
+          }
+        },
+        "3": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 3"
+          }
+        },
+        "4": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 4"
+          }
+        },
+        "5": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 5"
+          }
+        },
+        "6": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 6"
+          }
+        },
+        "7": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 7"
+          }
+        },
+        "8": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 8"
+          }
+        },
+        "9": {
+          "c": "Weapons",
+          "m": {
+            "": "Action group 9"
+          }
+        },
+        "W": {
+          "c": "Steering",
+          "m": {
+            "": "Pitch down"
+          }
+        },
+        "S": {
+          "c": "Steering",
+          "m": {
+            "": "Pitch up"
+          }
+        },
+        "A": {
+          "c": "Steering",
+          "m": {
+            "": "Yaw left"
+          }
+        },
+        "D": {
+          "c": "Steering",
+          "m": {
+            "": "Yaw right"
+          }
+        },
+        "Q": {
+          "c": "Steering",
+          "m": {
+            "": "Roll left"
+          }
+        },
+        "E": {
+          "c": "Steering",
+          "m": {
+            "": "Roll right"
+          }
+        },
+        "LShift": {
+          "c": "Throttle",
+          "m": {
+            "": "Throttle up"
+          }
+        },
+        "LCtrl": {
+          "c": "Throttle",
+          "m": {
+            "": "Throttle down"
+          }
+        },
+        "Z": {
+          "c": "Throttle",
+          "m": {
+            "": "Full throttle"
+          }
+        },
+        "X": {
+          "c": "Throttle",
+          "m": {
+            "": "Zero throttle"
+          }
+        },
+        "Space": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Next stage"
+          }
+        },
+        "T": {
+          "c": "Flight Systems",
+          "m": {
+            "": "SAS toggle"
+          }
+        },
+        "R": {
+          "c": "Flight Systems",
+          "m": {
+            "": "RCS toggle"
+          }
+        },
+        "G": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Landing gear"
+          }
+        },
+        "U": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Brakes"
+          }
+        },
+        "B": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Brakes (hold)"
+          }
+        },
+        "L": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Lights"
+          }
+        },
+        "M": {
+          "c": "Map Control",
+          "m": {
+            "": "Map view"
+          }
+        },
+        "F": {
+          "c": "Camera",
+          "m": {
+            "": "Focus vessel"
+          }
+        },
+        "V": {
+          "c": "Camera",
+          "m": {
+            "": "Camera mode"
+          }
+        },
+        "Tab": {
+          "c": "Targeting",
+          "m": {
+            "": "Next vessel"
+          }
+        },
+        "[": {
+          "c": "Targeting",
+          "m": {
+            "": "Previous vessel"
+          }
+        },
+        "]": {
+          "c": "Targeting",
+          "m": {
+            "": "Next vessel"
+          }
+        },
+        ".": {
+          "c": "System",
+          "m": {
+            "": "Increase time warp"
+          }
+        },
+        ",": {
+          "c": "System",
+          "m": {
+            "": "Decrease time warp"
+          }
+        },
+        "/": {
+          "c": "System",
+          "m": {
+            "": "Physics warp"
+          }
+        },
+        "Esc": {
+          "c": "System",
+          "m": {
+            "": "Pause"
+          }
+        },
+        "F5": {
+          "c": "System",
+          "m": {
+            "": "Quick save"
+          }
+        },
+        "F9": {
+          "c": "System",
+          "m": {
+            "": "Quick load"
+          }
+        },
+        "F12": {
+          "c": "System",
+          "m": {
+            "": "Debug menu"
+          }
+        },
+        "Backspace": {
+          "c": "System",
+          "m": {
+            "": "Abort"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Select / interact"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Hold: look around"
+          }
+        },
+        "mmb": {
+          "m": {
+            "": "Hold: pan camera"
+          }
+        },
+        "wup": {
+          "m": {
+            "": "Zoom in"
+          }
+        },
+        "wdn": {
+          "m": {
+            "": "Zoom out"
+          }
+        }
+      },
+      "id": "t17980849376490"
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}

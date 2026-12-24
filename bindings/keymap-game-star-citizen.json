@@ -1,0 +1,396 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "Star Citizen",
+  "tabs": [
+    {
+      "id": "flight",
+      "name": "Flight",
+      "note": "",
+      "map": {
+        "W": {
+          "c": "Throttle",
+          "b": "Throttle up",
+          "s": ""
+        },
+        "S": {
+          "c": "Throttle",
+          "b": "Throttle down",
+          "s": ""
+        },
+        "A": {
+          "c": "Steering",
+          "b": "Strafe left",
+          "s": ""
+        },
+        "D": {
+          "c": "Steering",
+          "b": "Strafe right",
+          "s": ""
+        },
+        "Q": {
+          "c": "Steering",
+          "b": "Roll left",
+          "s": ""
+        },
+        "E": {
+          "c": "Steering",
+          "b": "Roll right",
+          "s": ""
+        },
+        "LShift": {
+          "c": "Throttle",
+          "b": "Boost / afterburner",
+          "s": ""
+        },
+        "X": {
+          "c": "Throttle",
+          "b": "Space brake",
+          "s": ""
+        },
+        "C": {
+          "c": "Flight Systems",
+          "b": "Coupled / decoupled",
+          "s": ""
+        },
+        "Space": {
+          "c": "Steering",
+          "b": "Strafe up",
+          "s": ""
+        },
+        "LCtrl": {
+          "c": "Steering",
+          "b": "Strafe down",
+          "s": ""
+        },
+        ",": {
+          "c": "Camera",
+          "b": "Hold: look behind",
+          "s": ""
+        },
+        "B": {
+          "c": "Ship Modes",
+          "b": "Hold: NAV mode\nThen Mouse 1: quantum travel",
+          "s": ""
+        },
+        "U": {
+          "c": "Flight Systems",
+          "b": "Power: all",
+          "s": ""
+        },
+        "I": {
+          "c": "Flight Systems",
+          "b": "Power: thrusters",
+          "s": ""
+        },
+        "O": {
+          "c": "Flight Systems",
+          "b": "Power: shields",
+          "s": ""
+        },
+        "P": {
+          "c": "Flight Systems",
+          "b": "Power: weapons",
+          "s": ""
+        },
+        "L": {
+          "c": "Flight Systems",
+          "b": "Ship lights",
+          "s": ""
+        },
+        "N": {
+          "c": "Flight Systems",
+          "b": "Landing gear",
+          "s": ""
+        },
+        "K": {
+          "c": "Flight Systems",
+          "b": "VTOL toggle",
+          "s": ""
+        },
+        "H": {
+          "c": "Weapons",
+          "b": "Decoy (flares)",
+          "s": ""
+        },
+        "J": {
+          "c": "Weapons",
+          "b": "Noise",
+          "s": ""
+        },
+        "G": {
+          "c": "Weapons",
+          "b": "Cycle gimbal assist",
+          "s": ""
+        },
+        "V": {
+          "c": "Targeting",
+          "b": "Scanning mode",
+          "s": ""
+        },
+        "Y": {
+          "c": "Flight Systems",
+          "b": "Hold: exit seat",
+          "s": ""
+        },
+        "F": {
+          "c": "Misc",
+          "b": "Interact",
+          "s": ""
+        },
+        "F1": {
+          "c": "Menus",
+          "b": "mobiGlas",
+          "s": ""
+        },
+        "F2": {
+          "c": "Menus",
+          "b": "Starmap",
+          "s": ""
+        },
+        "F4": {
+          "c": "Camera",
+          "b": "Cycle camera",
+          "s": ""
+        },
+        "F5": {
+          "c": "Flight Systems",
+          "b": "Power to weapons",
+          "s": ""
+        },
+        "F6": {
+          "c": "Flight Systems",
+          "b": "Power to thrusters",
+          "s": ""
+        },
+        "F7": {
+          "c": "Flight Systems",
+          "b": "Power to shields",
+          "s": ""
+        },
+        "F8": {
+          "c": "Flight Systems",
+          "b": "Reset power",
+          "s": ""
+        },
+        "F11": {
+          "c": "Menus",
+          "b": "Contacts",
+          "s": ""
+        },
+        "F12": {
+          "c": "Menus",
+          "b": "Chat toggle",
+          "s": ""
+        },
+        "Enter": {
+          "c": "Menus",
+          "b": "Open chat / send",
+          "s": ""
+        },
+        "np8": {
+          "c": "Flight Systems",
+          "b": "Shield: front",
+          "s": ""
+        },
+        "np2": {
+          "c": "Flight Systems",
+          "b": "Shield: back",
+          "s": ""
+        },
+        "np4": {
+          "c": "Flight Systems",
+          "b": "Shield: left",
+          "s": ""
+        },
+        "np6": {
+          "c": "Flight Systems",
+          "b": "Shield: right",
+          "s": ""
+        },
+        "np7": {
+          "c": "Flight Systems",
+          "b": "Shield: top",
+          "s": ""
+        },
+        "np1": {
+          "c": "Flight Systems",
+          "b": "Shield: bottom",
+          "s": ""
+        },
+        "np5": {
+          "c": "Flight Systems",
+          "b": "Shield: reset",
+          "s": ""
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Fire weapon group 1"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Fire weapon group 2"
+          }
+        },
+        "mmb": {
+          "m": {
+            "": "Missile operator mode"
+          }
+        },
+        "mxy": {
+          "m": {
+            "": "Look / aim"
+          }
+        }
+      }
+    },
+    {
+      "id": "eva",
+      "name": "EVA (partial)",
+      "note": "",
+      "map": {
+        "A": {
+          "c": "Steering",
+          "b": "Strafe left",
+          "s": ""
+        },
+        "D": {
+          "c": "Steering",
+          "b": "Strafe right",
+          "s": ""
+        },
+        "Q": {
+          "c": "Steering",
+          "b": "Roll left",
+          "s": ""
+        },
+        "E": {
+          "c": "Steering",
+          "b": "Roll right",
+          "s": ""
+        },
+        "Space": {
+          "c": "Steering",
+          "b": "Thrust up",
+          "s": ""
+        },
+        "C": {
+          "c": "Steering",
+          "b": "Thrust down",
+          "s": ""
+        }
+      },
+      "mouse": {}
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}

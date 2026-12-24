@@ -3,6 +3,13 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.23.0] - 2026-12-23
+
+### Changed
+- **Export Game (JSON)**, **One combined file**, now saves a zip, `keymap-games.zip`, that holds a separate `keymap-game-NAME.json` file for each game you ticked, instead of one large JSON file. The file names match the **Separate files** option, and duplicate names are numbered. The dialog text says what the option does. Exporting one game still saves one JSON file.
+- **Add New Game** now accepts that zip, or any zip of game files, directly. It lists the games inside so you can choose which to add, and adds their categories and mouse buttons as before. Zips made by other tools work too.
+- Manual, Games help popover and README updated.
+
 ## [0.22.0] - 2026-12-23
 
 ### Added

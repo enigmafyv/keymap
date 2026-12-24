@@ -1,0 +1,378 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "ARMA 3",
+  "tabs": [
+    {
+      "name": "Main",
+      "note": "Default infantry keys",
+      "map": {
+        "1": {
+          "c": "Weapons",
+          "m": {
+            "": "Select primary"
+          }
+        },
+        "2": {
+          "c": "Weapons",
+          "m": {
+            "": "Select secondary"
+          }
+        },
+        "3": {
+          "c": "Weapons",
+          "m": {
+            "": "Select handgun"
+          }
+        },
+        "W": {
+          "c": "Movement",
+          "m": {
+            "": "Move forward",
+            "C": "Hold position"
+          }
+        },
+        "S": {
+          "c": "Movement",
+          "m": {
+            "": "Move backward"
+          }
+        },
+        "A": {
+          "c": "Movement",
+          "m": {
+            "": "Strafe left"
+          }
+        },
+        "D": {
+          "c": "Movement",
+          "m": {
+            "": "Strafe right"
+          }
+        },
+        "Q": {
+          "c": "Movement",
+          "m": {
+            "": "Lean left"
+          }
+        },
+        "E": {
+          "c": "Movement",
+          "m": {
+            "": "Lean right"
+          }
+        },
+        "C": {
+          "c": "Movement",
+          "m": {
+            "": "Crouch"
+          }
+        },
+        "X": {
+          "c": "Movement",
+          "m": {
+            "": "Prone",
+            "S": "Prone variations"
+          }
+        },
+        "Space": {
+          "c": "Movement",
+          "m": {
+            "": "Jump"
+          }
+        },
+        "LShift": {
+          "c": "Movement",
+          "m": {
+            "": "Sprint"
+          }
+        },
+        "LCtrl": {
+          "c": "Movement",
+          "m": {
+            "": "Walk"
+          }
+        },
+        "R": {
+          "c": "Weapons",
+          "m": {
+            "": "Reload"
+          }
+        },
+        "F": {
+          "c": "Weapons",
+          "m": {
+            "": "Fire mode"
+          }
+        },
+        "T": {
+          "c": "Targeting",
+          "m": {
+            "": "Show target"
+          }
+        },
+        "Tab": {
+          "c": "Weapons",
+          "m": {
+            "": "Weapon select"
+          }
+        },
+        "G": {
+          "c": "Weapons",
+          "m": {
+            "": "Throw grenade"
+          }
+        },
+        "H": {
+          "c": "Weapons",
+          "m": {
+            "": "Holster"
+          }
+        },
+        "Z": {
+          "c": "Menus",
+          "m": {
+            "": "Command menu"
+          }
+        },
+        "V": {
+          "c": "Camera",
+          "m": {
+            "": "Binoculars"
+          }
+        },
+        "N": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Night vision"
+          }
+        },
+        "L": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Flashlight"
+          }
+        },
+        "M": {
+          "c": "Map Control",
+          "m": {
+            "": "Map"
+          }
+        },
+        "I": {
+          "c": "Menu Access",
+          "m": {
+            "": "Inventory"
+          }
+        },
+        "Enter": {
+          "c": "Select / Back",
+          "m": {
+            "": "Action menu / confirm"
+          }
+        },
+        "Esc": {
+          "c": "Menus",
+          "m": {
+            "": "Pause"
+          }
+        },
+        "F1": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 1"
+          }
+        },
+        "F2": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 2"
+          }
+        },
+        "F3": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 3"
+          }
+        },
+        "F4": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 4"
+          }
+        },
+        "F5": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 5"
+          }
+        },
+        "F6": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 6"
+          }
+        },
+        "F7": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 7"
+          }
+        },
+        "F8": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 8"
+          }
+        },
+        "F9": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 9"
+          }
+        },
+        "F10": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit 10"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Fire weapon"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Aim down sights"
+          }
+        },
+        "mmb": {
+          "m": {
+            "": "Freelook"
+          }
+        },
+        "wup": {
+          "m": {
+            "": "Action menu up"
+          }
+        },
+        "wdn": {
+          "m": {
+            "": "Action menu down"
+          }
+        }
+      },
+      "id": "t17980848578870"
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}

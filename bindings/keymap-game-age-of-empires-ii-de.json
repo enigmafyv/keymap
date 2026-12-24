@@ -1,0 +1,373 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "Age of Empires II: DE",
+  "tabs": [
+    {
+      "name": "Main",
+      "note": "Default hotkeys",
+      "map": {
+        "0": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 0"
+          }
+        },
+        "1": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 1",
+            "C": "Assign control group 1"
+          }
+        },
+        "2": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 2",
+            "C": "Assign control group 2"
+          }
+        },
+        "3": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 3"
+          }
+        },
+        "4": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 4"
+          }
+        },
+        "5": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 5"
+          }
+        },
+        "6": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 6"
+          }
+        },
+        "7": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 7"
+          }
+        },
+        "8": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 8"
+          }
+        },
+        "9": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 9"
+          }
+        },
+        "H": {
+          "c": "Targeting",
+          "m": {
+            "": "Select town center"
+          }
+        },
+        ".": {
+          "c": "Targeting",
+          "m": {
+            "": "Select idle villager"
+          }
+        },
+        ",": {
+          "c": "Targeting",
+          "m": {
+            "": "Select idle military"
+          }
+        },
+        "Q": {
+          "c": "Weapons",
+          "m": {
+            "": "Build menu: civil"
+          }
+        },
+        "W": {
+          "c": "Weapons",
+          "m": {
+            "": "Build menu: military"
+          }
+        },
+        "A": {
+          "c": "Weapons",
+          "m": {
+            "": "Build: house"
+          }
+        },
+        "S": {
+          "c": "Weapons",
+          "m": {
+            "": "Stop"
+          }
+        },
+        "D": {
+          "c": "Weapons",
+          "m": {
+            "": "Delete unit"
+          }
+        },
+        "F": {
+          "c": "Weapons",
+          "m": {
+            "": "Garrison"
+          }
+        },
+        "G": {
+          "c": "Weapons",
+          "m": {
+            "": "Set gather point"
+          }
+        },
+        "Z": {
+          "c": "Weapons",
+          "m": {
+            "": "Train unit slot 1"
+          }
+        },
+        "X": {
+          "c": "Weapons",
+          "m": {
+            "": "Train unit slot 2"
+          }
+        },
+        "C": {
+          "c": "Weapons",
+          "m": {
+            "": "Train unit slot 3"
+          }
+        },
+        "V": {
+          "c": "Weapons",
+          "m": {
+            "": "Train unit slot 4"
+          }
+        },
+        "F1": {
+          "c": "Menus",
+          "m": {
+            "": "Objectives"
+          }
+        },
+        "F2": {
+          "c": "Dialog",
+          "m": {
+            "": "Chat"
+          }
+        },
+        "F3": {
+          "c": "Menus",
+          "m": {
+            "": "Diplomacy"
+          }
+        },
+        "F4": {
+          "c": "Menus",
+          "m": {
+            "": "Tech tree"
+          }
+        },
+        "F10": {
+          "c": "Menus",
+          "m": {
+            "": "Menu"
+          }
+        },
+        "Enter": {
+          "c": "Dialog",
+          "m": {
+            "": "Chat"
+          }
+        },
+        "Space": {
+          "c": "Camera",
+          "m": {
+            "": "Go to last alert"
+          }
+        },
+        "Tab": {
+          "c": "Targeting",
+          "m": {
+            "": "Next unit in selection"
+          }
+        },
+        "Home": {
+          "c": "Camera",
+          "m": {
+            "": "Center on base"
+          }
+        },
+        "↑": {
+          "c": "Map Control",
+          "m": {
+            "": "Scroll up"
+          }
+        },
+        "↓": {
+          "c": "Map Control",
+          "m": {
+            "": "Scroll down"
+          }
+        },
+        "←": {
+          "c": "Map Control",
+          "m": {
+            "": "Scroll left"
+          }
+        },
+        "→": {
+          "c": "Map Control",
+          "m": {
+            "": "Scroll right"
+          }
+        },
+        "LShift": {
+          "c": "Interaction",
+          "m": {
+            "": "Queue / add to selection"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Select"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Move / attack"
+          }
+        },
+        "wup": {
+          "m": {
+            "": "Zoom in"
+          }
+        },
+        "wdn": {
+          "m": {
+            "": "Zoom out"
+          }
+        }
+      },
+      "id": "t17980848451690"
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}

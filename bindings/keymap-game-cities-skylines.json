@@ -1,0 +1,353 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "Cities: Skylines",
+  "tabs": [
+    {
+      "name": "Main",
+      "note": "Default build and camera controls",
+      "map": {
+        "1": {
+          "c": "System",
+          "m": {
+            "": "Speed 1"
+          }
+        },
+        "2": {
+          "c": "System",
+          "m": {
+            "": "Speed 2"
+          }
+        },
+        "3": {
+          "c": "System",
+          "m": {
+            "": "Speed 3"
+          }
+        },
+        "W": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera forward"
+          }
+        },
+        "S": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera back"
+          }
+        },
+        "A": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera left"
+          }
+        },
+        "D": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera right"
+          }
+        },
+        "Q": {
+          "c": "Camera",
+          "m": {
+            "": "Rotate camera left"
+          }
+        },
+        "E": {
+          "c": "Camera",
+          "m": {
+            "": "Rotate camera right"
+          }
+        },
+        "R": {
+          "c": "Camera",
+          "m": {
+            "": "Tilt camera up"
+          }
+        },
+        "F": {
+          "c": "Camera",
+          "m": {
+            "": "Tilt camera down"
+          }
+        },
+        "Z": {
+          "c": "Camera",
+          "m": {
+            "": "Zoom in",
+            "C": "Undo"
+          }
+        },
+        "X": {
+          "c": "Camera",
+          "m": {
+            "": "Zoom out"
+          }
+        },
+        "Space": {
+          "c": "System",
+          "m": {
+            "": "Pause / resume"
+          }
+        },
+        "F1": {
+          "c": "Menus",
+          "m": {
+            "": "Help"
+          }
+        },
+        "F2": {
+          "c": "System",
+          "m": {
+            "": "Save"
+          }
+        },
+        "F3": {
+          "c": "System",
+          "m": {
+            "": "Load"
+          }
+        },
+        "F10": {
+          "c": "Menus",
+          "m": {
+            "": "Hide UI"
+          }
+        },
+        "Tab": {
+          "c": "Interaction",
+          "m": {
+            "": "Select tool"
+          }
+        },
+        "Enter": {
+          "c": "Select / Back",
+          "m": {
+            "": "Confirm"
+          }
+        },
+        "Esc": {
+          "c": "Select / Back",
+          "m": {
+            "": "Cancel / close"
+          }
+        },
+        "Del": {
+          "c": "Interaction",
+          "m": {
+            "": "Bulldoze tool"
+          }
+        },
+        "Ins": {
+          "c": "Interaction",
+          "m": {
+            "": "Build mode"
+          }
+        },
+        "G": {
+          "c": "Interaction",
+          "m": {
+            "": "Grid toggle"
+          }
+        },
+        "L": {
+          "c": "Map Control",
+          "m": {
+            "": "Toggle underground view"
+          }
+        },
+        "M": {
+          "c": "Menus",
+          "m": {
+            "": "Infoviews"
+          }
+        },
+        "P": {
+          "c": "Menus",
+          "m": {
+            "": "Policies"
+          }
+        },
+        "T": {
+          "c": "Menus",
+          "m": {
+            "": "Budget"
+          }
+        },
+        ",": {
+          "c": "Interaction",
+          "m": {
+            "": "Previous road type"
+          }
+        },
+        ".": {
+          "c": "Interaction",
+          "m": {
+            "": "Next road type"
+          }
+        },
+        "↑": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera up"
+          }
+        },
+        "↓": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera down"
+          }
+        },
+        "←": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera left"
+          }
+        },
+        "→": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera right"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Place / select"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Cancel / rotate"
+          }
+        },
+        "mmb": {
+          "m": {
+            "": "Rotate camera"
+          }
+        },
+        "wup": {
+          "m": {
+            "": "Zoom in"
+          }
+        },
+        "wdn": {
+          "m": {
+            "": "Zoom out"
+          }
+        }
+      },
+      "id": "t17980848698190"
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}

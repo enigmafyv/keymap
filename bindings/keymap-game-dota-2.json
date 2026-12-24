@@ -1,0 +1,344 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "Dota 2",
+  "tabs": [
+    {
+      "name": "Main",
+      "note": "Default hotkeys",
+      "map": {
+        "1": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 1"
+          }
+        },
+        "2": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 2"
+          }
+        },
+        "3": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 3"
+          }
+        },
+        "Q": {
+          "c": "Weapons",
+          "m": {
+            "": "Ability 1",
+            "A": "Self-cast ability 1"
+          }
+        },
+        "W": {
+          "c": "Weapons",
+          "m": {
+            "": "Ability 2",
+            "A": "Self-cast ability 2"
+          }
+        },
+        "E": {
+          "c": "Weapons",
+          "m": {
+            "": "Ability 3",
+            "A": "Self-cast ability 3"
+          }
+        },
+        "D": {
+          "c": "Weapons",
+          "m": {
+            "": "Ability 4"
+          }
+        },
+        "F": {
+          "c": "Weapons",
+          "m": {
+            "": "Ability 5"
+          }
+        },
+        "R": {
+          "c": "Weapons",
+          "m": {
+            "": "Ultimate"
+          }
+        },
+        "Z": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 1",
+            "A": "Self-cast item 1"
+          }
+        },
+        "X": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 2"
+          }
+        },
+        "C": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 3"
+          }
+        },
+        "V": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 4"
+          }
+        },
+        "B": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 5"
+          }
+        },
+        "N": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 6"
+          }
+        },
+        "A": {
+          "c": "Weapons",
+          "m": {
+            "": "Attack move"
+          }
+        },
+        "S": {
+          "c": "Movement",
+          "m": {
+            "": "Stop"
+          }
+        },
+        "H": {
+          "c": "Movement",
+          "m": {
+            "": "Hold position"
+          }
+        },
+        "G": {
+          "c": "Weapons",
+          "m": {
+            "": "Glyph of Fortification"
+          }
+        },
+        "T": {
+          "c": "Targeting",
+          "m": {
+            "": "Select courier"
+          }
+        },
+        "Tab": {
+          "c": "Targeting",
+          "m": {
+            "": "Select hero"
+          }
+        },
+        "F1": {
+          "c": "Targeting",
+          "m": {
+            "": "Select hero"
+          }
+        },
+        "F2": {
+          "c": "Targeting",
+          "m": {
+            "": "Select unit group"
+          }
+        },
+        "F3": {
+          "c": "Targeting",
+          "m": {
+            "": "Select all units"
+          }
+        },
+        "Space": {
+          "c": "Camera",
+          "m": {
+            "": "Select hero and center"
+          }
+        },
+        "Y": {
+          "c": "Menu Access",
+          "m": {
+            "": "Shop"
+          }
+        },
+        "Enter": {
+          "c": "Dialog",
+          "m": {
+            "": "Chat"
+          }
+        },
+        "Esc": {
+          "c": "Select / Back",
+          "m": {
+            "": "Menu"
+          }
+        },
+        "↑": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera up"
+          }
+        },
+        "↓": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera down"
+          }
+        },
+        "←": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera left"
+          }
+        },
+        "→": {
+          "c": "Map Control",
+          "m": {
+            "": "Move camera right"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Select"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Move / attack"
+          }
+        },
+        "mmb": {
+          "m": {
+            "": "Drag to pan"
+          }
+        },
+        "wup": {
+          "m": {
+            "": "Zoom in"
+          }
+        },
+        "wdn": {
+          "m": {
+            "": "Zoom out"
+          }
+        }
+      },
+      "id": "t17980848836160"
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}

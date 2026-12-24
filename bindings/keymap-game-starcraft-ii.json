@@ -1,0 +1,365 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "StarCraft II",
+  "tabs": [
+    {
+      "name": "Main",
+      "note": "Default grid hotkeys (Terran/Protoss/Zerg command card)",
+      "map": {
+        "0": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 0 (select)"
+          }
+        },
+        "1": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 1 (select)",
+            "C": "Assign control group 1",
+            "S": "Add selection to group 1"
+          }
+        },
+        "2": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 2 (select)",
+            "C": "Assign control group 2"
+          }
+        },
+        "3": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 3 (select)",
+            "C": "Assign control group 3"
+          }
+        },
+        "4": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 4 (select)"
+          }
+        },
+        "5": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 5 (select)"
+          }
+        },
+        "6": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 6 (select)"
+          }
+        },
+        "7": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 7 (select)"
+          }
+        },
+        "8": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 8 (select)"
+          }
+        },
+        "9": {
+          "c": "Targeting",
+          "m": {
+            "": "Control group 9 (select)"
+          }
+        },
+        "Q": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 1 col 1"
+          }
+        },
+        "W": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 1 col 2"
+          }
+        },
+        "E": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 1 col 3"
+          }
+        },
+        "R": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 1 col 4"
+          }
+        },
+        "A": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 2 col 1 (Attack)"
+          }
+        },
+        "S": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 2 col 2 (Stop)"
+          }
+        },
+        "D": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 2 col 3"
+          }
+        },
+        "F": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 2 col 4"
+          }
+        },
+        "Z": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 3 col 1",
+            "S": "Spell: cast shift-queued"
+          }
+        },
+        "X": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 3 col 2"
+          }
+        },
+        "C": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 3 col 3"
+          }
+        },
+        "V": {
+          "c": "Weapons",
+          "m": {
+            "": "Command card row 3 col 4"
+          }
+        },
+        "F2": {
+          "c": "Targeting",
+          "m": {
+            "": "Select all army"
+          }
+        },
+        "F1": {
+          "c": "Targeting",
+          "m": {
+            "": "Select idle worker"
+          }
+        },
+        "F3": {
+          "c": "Targeting",
+          "m": {
+            "": "Select all production buildings"
+          }
+        },
+        "F4": {
+          "c": "Targeting",
+          "m": {
+            "": "Select all larvae/ idle"
+          }
+        },
+        "Tab": {
+          "c": "Targeting",
+          "m": {
+            "": "Cycle subgroup"
+          }
+        },
+        "Space": {
+          "c": "Camera",
+          "m": {
+            "": "Jump to last alert"
+          }
+        },
+        "Backspace": {
+          "c": "Camera",
+          "m": {
+            "": "Camera to base"
+          }
+        },
+        "Enter": {
+          "c": "Dialog",
+          "m": {
+            "": "Chat"
+          }
+        },
+        "Esc": {
+          "c": "Select / Back",
+          "m": {
+            "": "Menu"
+          }
+        },
+        "LShift": {
+          "c": "Interaction",
+          "m": {
+            "": "Queue command (hold)"
+          }
+        },
+        "LCtrl": {
+          "c": "Interaction",
+          "m": {
+            "": "Select all of type (with click)"
+          }
+        },
+        "↑": {
+          "c": "Map Control",
+          "m": {
+            "": "Scroll map up"
+          }
+        },
+        "↓": {
+          "c": "Map Control",
+          "m": {
+            "": "Scroll map down"
+          }
+        },
+        "←": {
+          "c": "Map Control",
+          "m": {
+            "": "Scroll map left"
+          }
+        },
+        "→": {
+          "c": "Map Control",
+          "m": {
+            "": "Scroll map right"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Select / drag box"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Move / attack target"
+          }
+        },
+        "mmb": {
+          "m": {
+            "": "Pan camera"
+          }
+        }
+      },
+      "id": "t17980849852120"
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}

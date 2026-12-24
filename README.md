@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.22.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.23.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -141,7 +141,7 @@ The first time you open it, Super Keymap offers a short tutorial.
 
 - Changes save automatically in your browser on that device. Clearing the browser's site data erases them.
 - **Export Settings (JSON)** saves everything you can edit to `keymap-settings.json`, plus your background image as a separate `keymap-background.jpg`. **Import Settings (JSON)** restores it and replaces the current settings. Select both files together to bring the background back too.
-- **Export Game (JSON)** saves only the games you pick, either as one combined file (`keymap-games.json`) or as one file per game (`keymap-game-NAME.json`). Bring them in with **Add New Game (JSON)**, which does not replace your other settings.
+- **Export Game (JSON)** saves only the games you pick, either as one combined zip (`keymap-games.zip`) holding a JSON file per game, or as separate files (`keymap-game-NAME.json`). Bring them in with **Add New Game (JSON)**, which accepts the zip or a single file and does not replace your other settings.
 - To share, send the settings file. Others can import it to copy your whole setup, or use **Add New Game (JSON)** to take only the games they want.
 
 ## Privacy and safety

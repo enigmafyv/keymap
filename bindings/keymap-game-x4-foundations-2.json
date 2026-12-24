@@ -1,0 +1,341 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "X4: Foundations 2",
+  "tabs": [
+    {
+      "name": "Main",
+      "note": "Default flight and menu controls",
+      "map": {
+        "W": {
+          "c": "Steering",
+          "m": {
+            "": "Pitch down"
+          }
+        },
+        "S": {
+          "c": "Steering",
+          "m": {
+            "": "Pitch up"
+          }
+        },
+        "A": {
+          "c": "Steering",
+          "m": {
+            "": "Yaw left"
+          }
+        },
+        "D": {
+          "c": "Steering",
+          "m": {
+            "": "Yaw right"
+          }
+        },
+        "Q": {
+          "c": "Steering",
+          "m": {
+            "": "Roll left"
+          }
+        },
+        "E": {
+          "c": "Steering",
+          "m": {
+            "": "Roll right"
+          }
+        },
+        "Z": {
+          "c": "Throttle",
+          "m": {
+            "": "Decrease speed"
+          }
+        },
+        "X": {
+          "c": "Throttle",
+          "m": {
+            "": "Increase speed"
+          }
+        },
+        "R": {
+          "c": "Throttle",
+          "m": {
+            "": "Boost"
+          }
+        },
+        "Tab": {
+          "c": "Throttle",
+          "m": {
+            "": "Travel mode"
+          }
+        },
+        "Space": {
+          "c": "Weapons",
+          "m": {
+            "": "Fire primary"
+          }
+        },
+        "C": {
+          "c": "Weapons",
+          "m": {
+            "": "Fire secondary"
+          }
+        },
+        "T": {
+          "c": "Targeting",
+          "m": {
+            "": "Target nearest"
+          }
+        },
+        "Y": {
+          "c": "Targeting",
+          "m": {
+            "": "Target next"
+          }
+        },
+        "G": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Dock"
+          }
+        },
+        "N": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Toggle auto pilot"
+          }
+        },
+        "U": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Scan mode"
+          }
+        },
+        "M": {
+          "c": "Map Control",
+          "m": {
+            "": "Map",
+            "S": "Map: sector"
+          }
+        },
+        "O": {
+          "c": "Menus",
+          "m": {
+            "": "Command menu"
+          }
+        },
+        "I": {
+          "c": "Menus",
+          "m": {
+            "": "Info menu"
+          }
+        },
+        "Enter": {
+          "c": "Select / Back",
+          "m": {
+            "": "Select / confirm"
+          }
+        },
+        "Esc": {
+          "c": "Menus",
+          "m": {
+            "": "Pause menu"
+          }
+        },
+        "F1": {
+          "c": "Camera",
+          "m": {
+            "": "Cockpit view"
+          }
+        },
+        "F2": {
+          "c": "Camera",
+          "m": {
+            "": "Third person view"
+          }
+        },
+        "F3": {
+          "c": "Camera",
+          "m": {
+            "": "External view"
+          }
+        },
+        "F5": {
+          "c": "System",
+          "m": {
+            "": "Quick save"
+          }
+        },
+        "F6": {
+          "c": "System",
+          "m": {
+            "": "Quick load"
+          }
+        },
+        "Home": {
+          "c": "Camera",
+          "m": {
+            "": "Reset view"
+          }
+        },
+        "↑": {
+          "c": "List Navigation",
+          "m": {
+            "": "Menu up"
+          }
+        },
+        "↓": {
+          "c": "List Navigation",
+          "m": {
+            "": "Menu down"
+          }
+        },
+        "←": {
+          "c": "List Navigation",
+          "m": {
+            "": "Menu left"
+          }
+        },
+        "→": {
+          "c": "List Navigation",
+          "m": {
+            "": "Menu right"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Fire / select"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Hold: look"
+          }
+        },
+        "mxy": {
+          "m": {
+            "": "Steer"
+          }
+        },
+        "wup": {
+          "m": {
+            "": "Zoom in"
+          }
+        },
+        "wdn": {
+          "m": {
+            "": "Zoom out"
+          }
+        }
+      },
+      "id": "t17980850060910"
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}

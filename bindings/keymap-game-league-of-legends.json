@@ -1,0 +1,358 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-24T04:22:14.796Z",
+  "game": "League of Legends",
+  "tabs": [
+    {
+      "name": "Main",
+      "note": "Default keybinds",
+      "map": {
+        "1": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 1"
+          }
+        },
+        "2": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 2"
+          }
+        },
+        "3": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 3"
+          }
+        },
+        "4": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 4 (ward)"
+          }
+        },
+        "5": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 5"
+          }
+        },
+        "6": {
+          "c": "Interaction",
+          "m": {
+            "": "Item slot 6"
+          }
+        },
+        "7": {
+          "c": "Interaction",
+          "m": {
+            "": "Trinket"
+          }
+        },
+        "Q": {
+          "c": "Weapons",
+          "m": {
+            "": "Ability 1",
+            "C": "Level up ability 1",
+            "A": "Self-cast ability 1"
+          }
+        },
+        "W": {
+          "c": "Weapons",
+          "m": {
+            "": "Ability 2",
+            "C": "Level up ability 2",
+            "A": "Self-cast ability 2"
+          }
+        },
+        "E": {
+          "c": "Weapons",
+          "m": {
+            "": "Ability 3",
+            "C": "Level up ability 3"
+          }
+        },
+        "R": {
+          "c": "Weapons",
+          "m": {
+            "": "Ultimate",
+            "C": "Level up ultimate"
+          }
+        },
+        "D": {
+          "c": "Weapons",
+          "m": {
+            "": "Summoner spell 1"
+          }
+        },
+        "F": {
+          "c": "Weapons",
+          "m": {
+            "": "Summoner spell 2"
+          }
+        },
+        "B": {
+          "c": "Movement",
+          "m": {
+            "": "Recall"
+          }
+        },
+        "P": {
+          "c": "Menu Access",
+          "m": {
+            "": "Shop"
+          }
+        },
+        "S": {
+          "c": "Movement",
+          "m": {
+            "": "Stop"
+          }
+        },
+        "H": {
+          "c": "Movement",
+          "m": {
+            "": "Hold position"
+          }
+        },
+        "A": {
+          "c": "Weapons",
+          "m": {
+            "": "Attack move click"
+          }
+        },
+        "Y": {
+          "c": "Camera",
+          "m": {
+            "": "Lock camera"
+          }
+        },
+        "Space": {
+          "c": "Camera",
+          "m": {
+            "": "Center camera on champion"
+          }
+        },
+        "Tab": {
+          "c": "Menu Access",
+          "m": {
+            "": "Scoreboard"
+          }
+        },
+        "Enter": {
+          "c": "Dialog",
+          "m": {
+            "": "All chat"
+          }
+        },
+        "V": {
+          "c": "Dialog",
+          "m": {
+            "": "Ping: danger"
+          }
+        },
+        "G": {
+          "c": "Dialog",
+          "m": {
+            "": "Ping: on my way"
+          }
+        },
+        "Esc": {
+          "c": "Select / Back",
+          "m": {
+            "": "Menu"
+          }
+        },
+        "F1": {
+          "c": "Targeting",
+          "m": {
+            "": "Select self"
+          }
+        },
+        "F2": {
+          "c": "Targeting",
+          "m": {
+            "": "Select ally 1"
+          }
+        },
+        "F3": {
+          "c": "Targeting",
+          "m": {
+            "": "Select ally 2"
+          }
+        },
+        "F4": {
+          "c": "Targeting",
+          "m": {
+            "": "Select ally 3"
+          }
+        },
+        "F5": {
+          "c": "Targeting",
+          "m": {
+            "": "Select ally 4"
+          }
+        },
+        "↑": {
+          "c": "Map Control",
+          "m": {
+            "": "Pan camera up"
+          }
+        },
+        "↓": {
+          "c": "Map Control",
+          "m": {
+            "": "Pan camera down"
+          }
+        },
+        "←": {
+          "c": "Map Control",
+          "m": {
+            "": "Pan camera left"
+          }
+        },
+        "→": {
+          "c": "Map Control",
+          "m": {
+            "": "Pan camera right"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "m": {
+            "": "Select / attack target"
+          }
+        },
+        "rmb": {
+          "m": {
+            "": "Move / attack"
+          }
+        },
+        "wup": {
+          "m": {
+            "": "Zoom in"
+          }
+        },
+        "wdn": {
+          "m": {
+            "": "Zoom out"
+          }
+        },
+        "mmb": {
+          "m": {
+            "": "Ping"
+          }
+        }
+      },
+      "id": "t17980849640400"
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons": "#FF2D2D",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#B040FF",
+    "Menus": "#00E5A0",
+    "Misc": "#B0B8C4",
+    "Movement": "#FF7A1A",
+    "Interaction": "#FFD500",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#B0B8C4",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#FFD500"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    }
+  ]
+}
