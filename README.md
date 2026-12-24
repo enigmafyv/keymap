@@ -2,7 +2,7 @@
 
 Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.9.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.11.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Screenshots
 
@@ -69,11 +69,15 @@ A faint honeycomb of hexagons, 40 px wide by default, sits over the page backgro
 > *The page background with the hex pattern, and the Controls tab Hex pattern section showing the line color swatch and thickness slider.*
 
 ### Seasonal themes
-Gentle animated effects follow the calendar. Holiday themes run for the week leading up to the holiday, and season themes run for the season: falling snow in winter, petals in spring, fireflies in summer, leaves in autumn, a flickering fire glow for Halloween, plus Christmas, New Year's, Valentine's Day, St. Patrick's Day, Easter, Independence Day and Thanksgiving. Turn them on or off, skip individual themes, set the amount, or preview any theme. Dates assume the northern hemisphere and US holidays.
+Gentle animated effects follow the calendar. Holiday themes run for the week leading up to the holiday, and season themes run for the season: falling snow in winter, petals in spring, fireflies in summer, leaves in autumn, a flickering fire glow for Halloween, plus Christmas, New Year's, Valentine's Day, St. Patrick's Day, Easter, Independence Day and Thanksgiving. Turn them on or off, skip individual themes, set the amount, show them behind the keyboard and drawers instead of over them, or preview any theme. Each theme also has an optional animated 16-bit pixel-art scene to use as the page background. Dates assume the northern hemisphere and US holidays.
 
 <!-- ![Seasonal themes](docs/screenshots/12-seasonal-themes.png) -->
 > **Screenshot placeholder:** `docs/screenshots/12-seasonal-themes.png`
 > *The keyboard with falling snow over it, and the Controls tab Seasonal themes section listing each theme with its dates.*
+
+<!-- ![Pixel-art scenes](docs/screenshots/13-pixel-scenes.png) -->
+> **Screenshot placeholder:** `docs/screenshots/13-pixel-scenes.png`
+> *A pixel-art scene behind the keyboard, such as the Halloween haunted house with a flickering orange glow and flying bats.*
 
 ### Built-in manual and tutorial
 The Manual tab has a collapsible contents list, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.
@@ -119,23 +123,7 @@ Keymap runs entirely in your browser and makes no network requests. All text fie
 | `keymap.html` | The whole app |
 | `README.md` | This file |
 | `CHANGELOG.md` | Version history |
-| `setup_repo.sh` | Creates the git repository, first commit and version tag |
 | `docs/screenshots/` | Screenshots used by this README |
-
-## Setting up the repository
-
-Run the script from anywhere. It finds the project folder from its own location:
-
-```bash
-chmod +x setup_repo.sh
-./setup_repo.sh
-```
-
-To also add a remote and push:
-
-```bash
-./setup_repo.sh --remote git@github.com:YOU/keymap.git --push
-```
 
 ## Documentation policy
 
