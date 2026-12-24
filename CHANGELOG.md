@@ -3,6 +3,24 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.53.0] - 2026-12-24
+
+### Added
+- **A category for each modifier layer.** A key's plain press, Shift, Ctrl, Alt and their combinations (and the shifted symbol on number and symbol keys) can each have their own legend category. A layer that has no category of its own follows the plain key, so existing games look exactly the same until you change something.
+- **Bindings tab:** each key now takes two rows. The top row has the bindings you type, and the row beneath has a category dropdown under every layer column (the separate Category column is gone). Layer dropdowns offer **Same as no modifier**, **None** and every category.
+- **Key popovers:** every binding box has a category dropdown under it, including in each mode's section with Combine modes on. The table and the popovers stay in step.
+- **Colors:** each binding's text uses its own layer's category color, with or without Combine modes. While a modifier is held, the key's symbol, bottom bar and lighting use the category of that layer, and with Combine modes on, the first mode that has a binding on that layer wins. Releasing the modifier restores the plain key's color.
+- The legend lists every category used by any layer, and the mode numbers on it follow suit. Grouping by category in the Bindings tab uses a key's first category. Game files carry the layer categories in an optional `cc` field (for example `{"S": "Communications"}`), which the Game Template now explains. Printouts color each binding by its own layer and each key by its first category. Manual and README updated.
+
+### Changed
+- Typing into an empty layer gives that layer the Misc category instead of the whole key, so a key whose first binding is a Shift value stays uncolored until you hold Shift. Mouse buttons are unchanged and still have one category each.
+
+## [0.52.0] - 2026-12-24
+
+### Added
+- **Keyboard size**: every slider now has a number box beside it for typing an exact value. It applies as you type, Enter confirms, and a number outside the range is pulled back to the nearest allowed value.
+- **Paste values** box: paste the line from the note under the sliders (for example `Keyboard: 1642 x 804 px. Values: key width 132%, key height 164%, key gap 0, main to arrows 7, arrows to 10-keys 7.`), or just the values part, or five plain numbers in that order, and all of them apply in one step to the current game. A partial paste changes only the values it contains, and a message says what was applied. **Copy** puts the current game's values on the clipboard in the same form, so a size can be moved between games or shared. Manual and README updated.
+
 ## [0.51.0] - 2026-12-24
 
 ### Changed

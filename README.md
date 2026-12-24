@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.51.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.53.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -58,7 +58,7 @@ Super Keymap includes X4 and nine other games. You can add your own from a JSON 
 > *The Games tab with game buttons, the red remove button showing on hover, and the Data area at the bottom with Export, Import, Add New Game and Delete Games.*
 
 ### Bindings table
-The Bindings tab lists every key as a row with a column for each modifier layer. Group rows by key type or category, collapse or expand all groups, filter, and hide unbound keys.
+The Bindings tab lists every key with a column for each modifier layer. Each key takes two rows: the bindings you type on top, and a **category** for each layer beneath, so the plain key can be Target while Shift on the same key is Communications. The key popovers have the same category choices. Holding a modifier colors the key by that layer's category. Group rows by key type or category, collapse or expand all groups, filter, and hide unbound keys.
 
 ![Bindings table](docs/screenshots/04-bindings.png)
 > *The Bindings tab with layer buttons, the Group by menu, Collapse all and Expand all, and a grouped table of keys.*
@@ -91,7 +91,7 @@ A faint honeycomb of hexagons, 40 px wide by default, sits over the page backgro
 The top of the Controls tab has **Print color** and **Print B&W** buttons beside the help icon. Hold the pointer over either one to see what it prints. Either one opens the print dialog with the keyboard diagram, its legend and the note for the current game, tab and layer on a single landscape page with a white background and a title line. Every layer's bindings (plain, Shift, Ctrl, Alt and their combinations) print in full-strength text, instead of dimming the ones that are not active. With Combine modes on, a row under the legend lists each mode's number and tab name, so the superscript numbers can be read. If a key's text would be cut off, the printout makes that row of keys taller and scales the page to fit, so nothing is clipped. In black and white, each legend category gets its own pattern (solid, stripes, dots and so on), shown in the legend and as a bar along the bottom of each key. Choose Save as PDF in the print dialog to keep a file.
 
 ### Keyboard size
-The Controls tab has a **Keyboard size** section with sliders for key width, key height, the gap between keys, the gap between the main keys and the arrow keys, and the gap between the arrow keys and the number pad. Each shows its value, and a line below names the game and reports the resulting keyboard size and all five values. **The size is remembered for each game**, so a busy game can have big keys and a simple one a smaller keyboard. Taller keys leave room for more text, and the printed diagram uses the same sizes. **Reset** gives the game the default size, **Use as default** makes the current sizes the default for games with no size of their own, and **Original size** returns to the original proportions.
+The Controls tab has a **Keyboard size** section with sliders for key width, key height, the gap between keys, the gap between the main keys and the arrow keys, and the gap between the arrow keys and the number pad. Each shows its value, and a line below names the game and reports the resulting keyboard size and all five values. Each slider also has a number box for typing an exact value, and a **Paste values** box applies a whole set at once from that line (or five plain numbers); **Copy** copies the current game's values. **The size is remembered for each game**, so a busy game can have big keys and a simple one a smaller keyboard. Taller keys leave room for more text, and the printed diagram uses the same sizes. **Reset** gives the game the default size, **Use as default** makes the current sizes the default for games with no size of their own, and **Original size** returns to the original proportions.
 
 ### Notes background
 The Controls tab has a **Notes background** section that sets a color and opacity behind the note text under the keyboard, so it stays readable over any background image or theme. Choose a color and opacity with the swatch, use **Dark** or **Light** for a quick choice, or **None** to remove it.
