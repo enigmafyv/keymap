@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.36.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.37.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -97,7 +97,7 @@ Gentle animated effects follow the calendar. Holiday themes run for the week lea
 > *A pixel-art scene behind the keyboard, such as the Halloween haunted house with a flickering orange glow and flying bats.*
 
 ### Old monitor (CRT)
-Turn the whole app into a single-color monitor. **CRT Green** and **CRT Orange** presets switch on the monochrome monitor in one click, and you can fine-tune the color, intensity, brightness and contrast, and choose whether it sits in front of everything (the whole app) or behind the keyboard and menus. **Scan lines** add the thin horizontal lines of a tube screen, with adjustable color, opacity, spacing, thickness and layer. The lines can **pulse**, and a glowing band can sweep down the screen, both with adjustable speed, depth and size. More old monitor effects are coming.
+Turn the whole app into a single-color monitor. **CRT Green** and **CRT Orange** presets switch on the monochrome monitor in one click, and you can fine-tune the color, intensity, brightness and contrast, and choose whether it sits in front of everything (the whole app) or behind the keyboard and menus. **Scan lines** add the thin horizontal lines of a tube screen, with adjustable color, opacity, spacing, thickness and layer. The lines can **flicker** like signal interference (or fade in and out smoothly), and a glowing band can sweep down the screen, both with adjustable speed, depth and size. More old monitor effects are coming.
 
 ### Built-in manual and tutorial
 The Manual tab has a collapsible contents list, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.

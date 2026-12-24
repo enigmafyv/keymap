@@ -3,6 +3,13 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.37.0] - 2026-12-24
+
+### Changed
+- The scan line **pulse** is now **Flicker**, and its new default **Interference** style is fast and jumpy instead of a slow breathing fade: the lines snap between bright and dim in an irregular rhythm, and crawl up and down a little, like signal interference. **Smooth pulse** (the old slow fade) is still available in the **Style** menu.
+- **Flicker speed** (1 to 10, now much faster at the top) and **Flicker depth** (5 to 100%, which also sets how far the lines crawl) are adjustable. The presets use the Interference style at speed 6 and depth 40, and stay off if your system asks for reduced motion.
+- Saved settings keep working: existing pulse settings become Interference style with the same speed and depth.
+
 ## [0.36.0] - 2026-12-24
 
 ### Added
