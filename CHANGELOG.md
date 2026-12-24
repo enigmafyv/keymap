@@ -3,10 +3,18 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.18.0] - 2026-12-23
+
+### Added
+- README **Download** section near the top, with a one-click link to the newest release's zip and short steps, so people can download straight from the repository's main page.
+
+### Changed
+- The release zip built by `update_keymap.sh` is now always named `release/keymap.zip` (it still contains only `keymap.html`). A fixed name lets the README link always point at the newest release; the version lives in the release's tag and title.
+
 ## [0.17.1] - 2026-12-23
 
 ### Changed
-- `update_keymap.sh` now builds a release zip, `release/keymap-X.Y.Z.zip`, containing only `keymap.html`, with no README, changelog, docs or scripts, so a GitHub release stays clean. It is rebuilt on every update, and `release/` is added to `.gitignore` so it is never committed. Use `-R` (`--no-release`) to skip it.
+- `update_keymap.sh` now builds a release zip, `release/keymap-X.Y.Z.zip` (renamed `release/keymap.zip` in 0.18.0), containing only `keymap.html`, with no README, changelog, docs or scripts, so a GitHub release stays clean. It is rebuilt on every update, and `release/` is added to `.gitignore` so it is never committed. Use `-R` (`--no-release`) to skip it.
 - `setup_repo.sh` ignores `release/` in the `.gitignore` it creates.
 
 ## [0.17.0] - 2026-12-23
