@@ -3,6 +3,13 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.39.0] - 2026-12-24
+
+### Added
+- **Screen reflection** in the Old monitor (CRT) section, to imitate curved tube glass: a soft **glare** patch with a faint diagonal sheen, a blurred **window reflection**, **corner darkening** and **rounded corners**. It has its own on/off switch and **Layer** (in front of everything, or behind the keyboard and menus), and adjustable **Glare corner** (top left, top right, bottom left or bottom right), **Glare strength**, **Glare size**, **Window strength**, **Corner darkening** and **Rounded corners**.
+- The **CRT Green** and **CRT Orange** presets now also switch on a mild reflection (30% glare at top left, window reflection, 35% corner darkening, 3% rounded corners). Every value can still be changed.
+- The reflection ignores the mouse and stays put during screen slips. Manual and README updated.
+
 ## [0.38.0] - 2026-12-24
 
 ### Added
