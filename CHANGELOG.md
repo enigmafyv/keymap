@@ -3,6 +3,11 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.28.0] - 2026-12-23
+
+### Changed
+- **Page Down and Page Up** now also load the next and previous game while the Bindings tab is open in the left drawer, so you can page through games and watch the table update. They still step aside on the Manual tab and while you type in a text box, use a slider or menu, or edit a binding in the table. Manual and Games help updated.
+
 ## [0.27.0] - 2026-12-23
 
 ### Added
