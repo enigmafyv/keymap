@@ -3,6 +3,13 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.50.1] - 2026-12-24
+
+### Fixed
+- Long entries were cut off at the bottom of their keys in printouts. All layers now print at once, and a key only has so much height, so some text did not fit. Printing now measures every key and makes any row of keys taller until its text fits (up to a few passes), then scales the whole page down to fit one landscape page. The on-screen keyboard is untouched afterwards.
+- In the black-and-white version, the pattern bar along the bottom of each key could cover the last line of text. That text now stops above the bar.
+- The note under the diagram could be pushed onto a second page when the diagram was tall. The printout is now laid out so it stays on one page. Manual and README updated.
+
 ## [0.50.0] - 2026-12-24
 
 ### Added

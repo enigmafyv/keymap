@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.50.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.50.1. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -88,7 +88,7 @@ A faint honeycomb of hexagons, 40 px wide by default, sits over the page backgro
 > *The page background with the hex pattern, and the Controls tab Hex pattern section showing the line color swatch and thickness slider.*
 
 ### Print diagram
-The top of the Controls tab has **Print color** and **Print B&W** buttons beside the help icon. Hold the pointer over either one to see what it prints. Either one opens the print dialog with the keyboard diagram, its legend and the note for the current game, tab and layer on a single landscape page with a white background and a title line. Every layer's bindings (plain, Shift, Ctrl, Alt and their combinations) print in full-strength text, instead of dimming the ones that are not active. With Combine modes on, a row under the legend lists each mode's number and tab name, so the superscript numbers can be read. In black and white, each legend category gets its own pattern (solid, stripes, dots and so on), shown in the legend and as a bar along the bottom of each key. Choose Save as PDF in the print dialog to keep a file.
+The top of the Controls tab has **Print color** and **Print B&W** buttons beside the help icon. Hold the pointer over either one to see what it prints. Either one opens the print dialog with the keyboard diagram, its legend and the note for the current game, tab and layer on a single landscape page with a white background and a title line. Every layer's bindings (plain, Shift, Ctrl, Alt and their combinations) print in full-strength text, instead of dimming the ones that are not active. With Combine modes on, a row under the legend lists each mode's number and tab name, so the superscript numbers can be read. If a key's text would be cut off, the printout makes that row of keys taller and scales the page to fit, so nothing is clipped. In black and white, each legend category gets its own pattern (solid, stripes, dots and so on), shown in the legend and as a bar along the bottom of each key. Choose Save as PDF in the print dialog to keep a file.
 
 ### Keyboard size
 The Controls tab has a **Keyboard size** section with sliders for key width, key height, the gap between keys, the gap between the main keys and the arrow keys, and the gap between the arrow keys and the number pad. Each shows its value, and a line below reports the resulting keyboard size and all five values. Taller keys leave room for more text, and the printed diagram uses the same sizes. **Reset** returns to the standard size and **Original size** returns to the original proportions.
