@@ -3,6 +3,13 @@
 All notable changes to Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.14.0] - 2026-12-23
+
+### Added
+- **Combine modes** checkbox beside **+ Tab** (shown when a game has two or more tabs). When on, the keyboard shows every mode's bindings together. Tabs get numbered badges and each binding on a key gets a matching colored superscript number, with a dashed divider between modes on a key. Keys take the color of the first mode that uses them, each line keeps its own mode's category color, and the legend lists categories from all modes.
+- In combined view, clicking a key opens a popover with a section for each mode, each with its own bindings and Add combo row. Search highlights keys that match in any mode. The setting is remembered per game and included in Export Settings. The Bindings table, notes and mouse view still follow the selected tab.
+- Tutorial gets a Combine modes step. Manual, Keyboard help popover and README updated.
+
 ## [0.13.0] - 2026-12-23
 
 ### Added

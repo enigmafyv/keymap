@@ -2,7 +2,7 @@
 
 Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.13.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.14.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Screenshots
 
@@ -25,6 +25,12 @@ Click any key to edit its bindings in a popover, including Ctrl, Shift and Alt c
 
 ### One game, several modes
 Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can be added, renamed and removed. Every tab keeps its own bindings and its own editable note under the keyboard.
+
+**Combine modes** shows every mode on the keyboard at once, which suits games with only a few bindings per mode, such as Starfield's Ship Flight and On Foot. The tabs are numbered, and each binding on a key carries a matching colored superscript, so you can tell which mode it belongs to.
+
+<!-- ![Combined modes](docs/screenshots/14-combine-modes.png) -->
+> **Screenshot placeholder:** `docs/screenshots/14-combine-modes.png`
+> *Starfield with Combine modes on: numbered tabs 1 and 2, and keys showing superscript 1 and 2 beside their bindings.*
 
 ### Many games
 Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in; the game name fills in from the file, and you can type a different one), rename any game, remove games you do not use, and bring back removed built-in games.
