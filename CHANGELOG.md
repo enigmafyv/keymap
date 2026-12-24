@@ -3,6 +3,20 @@
 All notable changes to Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.13.0] - 2026-12-23
+
+### Added
+- **Undo and Redo** for keyboard and mouse customizations. Buttons next to the search box and a matching pair in the mouse view header, plus Ctrl+Z and Ctrl+Y (or Ctrl+Shift+Z) when no text box is selected.
+- Covers key bindings and combos, key categories, tab notes, adding, renaming and removing tabs, mouse bindings, mouse buttons and presets, and mouse button positions. Up to 100 steps for the current game. Typing in a box counts as one step, and a new change clears Redo. History clears when you switch games or reload, and does not cover legend colors, themes or imported and deleted games.
+- Tutorial gets an Undo and Redo step. Manual, Keyboard help popover and README updated.
+
+## [0.12.1] - 2026-12-23
+
+### Fixed
+- `update_keymap.sh` now follows your `.gitignore`. Files the zip contains that your `.gitignore` lists (such as `*.sh`) are skipped, so they are not overwritten or committed. Use `--include-ignored` to overwrite them anyway; they still are not committed.
+- With `--commit`, files that are already tracked but now match `.gitignore` are removed from git tracking (they stay on disk), so they stop showing as modified in `git status`. Without `--commit`, the script prints the `git rm --cached` command to run.
+- The `.gitignore` entry for `Archive/` and `*.zip` is only added when those are not already ignored.
+
 ## [0.12.0] - 2026-12-23
 
 ### Added
