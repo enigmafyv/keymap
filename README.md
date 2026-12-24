@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.45.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.48.1. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -32,7 +32,7 @@ Click any key to edit its bindings in a popover, including Ctrl, Shift and Alt c
 ### One game, several modes
 Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can be added, renamed and removed. Every tab keeps its own bindings and its own editable note under the keyboard.
 
-**Combine modes** shows every mode on the keyboard at once, which suits games with only a few bindings per mode, such as Starfield's Ship Flight and On Foot. The tabs are numbered, and each binding on a key carries a matching colored superscript, so you can tell which mode it belongs to.
+**Combine modes** shows every mode on the keyboard at once, which suits games with only a few bindings per mode, such as Starfield's Ship Flight and On Foot. The tabs are numbered, and each binding on a key carries a matching colored superscript, so you can tell which mode it belongs to. The legend lists every category from every mode, each with the numbers of the modes that use it.
 
 ![Combined modes](docs/screenshots/14-combine-modes.png)
 > *Starfield with Combine modes on: numbered tabs 1 and 2, and keys showing superscript 1 and 2 beside their bindings.*
@@ -86,6 +86,9 @@ A faint honeycomb of hexagons, 40 px wide by default, sits over the page backgro
 
 ![Hex pattern](docs/screenshots/11-hex-pattern.png)
 > *The page background with the hex pattern, and the Controls tab Hex pattern section showing the line color swatch and thickness slider.*
+
+### Print diagram
+The top of the Controls tab has **Print color** and **Print B&W** buttons beside the help icon. Hold the pointer over either one to see what it prints. Either one opens the print dialog with the keyboard diagram, its legend and the note for the current game, tab and layer on a single landscape page with a white background and a title line. In black and white, each legend category gets its own pattern (solid, stripes, dots and so on), shown in the legend and as a bar along the bottom of each key. Choose Save as PDF in the print dialog to keep a file.
 
 ### Notes background
 The Controls tab has a **Notes background** section that sets a color and opacity behind the note text under the keyboard, so it stays readable over any background image or theme. Choose a color and opacity with the swatch, use **Dark** or **Light** for a quick choice, or **None** to remove it.

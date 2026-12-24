@@ -3,6 +3,32 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.48.1] - 2026-12-24
+
+### Fixed
+- The Ctrl, Shift and Alt buttons could stay lit after the real key was released. I could not reproduce your exact case, so I closed every route I could find that leaves one stuck:
+  - A modifier that stayed on because its key release never reached the page (for example after switching windows, a dialog, or a text box that swallowed the key event) is now cleared the next time the mouse moves, clicks or scrolls, when the window gains or loses focus, or when the tab is hidden. Key events are now read before anything else can swallow them.
+  - Pressing and releasing the real Ctrl, Shift or Alt key now also turns off the matching on-screen button if it had been clicked on. Before, tapping the real key did nothing to a clicked-on button.
+  - After you click an on-screen modifier button with the mouse it no longer keeps keyboard focus, so a later Space or Enter press can no longer toggle it by accident.
+- The manual now describes this.
+
+## [0.48.0] - 2026-12-24
+
+### Changed
+- With **Combine modes** on, the legend under the keyboard now shows small numbered chips after each category name, in the same mode colors as the superscripts on the keys, for the modes that use it. Hovering a legend block names those modes. With Combine modes off the legend is unchanged. In black-and-white printouts the chips are white with a black outline. Manual and README updated.
+
+## [0.47.0] - 2026-12-24
+
+### Changed
+- The print buttons moved out of their own section to the top row of the Controls tab, on the right beside the **i** help icon, and are now labeled **Print color** and **Print B&W**. The separate **Print diagram** section is gone.
+- Holding the pointer over either print button (for 750 ms, like the help icons, or right away with the keyboard) shows a callout that says what printing does. Manual and README updated.
+
+## [0.46.0] - 2026-12-24
+
+### Added
+- **Print diagram** section in the Controls tab, with **Print in color** and **Print in black and white**. Each opens the print dialog with the keyboard diagram, its legend and the note for the current game, tab and layer, scaled to one landscape page on a white background, with a title line naming the game, tab and any held modifier layer. Menus, drawers, themes, backgrounds and CRT effects are left out, and the page switches to light mode for the printout and back afterwards.
+- In black and white, text and borders are black and each legend category gets its own pattern (solid, stripes, dots, and so on), shown in the legend and as a bar along the bottom of each key, so categories can still be told apart. Manual and README updated.
+
 ## [0.45.0] - 2026-12-24
 
 ### Added
