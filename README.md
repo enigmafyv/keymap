@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.18.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.19.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -42,8 +42,15 @@ Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can b
 > **Screenshot placeholder:** `docs/screenshots/14-combine-modes.png`
 > *Starfield with Combine modes on: numbered tabs 1 and 2, and keys showing superscript 1 and 2 beside their bindings.*
 
+### Modifier buttons for touch screens
+No Ctrl, Shift or Alt key on your phone or tablet? Tap the **CTRL**, **SHIFT** and **ALT** buttons above the 10-key area. Each has an LED, like the lock lights on a keyboard, that glows while the modifier is on. The keyboard and the mouse view then show that layer as if you were holding the key. The mouse view has its own small set in its header, and on narrow screens and touch devices a larger set floats along the bottom of the page. Under **Controls**, **Modifier LEDs**, you can pick any LED color (red with a glow by default). The buttons reset when you reload the page.
+
+<!-- ![Modifier buttons](docs/screenshots/16-modifier-leds.png) -->
+> **Screenshot placeholder:** `docs/screenshots/16-modifier-leds.png`
+> *The CTRL, SHIFT and ALT buttons above the 10-key area with SHIFT lit, and the shifted symbols on the keys.*
+
 ### Intro splash
-When the page loads, the Super Keymap box art fades in: a red and gold 16-bit era box with the title, a sword, keycaps, a mouse and a controller, a black bar on the right describing the app, and a seal and publisher mark along the bottom. A soft sheen sweeps across the title letters only. The first pass happens within three seconds, and later passes are spaced further apart. Click, press any key or press **Skip** to dismiss it. Turn it off under **Controls**, **Intro splash**, or watch it again with **Preview** or by clicking the small box art beside the search box. The art is original, in the style of a retro box. The seal is a stylized homage and does not mean Nintendo has approved this app.
+When the page loads, the Super Keymap box art fades in: a red and gold 16-bit era box with the title, a sword, keycaps, a mouse and a controller, a black bar on the right describing the app, and a seal and publisher mark along the bottom. A soft sheen sweeps across the title letters only. The first pass happens within three seconds, and later passes are spaced further apart. The first time you open the app it stays up until you click anywhere, press any key or press **Skip**. On every later load it closes by itself after 3 seconds, and you can still dismiss it sooner. Turn it off under **Controls**, **Intro splash**, or watch it again with **Preview** or by clicking the small box art beside the search box. The art is original, in the style of a retro box. The seal is a stylized homage and does not mean Nintendo has approved this app.
 
 <!-- ![Intro splash](docs/screenshots/15-intro-splash.png) -->
 > **Screenshot placeholder:** `docs/screenshots/15-intro-splash.png`

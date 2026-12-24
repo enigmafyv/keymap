@@ -3,6 +3,24 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.19.0] - 2026-12-23
+
+### Added
+- **Modifier LED buttons** for devices without Ctrl, Shift and Alt keys. Three button-style toggles, CTRL, SHIFT and ALT, sit in the empty strip above the 10-key area, each with an LED like a keyboard lock light. A tap latches the modifier on or off. While on, the keyboard shows shifted symbols and highlights that combo layer, and the mouse view switches to the same layer, exactly as if the key were held. Real keys held on a physical keyboard combine with the buttons, and the LEDs light for either.
+- The mouse view header has its own compact set of the three buttons, kept in sync with the keyboard's.
+- On narrow screens (under 900 px wide) and touch devices, a larger floating bar of the same buttons stays at the bottom of the screen. It keeps its size when you pinch-zoom the page.
+- **Controls, Modifier LEDs:** choose any LED color with the swatch (default red, with a **Red** reset button), turn the glow on or off (default on), and show or hide the floating bar. The settings are remembered and included in Export Settings. The latched buttons are not remembered and reset on reload.
+- Tutorial step, manual, Controls and keyboard help popovers and README updated.
+
+### Fixed
+- Export Settings and Import Settings now include the intro splash on/off setting.
+
+## [0.18.1] - 2026-12-23
+
+### Fixed
+- The intro splash disappeared too soon. On the very first load it now stays up until you click anywhere, press any key or press **Skip**. On every later load it closes by itself after 3 seconds (clicking, pressing a key or **Skip** still closes it sooner), and its hint text says which applies. **Preview** and the small box art beside the search box always stay up until dismissed. Whether you have seen the splash before is kept in the browser and is not part of Export Settings.
+- Manual, Controls help popover and README updated.
+
 ## [0.18.0] - 2026-12-23
 
 ### Added
