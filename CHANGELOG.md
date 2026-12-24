@@ -3,6 +3,13 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.42.0] - 2026-12-24
+
+### Changed
+- The **Seasonal themes** section in the Controls tab is now called **Themes**. Its list has two categories: **Seasonal** (holidays and seasons, with their dates and the tick boxes that let Automatic use them) and **Styles** (Bladerunner, Cyberpunk, the four monochromes, Neon Nights, Fantasy and Sci-Fi).
+- The **Theme** drop-down is gone. Click a theme's name in the list to show it (clicking also turns themes on if they were off). The chosen theme is highlighted and marked **showing**; click **Automatic (by date)** at the top to follow the calendar again. The checkbox is now **Show themes**.
+- Manual and README updated.
+
 ## [0.41.2] - 2026-12-24
 
 ### Fixed
