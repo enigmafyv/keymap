@@ -3,6 +3,29 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.55.0] - 2026-12-24
+
+### Changed
+- **Print color** and **Print B&W** now build the printout in a small separate window with the game's name as its title, and print from there. Browsers could remember or mis-read the file name when the same page was printed twice (the second print in a session suggested "keymap.html.pdf"); every print now starts from a fresh window, so the suggested PDF name is "<game name>.pdf" each time. The app itself returns to normal as soon as the printout is built, rather than waiting for the print dialog to close.
+- The window needs pop-ups allowed for the page. If the browser blocks it, printing falls back to the old way (printing the page itself). In Chrome and Edge the window closes after printing, and in other browsers you close it yourself. Ctrl+P on the page itself still works, and it also suggests the game's name. Manual and README updated.
+
+## [0.54.3] - 2026-12-24
+
+### Fixed
+- Some games still saved as "keymap.html.pdf". The previous version only put the game's name in the page title at the moment printing started, and browsers can read the title a moment later or earlier than that, which would explain why some prints worked and others did not (an older title containing a long dash may also have been rejected as a file name). The page title is now always just the game's name, for example "Minecraft" or "No Man's Sky (partial)", changed the moment you switch games, with dashes, colons and other symbols that cannot go in a file name replaced by spaces. It is settled long before any print, however you start it (the Print buttons, Ctrl+P or the browser menu), so the suggested file name is "<game name>.pdf". The browser tab now shows the game's name by itself.
+
+## [0.54.2] - 2026-12-24
+
+### Fixed
+- Chrome cut a suggested PDF file name off at the first dash, so a game such as "Star Wars: X-Wing Alliance" lost everything after the "X". The game name used for the PDF file name now has dashes (hyphens, en dashes and em dashes), colons and other characters that file names cannot hold replaced by spaces, so it saves as "Star Wars X Wing Alliance.pdf".
+- The game name is now put in the page title whenever the browser starts printing, including Ctrl+P and the browser's own Print menu, not just the two Print buttons, and the normal title returns a couple of seconds after the dialog closes. That also covers browsers that read the title a moment after the print dialog opens.
+- I could not test Firefox, which chose "keymap.html.pdf" in the last version, so this may not fix it there. If it does not, the cause is in how Firefox names files saved from local pages, and it can be named in the Save dialog.
+
+## [0.54.1] - 2026-12-24
+
+### Fixed
+- Saving a printout as a PDF now suggests the game's name as the file name (for example "X4 Foundations.pdf") instead of "keymap.html.pdf". Browsers take the suggested name from the page title, so Print color and Print B&W now set the title to the game's name (with characters that file names cannot hold, such as a colon, replaced by spaces) while the print dialog is open, then put the normal title back.
+
 ## [0.54.0] - 2026-12-24
 
 ### Added
