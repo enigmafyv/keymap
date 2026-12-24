@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.30.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.32.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -27,7 +27,7 @@ Screenshots are not added yet. Save each image under `docs/screenshots/` with th
 ### See your controls on a real keyboard
 Each key shows what it does. Keys are colored by category, and a legend under the keyboard explains the colors. Hold **Shift**, **Ctrl** or **Alt** and the keyboard switches to that layer, lighting up the matching bindings.
 
-Click any key to edit its bindings in a popover, including Ctrl, Shift and Alt combinations. Search finds a key by name or by what it does. **Undo** and **Redo** buttons (also Ctrl+Z and Ctrl+Y) step back through your keyboard and mouse changes, with a matching pair in the mouse view. The **Hide keyboard** button next to the search box hides the keyboard, legend and note so you can see your background, and brings them back again.
+Click any key to edit its bindings in a popover, including Ctrl, Shift and Alt combinations. Search finds a key by name or by what it does, and starting with a quote (such as `"i` or `"F5`) finds only that one key. **Undo** and **Redo** buttons (also Ctrl+Z and Ctrl+Y) step back through your keyboard and mouse changes, with a matching pair in the mouse view. The **Hide keyboard** button next to the search box hides the keyboard, legend and note so you can see your background, and brings them back again.
 
 <!-- ![Key popover](docs/screenshots/02-key-popover.png) -->
 > **Screenshot placeholder:** `docs/screenshots/02-key-popover.png`

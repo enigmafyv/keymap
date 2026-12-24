@@ -3,6 +3,18 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.32.0] - 2026-12-23
+
+### Changed
+- Dragging a game on the Games tab now shows a floating copy of the game under your pointer and a dashed placeholder in the list, where the game will land. The other games move to make room as you drag, so you can see the result before you let go. Releasing drops the game into the placeholder, and pressing **Esc** (or a cancelled touch) puts everything back. Dragging near the top or bottom edge still scrolls the list. Manual and Games help updated.
+
+## [0.31.0] - 2026-12-23
+
+### Added
+- **Search for one key.** Start the search with a quote, such as `"i` or `"F5`, to match only that key instead of every action that contains the text. Plain `i` still searches key names and action text as before. It works in both the search box above the keyboard (highlighting, tab counts and the Bindings table) and the filter box on the Bindings tab.
+- Key search is exact and ignores case. A closing quote is optional, `key:i` or `k:i` works the same way, and the Shift symbol also matches (`"(` finds the 9 key). `"7` matches both 7 keys, `"np7` only the numpad one. Friendly names work: `"esc`, `"space`, `"up`, `"down`, `"left`, `"right`, `"pgup`, `"pgdn`, `"shift`, `"ctrl` and so on. A mouse row can be picked the same way, such as `"lmb`.
+- The boxes' placeholder text and tooltips explain the quote, and the manual (Quick start and Bindings tab) and the Keyboard help popover are updated.
+
 ## [0.30.0] - 2026-12-23
 
 ### Changed
