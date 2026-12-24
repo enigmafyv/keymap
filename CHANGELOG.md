@@ -1,7 +1,29 @@
 # Changelog
 
-All notable changes to Keymap are documented here.
+All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [0.16.0] - 2026-12-23
+
+### Changed
+- The intro splash and the small logo beside the search box now use new **box art** in the style of a 16-bit era game box: red background with gold rays, a faint horned ram skull shadow behind a large gold two-line "SUPER KEYMAP" title, an ornate sword, keycaps, a black mouse and a controller with racing stripes. A black bar on the right carries a short description of the app and a dotted line whose dots grow closer together toward the bottom, and a black bar along the bottom holds the tagline, a gold "Official Seal of Quality" style stamp and a translucent tilted box logo with cut-out stripes and shapes.
+- The sheen now passes over the title letters only. The first pass happens within three seconds, and later passes are spaced further apart each time, up to about 40 seconds. The splash and logo each schedule their own.
+- The small logo shows the art area only and is slightly larger. The splash is larger on wide screens.
+- Manual, Controls help popover and README updated.
+
+## [0.15.0] - 2026-12-23
+
+### Added
+- The app is now called **Super Keymap**. The file is still `keymap.html`, and saved settings, export formats and file names are unchanged, so nothing resets.
+- **Intro splash:** an original SVG cartridge-style label (red body, chrome slanted "SUPER KEYMAP" lettering drawn as vector paths, controller-button color accents) fades in on page load. A soft sheen sweeps across it at random, slow intervals and in random directions. Skip it with the **Skip** button, a click or any key, and it closes by itself after a few seconds.
+- **Controls, Intro splash:** a **Show the Super Keymap intro when the page loads** checkbox (on by default) and a **Preview** button. The setting is remembered and included in Export Settings.
+- A small copy of the label sits beside the search box with its own random sheen. Click it to replay the intro. It is hidden on narrow screens.
+- The game title above the keyboard now uses the same slanted, uppercase, chrome-and-navy lettering style.
+- The first-run tutorial prompt waits until the splash has closed. With reduced motion set on the device, the splash shows without animation and closes sooner.
+- Manual, Controls help popover and README updated.
+
+### Changed
+- Page title, tutorial welcome and header text say Super Keymap.
 
 ## [0.14.1] - 2026-12-23
 

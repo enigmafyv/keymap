@@ -1,8 +1,8 @@
-# Keymap
+# Super Keymap
 
-Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
+Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.14.1. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.16.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Screenshots
 
@@ -32,8 +32,15 @@ Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can b
 > **Screenshot placeholder:** `docs/screenshots/14-combine-modes.png`
 > *Starfield with Combine modes on: numbered tabs 1 and 2, and keys showing superscript 1 and 2 beside their bindings.*
 
+### Intro splash
+When the page loads, the Super Keymap box art fades in: a red and gold 16-bit era box with the title, a sword, keycaps, a mouse and a controller, a black bar on the right describing the app, and a seal and publisher mark along the bottom. A soft sheen sweeps across the title letters only. The first pass happens within three seconds, and later passes are spaced further apart. Click, press any key or press **Skip** to dismiss it. Turn it off under **Controls**, **Intro splash**, or watch it again with **Preview** or by clicking the small box art beside the search box. The art is original, in the style of a retro box. The seal is a stylized homage and does not mean Nintendo has approved this app.
+
+<!-- ![Intro splash](docs/screenshots/15-intro-splash.png) -->
+> **Screenshot placeholder:** `docs/screenshots/15-intro-splash.png`
+> *The Super Keymap box art splash with the sheen passing across the title.*
+
 ### Many games
-Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in; the game name fills in from the file, and you can type a different one), rename any game, remove games you do not use, and bring back removed built-in games.
+Super Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in; the game name fills in from the file, and you can type a different one), rename any game, remove games you do not use, and bring back removed built-in games.
 
 <!-- ![Games tab](docs/screenshots/03-games.png) -->
 > **Screenshot placeholder:** `docs/screenshots/03-games.png`
@@ -61,7 +68,7 @@ Edit the legend categories and their colors with the built-in color picker. The 
 > *The built-in color picker open over the legend categories list.*
 
 ### Background image and matching legend colors
-Upload a picture on the Controls tab to use as the page background, with Fit and Dim controls to keep text readable. Turn on **Set legend colors from the image** and Keymap finds the picture's main colors, one per color family, and gives the legend vibrant versions of them. You choose how many colors to sample (default 8). A gradient counts as one color, a single-color picture gets lighter and darker versions of it, and any color you set yourself stays pinned.
+Upload a picture on the Controls tab to use as the page background, with Fit and Dim controls to keep text readable. Turn on **Set legend colors from the image** and Super Keymap finds the picture's main colors, one per color family, and gives the legend vibrant versions of them. You choose how many colors to sample (default 8). A gradient counts as one color, a single-color picture gets lighter and darker versions of it, and any color you set yourself stays pinned.
 
 <!-- ![Background image](docs/screenshots/10-background.png) -->
 > **Screenshot placeholder:** `docs/screenshots/10-background.png`
@@ -109,7 +116,7 @@ The page, the left drawer and the mouse drawer each have their own dark or light
 2. Open `keymap.html` in a modern browser (Chrome, Edge, Firefox or Safari).
 3. Open the left drawer with the button on the left edge, choose a game on the **Games** tab and start clicking keys.
 
-The first time you open it, Keymap offers a short tutorial.
+The first time you open it, Super Keymap offers a short tutorial.
 
 ## Saving, backing up and sharing
 
@@ -120,7 +127,7 @@ The first time you open it, Keymap offers a short tutorial.
 
 ## Privacy and safety
 
-Keymap runs entirely in your browser and makes no network requests. All text fields are treated as plain text, the manual's Markdown cannot run code, and the page carries a content security policy that blocks outside resources and connections. If you share the app itself, publish a checksum (`sha256sum keymap.html`) so others can confirm they have the original.
+Super Keymap runs entirely in your browser and makes no network requests. All text fields are treated as plain text, the manual's Markdown cannot run code, and the page carries a content security policy that blocks outside resources and connections. If you share the app itself, publish a checksum (`sha256sum keymap.html`) so others can confirm they have the original.
 
 ## Project files
 
