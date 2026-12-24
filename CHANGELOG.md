@@ -3,6 +3,16 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.38.0] - 2026-12-24
+
+### Added
+- **Vertical hold** effects in the Old monitor (CRT) section, each with its own on/off switch and a shared **Direction** (up or down):
+  - **Creep the scan lines:** the line pattern slides along at an adjustable speed (1 to 60 px/s). It needs scan lines turned on.
+  - **Rolling dark bar:** a soft dark band drifts across the screen, with its own **Layer**, **Bar height**, **Bar speed** and **Bar darkness**.
+  - **Slip the whole screen:** the whole app jumps out of place now and then and settles back, like a lost vertical sync. **Slip size**, **Slips per minute** and a constant tiny **Jitter** are adjustable. The overlay still ignores the mouse, but the content moves while it slips.
+- The **CRT Green** and **CRT Orange** presets now also switch on a subtle rolling bar and small occasional slips (4% size, 3 per minute, 1 px jitter). They stay off if your system asks for reduced motion, and every value can be changed afterwards.
+- Manual and README updated.
+
 ## [0.37.0] - 2026-12-24
 
 ### Changed
