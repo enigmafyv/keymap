@@ -3,6 +3,11 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.22.0] - 2026-12-23
+
+### Added
+- The Controls tab in the left drawer now shows the installed version, "Super Keymap v0.22.0", in a footer at the bottom. The settings above it scroll on their own, so the version stays in view whatever the window height. Manual updated.
+
 ## [0.21.0] - 2026-12-23
 
 ### Added
