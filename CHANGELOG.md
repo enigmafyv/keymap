@@ -3,6 +3,11 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.30.0] - 2026-12-23
+
+### Changed
+- **Delete Game** is now **Delete Games…** and can remove several games at once. It works like Export Game: a list of tick boxes with the game you are on already ticked, **Select all / none**, and **Select imported only** to tick just the games you added from files. A hint counts the built-in games (hidden, restorable) and the imported games (deleted permanently) you have ticked, and the Delete button shows the number selected. At least one game must stay, so Delete is disabled when every game is ticked. Removing more than one game asks for confirmation. Manual, Games help, tutorial text and README updated.
+
 ## [0.29.0] - 2026-12-23
 
 ### Changed
