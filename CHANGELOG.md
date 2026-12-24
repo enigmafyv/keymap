@@ -3,6 +3,18 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.33.0] - 2026-12-23
+
+### Added
+- **Nine style themes**, each with a regular animated effect and a 16-bit pixel-art scene, in both dark and light mode:
+  - **Bladerunner** (dark, dilapidated): slanted rain, a ruined smoggy skyline, a pyramid tower, flickering windows and signs, a flaring chimney and passing spinner lights.
+  - **Cyberpunk:** falling neon data bits and glitch bars, a neon megacity with a color-cycling billboard, signs and flying cars.
+  - **Monochrome Orange, Green, Blue and Red:** falling single-color code, with a retro striped sun, mountains and a moving wireframe grid in the 16-bit scene.
+  - **Neon Nights:** drifting glowing bokeh, and a neon street scene with flickering signs, palms, wet-road reflections and cars.
+  - **Fantasy:** twinkling magic sparkles, and a castle scene with moons, floating islands, a passing dragon and fairy lights.
+  - **Sci-Fi:** a star-warp streak field, and a scene with a ringed planet, a space station, domes with beacons, a scanning beam and passing ships.
+- The style themes are never chosen by the calendar. Pick one in the Controls tab's **Theme** menu (it was called Preview; it now has *Holidays and seasons* and *Styles* groups, and the choice is kept until you return it to Automatic). The seasonal list also names the styles, and the hex pattern's Auto color follows the chosen theme. Manual and README updated.
+
 ## [0.32.0] - 2026-12-23
 
 ### Changed
