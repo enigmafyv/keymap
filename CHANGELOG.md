@@ -3,6 +3,14 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.43.0] - 2026-12-24
+
+### Added
+- **Matrix** theme in the Styles category: green digital rain in both modes.
+  - As the regular animated effect, columns of falling katakana and number glyphs flicker and change as they fall, each with a bright white head and a fading green trail. It has its own dark and light mode colors.
+  - As the 16-bit pixel-art scene, three layers of pixel-glyph rain (far, middle and near) fall over a dark green skyline, in both dark and light mode.
+- Manual and README updated, and the Styles count is now ten.
+
 ## [0.42.0] - 2026-12-24
 
 ### Changed
