@@ -3,6 +3,15 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.35.0] - 2026-12-24
+
+### Added
+- **Scan lines** in the Old monitor (CRT) section: thin horizontal lines over the page, with an on/off switch, a color and opacity swatch (the picker's Opacity slider sets the alpha), **Black** and **Monitor color** quick buttons, a **Layer** choice (in front of everything, or behind the keyboard and menus), **Line spacing** (2 to 12 px) and **Line thickness** (1 to 6 px). Lines sit above the monochrome tint, so the chosen color is shown as picked.
+- The **CRT Green** and **CRT Orange** presets now also switch on scan lines (black, 35% opacity, 3 px spacing, 1 px thick); every value can still be changed afterwards.
+
+### Fixed
+- Reloading the page with the old monitor effects on could stop the app from starting ("Cannot access 'th' before initialization"). The effects now start after the theme is set up. If you installed 0.34.0 and turned the effect on, update to this version.
+
 ## [0.34.0] - 2026-12-24
 
 ### Added
