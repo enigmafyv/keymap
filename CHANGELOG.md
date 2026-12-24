@@ -3,6 +3,50 @@
 All notable changes to Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.9.0] - 2026-12-23
+
+### Added
+- **Seasonal themes**: animated effects and a soft color tint over the page, chosen by date. Holiday themes last the 7 days up to the holiday and win over the season; season themes last the season.
+- Holidays: Christmas (snow and twinkling lights), New Year's (confetti), Valentine's Day (hearts), St. Patrick's Day (clovers), Easter (eggs), Independence Day (fireworks), Halloween (flickering fire glow with embers) and Thanksgiving (leaves). Seasons: Winter (snow), Spring (petals), Summer (fireflies) and Autumn (leaves).
+- New Seasonal themes section on the Controls tab: master toggle, a per-theme toggle list with dates and a "showing" marker, an Amount slider, and a Preview menu to show any theme. Settings are saved and exported. Themes start off if the system asks for reduced motion.
+- The hex pattern's Auto color follows the active theme.
+- Dates assume the northern hemisphere and US holidays. Manual, help popover, tutorial text and README updated.
+
+## [0.8.0] - 2026-12-23
+
+### Added
+- The manual's **Contents** list can be collapsed and expanded by clicking its heading (or pressing Enter or Space on it). It shows an arrow, keeps your choice after a reload, and includes it in Export Settings.
+- Manual and README updated.
+
+## [0.7.2] - 2026-12-23
+
+### Fixed
+- A blank saved manual no longer shows an empty Manual page. A blank saved copy is ignored on load, and if the manual is ever empty the page shows "The manual is empty" with a **Restore the default manual** button.
+
+## [0.7.1] - 2026-12-23
+
+### Fixed
+- In the Export games dialog, checkboxes and radio buttons now line up with their labels instead of sitting above them. The same fix applies to the game picker in Add New Game. The Export dialog also opens in the center of the window.
+
+## [0.7.0] - 2026-12-23
+
+### Added
+- **Export Game (JSON)** button in the Games tab Data area. A dialog lists every game with checkboxes and a Select all / none button, and lets you choose **One combined file** (`keymap-games.json`) or **Separate files** (`keymap-game-NAME.json`, one per game). One selected game always exports as a single file.
+- Exported files hold each game's tabs, bindings, notes and mouse bindings, plus the legend categories, colors and mouse rows. They load with **Add New Game (JSON)**, which now also reads the combined file and shows a game picker. Nothing else is overwritten.
+- Manual, help popover, tutorial text and README updated.
+
+## [0.6.1] - 2026-12-23
+
+### Changed
+- **Add New Game (JSON)** now always shows a **Game name** box. Dropping a single-game file fills it from the name stored in the file (`game`, `name` or `title`), and typing a different name uses that instead. The file name is no longer used. Add stays disabled until a name is present. Settings files still use the names stored in them.
+- Manual, help popover and README updated.
+
+## [0.6.0] - 2026-12-23
+
+### Changed
+- **Add New Game (JSON)** has an optional **Game title** box again. If the file defines the game name (`game`, `name` or `title`), that name is used and the box shows it locked. If not, the typed title is used, and a blank box falls back to the file name. Duplicate names still get a number.
+- Manual, help popover and README updated.
+
 ## [0.5.0] - 2026-12-23
 
 ### Added

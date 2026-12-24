@@ -2,7 +2,7 @@
 
 Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.5.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.8.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Screenshots
 
@@ -27,7 +27,7 @@ Click any key to edit its bindings in a popover, including Ctrl, Shift and Alt c
 Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can be added, renamed and removed. Every tab keeps its own bindings and its own editable note under the keyboard.
 
 ### Many games
-Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in), rename any game, remove games you do not use, and bring back removed built-in games.
+Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in; the game name fills in from the file, and you can type a different one), rename any game, remove games you do not use, and bring back removed built-in games.
 
 <!-- ![Games tab](docs/screenshots/03-games.png) -->
 > **Screenshot placeholder:** `docs/screenshots/03-games.png`
@@ -69,7 +69,7 @@ A faint honeycomb of hexagons, 40 px wide by default, sits over the page backgro
 > *The page background with the hex pattern, and the Controls tab Hex pattern section showing the line color swatch and thickness slider.*
 
 ### Built-in manual and tutorial
-The Manual tab has a contents list, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.
+The Manual tab has a collapsible contents list, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.
 
 <!-- ![Manual](docs/screenshots/07-manual.png) -->
 > **Screenshot placeholder:** `docs/screenshots/07-manual.png`
@@ -98,6 +98,7 @@ The first time you open it, Keymap offers a short tutorial.
 
 - Changes save automatically in your browser on that device. Clearing the browser's site data erases them.
 - **Export Settings (JSON)** saves everything you can edit to `keymap-settings.json`, plus your background image as a separate `keymap-background.jpg`. **Import Settings (JSON)** restores it and replaces the current settings. Select both files together to bring the background back too.
+- **Export Game (JSON)** saves only the games you pick, either as one combined file (`keymap-games.json`) or as one file per game (`keymap-game-NAME.json`). Bring them in with **Add New Game (JSON)**, which does not replace your other settings.
 - To share, send the settings file. Others can import it to copy your whole setup, or use **Add New Game (JSON)** to take only the games they want.
 
 ## Privacy and safety
