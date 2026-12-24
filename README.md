@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.43.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.45.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -86,6 +86,9 @@ A faint honeycomb of hexagons, 40 px wide by default, sits over the page backgro
 
 ![Hex pattern](docs/screenshots/11-hex-pattern.png)
 > *The page background with the hex pattern, and the Controls tab Hex pattern section showing the line color swatch and thickness slider.*
+
+### Notes background
+The Controls tab has a **Notes background** section that sets a color and opacity behind the note text under the keyboard, so it stays readable over any background image or theme. Choose a color and opacity with the swatch, use **Dark** or **Light** for a quick choice, or **None** to remove it.
 
 ### Themes
 The Themes section has a **Seasonal** category, whose gentle animated effects follow the calendar, and a **Styles** category. Holiday themes run for the week leading up to the holiday, and season themes run for the season: falling snow in winter, petals in spring, fireflies in summer, leaves in autumn, a flickering fire glow for Halloween, plus Christmas, New Year's, Valentine's Day, St. Patrick's Day, Easter, Independence Day and Thanksgiving. Turn them on or off, skip individual themes, set the amount, show them behind the keyboard and drawers instead of over them, or click any theme's name to show it whatever the date. The Styles category holds ten more themes: Bladerunner (dark and dilapidated), Cyberpunk, Monochrome Orange, Green, Blue and Red, Neon Nights, Fantasy, Sci-Fi and Matrix (green digital rain). Each theme also has an optional animated 16-bit pixel-art scene to use as the page background. Dates assume the northern hemisphere and US holidays.

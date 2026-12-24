@@ -3,6 +3,16 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.45.0] - 2026-12-24
+
+### Added
+- **Notes background** section in the Controls tab: choose a color and opacity (with the color picker's opacity slider) for a panel behind the note text under the keyboard diagram, so it stays readable over any background image or theme. **Dark** and **Light** buttons give quick choices, and **None** removes it. It is off by default, remembered, and included in Export Settings and Import Settings. Manual and README updated.
+
+## [0.44.0] - 2026-12-24
+
+### Changed
+- The round **i** help icons now open their popover only after the pointer rests on them for 750 ms, so a popover no longer jumps out when you are only moving the mouse past an icon to something next to it. Moving away before the time is up cancels it. Clicking an icon still opens (and locks) the popover at once. Manual updated.
+
 ## [0.43.0] - 2026-12-24
 
 ### Added
