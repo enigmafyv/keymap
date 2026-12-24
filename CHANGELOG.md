@@ -3,6 +3,14 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.51.0] - 2026-12-24
+
+### Changed
+- **Keyboard size** is now remembered per game. Each game keeps its own five values, so a busy game such as X4 can have a large keyboard and a simple one such as Minecraft a smaller one. Switching games switches the size. The note under the sliders names the game and says whether it uses its own size or the default.
+- New defaults from your measurements: X4 starts at key width 132%, key height 164%, key gap 0, main to arrows 7 and arrows to 10-keys 7 (1642 x 804 px), and every other game starts at 114%, 120%, 4, 7 and 7 (1502 x 612 px).
+- **Reset** now gives the current game the default size again, and a new **Use as default** button makes the current sizes the default for every game that has no size of its own (X4's built-in size is kept). **Original size** applies to the current game only.
+- Sizes saved by the earlier all-games version are replaced by these new defaults. Export Settings and Import Settings carry the per-game sizes. Manual and README updated.
+
 ## [0.50.1] - 2026-12-24
 
 ### Fixed
