@@ -3,6 +3,15 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.34.0] - 2026-12-24
+
+### Added
+- New **Old monitor (CRT)** section in the Controls tab, with a master switch. The first effect is the **monochrome monitor**: the whole app is shown in one phosphor color, green or orange (or any color from the swatch).
+- **CRT Green** and **CRT Orange** one-click presets. Each turns on the effects with sensible values, and every value can still be changed afterwards.
+- Fine-tuning: **Intensity**, **Brightness** and **Contrast** sliders, and a **Layer** choice: *In front of everything* (the whole app, including the keyboard, drawers, popups and dialogs) or *Behind the keyboard and menus* (page background only).
+- **Switch to dark mode while it is on** (on by default) switches to dark mode with the effect and back again when the effect is turned off.
+- The overlay ignores the mouse. Settings are remembered and included in Export Settings. Manual and README updated. More CRT effects follow in later versions.
+
 ## [0.33.1] - 2026-12-24
 
 ### Changed

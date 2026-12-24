@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.33.1. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.34.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -95,6 +95,9 @@ Gentle animated effects follow the calendar. Holiday themes run for the week lea
 
 ![Pixel-art scenes](docs/screenshots/13-pixel-scenes.png)
 > *A pixel-art scene behind the keyboard, such as the Halloween haunted house with a flickering orange glow and flying bats.*
+
+### Old monitor (CRT)
+Turn the whole app into a single-color monitor. **CRT Green** and **CRT Orange** presets switch on the monochrome monitor in one click, and you can fine-tune the color, intensity, brightness and contrast, and choose whether it sits in front of everything (the whole app) or behind the keyboard and menus. More old monitor effects are coming.
 
 ### Built-in manual and tutorial
 The Manual tab has a collapsible contents list, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.
