@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.16.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.17.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Screenshots
 

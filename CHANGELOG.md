@@ -3,6 +3,12 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.17.0] - 2026-12-23
+
+### Added
+- The game title above the keyboard is now clickable. It opens the left drawer straight on the **Games** tab. It also works from the keyboard (Tab to the title, then Enter or Space), shows a pointer cursor and a small hover lift, and has the tooltip "Click to choose a different game". Clicking it while the drawer is already open on Games keeps it open.
+- Manual updated.
+
 ## [0.16.0] - 2026-12-23
 
 ### Changed
