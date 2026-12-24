@@ -4,6 +4,7 @@
 .vscode/
 .idea/
 .DS_Store
+Archive/
 Thumbs.db
 
 # Logs and scratch files
