@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Adding a game with a name that is already loaded now offers to overwrite it.** When you add a game (from a file, a folder or a zip) and a game with the same name is already loaded, a window asks what to do. **Overwrite** replaces that game's tabs, bindings and notes, and your edits to it, with the file's version, and the game keeps its place in your list. **Keep both** adds the file as a new game with a number after the name, as before. **Skip** leaves the game as it is, and **Cancel import** stops without adding anything. When several games already exist, a tick box applies your answer to all of them. The manual and the help text describe the new window. (v0.62.1)
+
 ## [0.62.0] - 2026-12-25
 
 ### Added
