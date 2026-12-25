@@ -4,7 +4,7 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 
 > **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
 
-> Version 0.66.3. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.67.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -84,13 +84,13 @@ Edit the legend categories and their colors with the built-in color picker, and 
 > *The built-in color picker open over the legend categories list.*
 
 ### Background image and matching legend colors
-Upload a picture on the Controls tab to use as the page background, with Fit and Dim controls to keep text readable. Turn on **Set legend colors from the image** and Super Keymap finds the picture's main colors, one per color family, and gives the legend vibrant versions of them. You choose how many colors to sample (default 8). A gradient counts as one color, a single-color picture gets lighter and darker versions of it, and any color you set yourself stays pinned.
+Upload a picture on the Controls tab to use as the page background, with a Fit control and two Dim sliders, one for dark mode and one for light mode, side by side, to keep text readable. Each mode keeps its own dim, so an undimmed dark theme and a fully dimmed light theme stay as you set them when you switch. Turn on **Set legend colors from the image** and Super Keymap finds the picture's main colors, one per color family, and gives the legend vibrant versions of them. You choose how many colors to sample (default 8). A gradient counts as one color, a single-color picture gets lighter and darker versions of it, and any color you set yourself stays pinned.
 
 ![Background image](docs/screenshots/10-background.png)
 > *The Controls tab Background image section with the thumbnail, Dim slider and sampled color strip, next to the keyboard over a background picture with matching legend colors.*
 
 ### Hex pattern
-A faint honeycomb of hexagons, 40 px wide by default, sits over the page background and any background image. Change the line color and opacity (the color picker has an opacity slider here), resize the hexagons from 20 to 120 px, set the line thickness from 0.5 to 6 px, or switch it off. By default the lines are white in dark mode and black in light mode.
+A faint honeycomb of hexagons, 40 px wide by default, sits over the page background and any background image. Change the line color and opacity (the color picker has an opacity slider here), resize the hexagons from 20 to 120 px, set the line thickness from 0.5 to 6 px, or switch it off. Dark mode and light mode each keep their own hex pattern settings. By default the lines are white in dark mode and black in light mode.
 
 ![Hex pattern](docs/screenshots/11-hex-pattern.png)
 > *The page background with the hex pattern, and the Controls tab Hex pattern section showing the line color swatch and thickness slider.*
@@ -102,7 +102,7 @@ The top of the Controls tab has **Print color** and **Print B&W** buttons beside
 The Controls tab has a **Keyboard size** section with sliders for key width, key height, the gap between keys, the gap between the main keys and the arrow keys, and the gap between the arrow keys and the number pad. Each shows its value, and a line below names the game and reports the resulting keyboard size and all five values. Each slider also has a number box for typing an exact value, and a **Paste values** box applies a whole set at once from that line (or five plain numbers); **Copy** copies the current game's values. **The size is remembered for each game**, so a busy game can have big keys and a simple one a smaller keyboard. Taller keys leave room for more text, and the printed diagram uses the same sizes. **Reset** gives the game the default size, **Use as default** makes the current sizes the default for games with no size of their own, and **Original size** returns to the original proportions.
 
 ### Notes background
-The Controls tab has a **Notes background** section that sets a color and opacity behind the note text under the keyboard, so it stays readable over any background image or theme. Choose a color and opacity with the swatch, use **Dark** or **Light** for a quick choice, or **None** to remove it.
+The Controls tab has a **Notes background** section that sets a color and opacity behind the note text under the keyboard, so it stays readable over any background image or theme. Choose a color and opacity with the swatch, use **Dark** or **Light** for a quick choice, or **None** to remove it. Dark mode and light mode each keep their own notes background.
 
 ### Themes
 The Themes section has a **Seasonal** category, whose gentle animated effects follow the calendar, and a **Styles** category. Holiday themes run for the week leading up to the holiday, and season themes run for the season: falling snow in winter, petals in spring, fireflies in summer, leaves in autumn, a flickering fire glow for Halloween, plus Christmas, New Year's, Valentine's Day, St. Patrick's Day, Easter, Independence Day and Thanksgiving. Turn them on or off, skip individual themes, set the amount, show them behind the keyboard and drawers instead of over them, or click any theme's name to show it whatever the date. The Styles category holds ten more themes: Bladerunner (dark and dilapidated), Cyberpunk, Monochrome Orange, Green, Blue and Red, Neon Nights, Fantasy, Sci-Fi and Matrix (green digital rain). Each theme also has an optional animated 16-bit pixel-art scene to use as the page background. Dates assume the northern hemisphere and US holidays.
