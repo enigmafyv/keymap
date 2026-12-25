@@ -15,6 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Fixed: the None color now shows on the mouse page.** Mouse buttons with no category (the callout number, dot, line and edge in the mouse drawer, and the row and dropdown colors in the Mouse bindings table) used a fixed blue and ignored the color you set for None in Legend categories. They now follow it, and change as soon as you pick a new color. Until you change it, buttons with no category show the default gray of None instead of blue. (v0.66.2)
 - **The None category can be recolored and renamed, and it is listed in Legend categories.** A last row in the Legend categories list, marked "no category", shows the color of keys and layers that have no category. Change the color with its swatch, or rename it with the pencil or by double-clicking its name: the new name appears in every category dropdown (Bindings tab, key popovers and the mouse drawer) while the saved games keep working. It cannot be removed or reordered, and **Reset legend** puts back the gray color and the name None. The color and name are saved with Export Settings. (v0.66.1)
 
 ## [0.66.0] - 2026-12-25

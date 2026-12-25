@@ -1122,7 +1122,7 @@ function applyColors(){const t=T();capColors();Object.entries(KEYD).forEach(([id
  document.querySelectorAll('#vlist tr.br').forEach(r=>r.style.setProperty('--c',kcol(mainCat(r.dataset.id,t))));
  document.querySelectorAll('#vlist tr.gh[data-cat]').forEach(g=>g.querySelector('.gt').style.color=kcol(g.dataset.cat));
  document.querySelectorAll('#vlist select').forEach(s=>{const r=s.closest('tr'),e=r&&r.dataset.id?get(t,r.dataset.id):null;s.style.color=e&&s.dataset.c!=null?kcol(layerCat(e,s.dataset.c)):kcol(s.value);[...s.options].forEach(o=>o.style.color=kcol(o.value))});
- document.querySelectorAll('#mlist tr.br').forEach(r=>{const c=mainMCat(mget(t,r._m));r.style.setProperty('--c',CATS.includes(c)?kcol(c):'#0bd')});
+ document.querySelectorAll('#mlist tr.br').forEach(r=>{const c=mainMCat(mget(t,r._m));r.style.setProperty('--c',kcol(c))});
  document.querySelectorAll('#mlist select').forEach(s=>{const r=s.closest('tr'),e=r&&r.dataset.mid?mget(t,r.dataset.mid):null;s.style.color=e&&s.dataset.c!=null?kcol(layerCat(e,s.dataset.c)):kcol(s.value);[...s.options].forEach(o=>o.style.color=kcol(o.value))});
  if(window.mrColor)mrColor()}
 function setField(id,c,val,src){const e=ent(id);e.m[c]=val;let catChanged=false;
@@ -1897,7 +1897,7 @@ const sklogo=$('sklogo');sklogo.innerHTML=skMake(true);skAttach(sklogo.firstChil
 const spon=$('spon');spon.checked=localStorage.getItem('kmsplash')!='off';spon.onchange=()=>{if(spon.checked)localStorage.removeItem('kmsplash');else localStorage.setItem('kmsplash','off')};$('sppv').onclick=()=>skShow(true);
 if(localStorage.getItem('kmsplash')!='off')skShow();
 let MLED=(()=>{try{const o=JSON.parse(localStorage.getItem('kmmodled')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#ff2a2a',g:o.g!==false,f:o.f!==false}}catch(e){}return{c:'#ff2a2a',g:true,f:true}})();
-const SK_VER='0.66.1';$('skver').textContent='v'+SK_VER;
+const SK_VER='0.66.2';$('skver').textContent='v'+SK_VER;
 function mledSave(){localStorage.setItem('kmmodled',JSON.stringify(MLED))}
 
 let NB=(()=>{try{const o=JSON.parse(localStorage.getItem('kmnotebg')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#000000',a:typeof o.a=='number'&&isFinite(o.a)?Math.max(0,Math.min(1,Math.round(o.a*100)/100)):0}}catch(e){}return{c:'#000000',a:0}})();
@@ -2226,7 +2226,7 @@ function mrRender(){if(!rOpen)return;const mm=mouseOf(T()),eff=effLay(),base=mrB
  const hov=(n,on)=>{rcv.querySelectorAll('[data-i="'+n+'"]').forEach(e=>e.classList.toggle('hov',on))};
  rcv.querySelectorAll('.rl').forEach(d=>{d.onmouseenter=()=>hov(d.dataset.i,true);d.onmouseleave=()=>hov(d.dataset.i,false)});
  window.mrPlace=mrPlaceInner;mrPlaceInner();body.scrollTop=st}
-window.mrColor=function(){if(!rOpen)return;const t=T(),eff=effLay();rcv.querySelectorAll('.rl').forEach(d=>{const e=mget(t,d.dataset.mid),cat=layerCat(e,eff),col=CATS.includes(cat)?kcol(cat):'',n=d.dataset.i,rn=d.querySelector('.rn'),ta=d.querySelector('textarea'),s=d.querySelector('select.rcs');
+window.mrColor=function(){if(!rOpen)return;const t=T(),eff=effLay();rcv.querySelectorAll('.rl').forEach(d=>{const e=mget(t,d.dataset.mid),cat=layerCat(e,eff),col=kcol(cat),n=d.dataset.i,rn=d.querySelector('.rn'),ta=d.querySelector('textarea'),s=d.querySelector('select.rcs');
   rn.style.background=col;rn.style.color=col?ink(col):'';ta.style.borderColor=col;d.style.borderLeft=col?'4px solid '+col:'';
   rcv.querySelectorAll('.dt[data-i="'+n+'"] circle').forEach(c=>{c.style.fill=col});rcv.querySelectorAll('.dt[data-i="'+n+'"] text').forEach(x=>{x.style.fill=col?ink(col):''});rcv.querySelectorAll('.ln[data-i="'+n+'"]').forEach(l=>{l.style.stroke=col});
   if(s){[...s.options].forEach(o=>o.style.color=kcol(o.value));s.style.color=col||''}})};
