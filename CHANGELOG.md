@@ -1,7 +1,30 @@
 # Changelog
 
+> **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. To scan the file (or `bindings.zip`) for viruses and malware, you can upload it to a free service such as:
+>
+> - [VirusTotal](https://www.virustotal.com/gui/home/upload) checks a file against dozens of antivirus engines. Files you upload are shared with its security community.
+> - [MetaDefender Cloud](https://metadefender.com/) scans a file with 20 or more antivirus engines.
+> - [Hybrid Analysis](https://hybrid-analysis.com/) runs a file in a sandbox and reports what it does. It is free, with upload limits.
+>
+> A clean result is good evidence, not a guarantee: scanners look for known malware and suspicious behavior, and cannot judge whether code does only what it says. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
+
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
+
+## [0.60.2] - 2026-12-25
+
+### Added
+- **The version number on the Controls tab is now a link** to this changelog on GitHub. Manual updated.
+- **A pinned note at the top of this changelog** says the app was vibe coded with the help of Perplexity and lists free sites where you can upload the code to have it scanned for viruses and malware.
+
+### Fixed
+- The version shown in the app (Controls tab) was out of date in the previous build, showing v0.59.2 instead of v0.60.1. It now matches the release.
+
+## [0.60.1] - 2026-12-25
+
+### Changed
+- **Mode tabs now share one row as wide as the keyboard.** The row above the keyboard is exactly as wide as the keyboard (and follows it when you change the keyboard size). The tabs divide the space equally and stay on a single row for as many tabs as fit (about eight to nine at the default size), wrapping onto more rows only after that.
+- **The + Tab button moved to the far left** of the row, before the tabs. Combine modes and Reorder sit at the right end. Manual updated.
 
 ## [0.60.0] - 2026-12-25
 
