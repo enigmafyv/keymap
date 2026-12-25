@@ -1,8 +1,9 @@
 {
   "format": "keymap-game",
   "version": 1,
-  "exported": "2026-12-24T04:22:14.796Z",
   "game": "Everspace 2",
+  "id": "es2",
+  "note": "Mouse: LMB primary, RMB secondary, MMB lock/unlock target, wheel cycles primary, mouse moves pitch and yaw.",
   "tabs": [
     {
       "id": "flight",
@@ -11,148 +12,177 @@
       "map": {
         "1": {
           "c": "Weapons",
-          "b": "Device 1",
-          "s": ""
+          "m": {
+            "": "Device 1"
+          }
         },
         "2": {
           "c": "Weapons",
-          "b": "Device 2",
-          "s": ""
+          "m": {
+            "": "Device 2"
+          }
         },
         "3": {
           "c": "Weapons",
-          "b": "Device 3",
-          "s": ""
+          "m": {
+            "": "Device 3"
+          }
         },
         "4": {
           "c": "Weapons",
-          "b": "Device 4",
-          "s": ""
+          "m": {
+            "": "Device 4"
+          }
         },
         "5": {
           "c": "Misc",
-          "b": "Consumable 5",
-          "s": ""
+          "m": {
+            "": "Consumable 5"
+          }
         },
         "6": {
           "c": "Misc",
-          "b": "Consumable 6",
-          "s": ""
+          "m": {
+            "": "Consumable 6"
+          }
         },
         "7": {
           "c": "Misc",
-          "b": "Consumable 7",
-          "s": ""
+          "m": {
+            "": "Consumable 7"
+          }
         },
         "8": {
           "c": "Misc",
-          "b": "Consumable 8",
-          "s": ""
+          "m": {
+            "": "Consumable 8"
+          }
         },
         "W": {
           "c": "Throttle",
-          "b": "Thrust forward",
-          "s": ""
+          "m": {
+            "": "Thrust forward"
+          }
         },
         "S": {
           "c": "Throttle",
-          "b": "Thrust backward",
-          "s": ""
+          "m": {
+            "": "Thrust backward"
+          }
         },
         "A": {
           "c": "Steering",
-          "b": "Strafe left",
-          "s": ""
+          "m": {
+            "": "Strafe left"
+          }
         },
         "D": {
           "c": "Steering",
-          "b": "Strafe right",
-          "s": ""
+          "m": {
+            "": "Strafe right"
+          }
         },
         "Q": {
           "c": "Steering",
-          "b": "Roll left",
-          "s": ""
+          "m": {
+            "": "Roll left"
+          }
         },
         "E": {
           "c": "Steering",
-          "b": "Roll right",
-          "s": ""
+          "m": {
+            "": "Roll right"
+          }
         },
         "R": {
           "c": "Weapons",
-          "b": "Cycle secondary",
-          "s": ""
+          "m": {
+            "": "Cycle secondary"
+          }
         },
         "F": {
           "c": "Flight Systems",
-          "b": "Hold: cruise drive\nTap: interact",
-          "s": ""
+          "m": {
+            "": "Hold: cruise drive\nTap: interact"
+          }
         },
         "LShift": {
           "c": "Throttle",
-          "b": "Hold: boost",
-          "s": ""
+          "m": {
+            "": "Hold: boost"
+          }
         },
         "C": {
           "c": "Ship Modes",
-          "b": "Hold: supralight drive",
-          "s": ""
+          "m": {
+            "": "Hold: supralight drive"
+          }
         },
         "Space": {
           "c": "Steering",
-          "b": "Hover up",
-          "s": ""
+          "m": {
+            "": "Hover up"
+          }
         },
         "LCtrl": {
           "c": "Steering",
-          "b": "Hover down",
-          "s": ""
+          "m": {
+            "": "Hover down"
+          }
         },
         "G": {
           "c": "Weapons",
-          "b": "Use ULT",
-          "s": ""
+          "m": {
+            "": "Use ULT"
+          }
         },
         "Tab": {
           "c": "Menus",
-          "b": "Inventory / in-game menu",
-          "s": ""
+          "m": {
+            "": "Inventory / in-game menu"
+          }
         },
         "U": {
           "c": "Menus",
-          "b": "Crafting",
-          "s": ""
+          "m": {
+            "": "Crafting"
+          }
         },
         "L": {
           "c": "Menus",
-          "b": "Data",
-          "s": ""
+          "m": {
+            "": "Data"
+          }
         },
         "O": {
           "c": "Menus",
-          "b": "Ship",
-          "s": ""
+          "m": {
+            "": "Ship"
+          }
         },
         "Z": {
           "c": "Camera",
-          "b": "Photo mode",
-          "s": ""
+          "m": {
+            "": "Photo mode"
+          }
         },
         "P": {
           "c": "Menus",
-          "b": "Pause menu",
-          "s": ""
+          "m": {
+            "": "Pause menu"
+          }
         },
         "Esc": {
           "c": "Menus",
-          "b": "Cancel",
-          "s": ""
+          "m": {
+            "": "Cancel"
+          }
         },
         "F1": {
           "c": "Menus",
-          "b": "Help (controls)",
-          "s": ""
+          "m": {
+            "": "Help (controls)"
+          }
         }
       },
       "mouse": {
@@ -187,112 +217,6 @@
           }
         }
       }
-    }
-  ],
-  "cats": [
-    "Steering",
-    "Throttle",
-    "Flight Systems",
-    "Weapons",
-    "Targeting",
-    "Ship Modes",
-    "Camera",
-    "Menus",
-    "Misc",
-    "Movement",
-    "Interaction",
-    "Menu Access",
-    "Look",
-    "System",
-    "List Navigation",
-    "Select / Back",
-    "Map Control",
-    "Dialog"
-  ],
-  "legendColors": {
-    "Steering": "#FF7A1A",
-    "Throttle": "#1E90FF",
-    "Flight Systems": "#00D1FF",
-    "Weapons": "#FF2D2D",
-    "Targeting": "#FFD500",
-    "Ship Modes": "#A6FF00",
-    "Camera": "#B040FF",
-    "Menus": "#00E5A0",
-    "Misc": "#B0B8C4",
-    "Movement": "#FF7A1A",
-    "Interaction": "#FFD500",
-    "Menu Access": "#00E5A0",
-    "Look": "#00D1FF",
-    "System": "#B0B8C4",
-    "List Navigation": "#1E90FF",
-    "Select / Back": "#FF7A1A",
-    "Map Control": "#B040FF",
-    "Dialog": "#FFD500"
-  },
-  "mouseRows": [
-    {
-      "id": "lmb",
-      "name": "Left click"
-    },
-    {
-      "id": "rmb",
-      "name": "Right click"
-    },
-    {
-      "id": "mmb",
-      "name": "Wheel click"
-    },
-    {
-      "id": "wup",
-      "name": "Wheel up"
-    },
-    {
-      "id": "wdn",
-      "name": "Wheel down"
-    },
-    {
-      "id": "wtl",
-      "name": "Wheel tilt left"
-    },
-    {
-      "id": "wtr",
-      "name": "Wheel tilt right"
-    },
-    {
-      "id": "dpu",
-      "name": "DPI up (left edge)"
-    },
-    {
-      "id": "dpd",
-      "name": "DPI down (left edge)"
-    },
-    {
-      "id": "g4",
-      "name": "G4 thumb"
-    },
-    {
-      "id": "g5",
-      "name": "G5 thumb"
-    },
-    {
-      "id": "g6",
-      "name": "G6 thumb"
-    },
-    {
-      "id": "g7",
-      "name": "G7 thumb"
-    },
-    {
-      "id": "g8",
-      "name": "G8 thumb"
-    },
-    {
-      "id": "g9",
-      "name": "G9 thumb"
-    },
-    {
-      "id": "mxy",
-      "name": "Move (X / Y axes)"
     }
   ]
 }

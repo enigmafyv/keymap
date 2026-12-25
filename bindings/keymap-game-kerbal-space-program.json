@@ -1,8 +1,9 @@
 {
   "format": "keymap-game",
   "version": 1,
-  "exported": "2026-12-24T04:22:14.796Z",
   "game": "Kerbal Space Program",
+  "id": "ksp",
+  "note": "Keys from the KSP wiki default list. Time warp and map/SAS keys come from community lists.",
   "tabs": [
     {
       "id": "flight",
@@ -11,227 +12,144 @@
       "map": {
         "W": {
           "c": "Steering",
-          "b": "Pitch down",
-          "s": ""
+          "m": {
+            "": "Pitch down"
+          }
         },
         "S": {
           "c": "Steering",
-          "b": "Pitch up",
-          "s": ""
+          "m": {
+            "": "Pitch up"
+          }
         },
         "A": {
           "c": "Steering",
-          "b": "Yaw left",
-          "s": ""
+          "m": {
+            "": "Yaw left"
+          }
         },
         "D": {
           "c": "Steering",
-          "b": "Yaw right",
-          "s": ""
+          "m": {
+            "": "Yaw right"
+          }
         },
         "Q": {
           "c": "Steering",
-          "b": "Roll left",
-          "s": ""
+          "m": {
+            "": "Roll left"
+          }
         },
         "E": {
           "c": "Steering",
-          "b": "Roll right",
-          "s": ""
+          "m": {
+            "": "Roll right"
+          }
         },
         "Caps": {
           "c": "Steering",
-          "b": "Precision controls",
-          "s": ""
+          "m": {
+            "": "Precision controls"
+          }
         },
         "LShift": {
           "c": "Throttle",
-          "b": "Increase throttle",
-          "s": ""
+          "m": {
+            "": "Increase throttle"
+          }
         },
         "LCtrl": {
           "c": "Throttle",
-          "b": "Decrease throttle",
-          "s": ""
+          "m": {
+            "": "Decrease throttle"
+          }
         },
         "Z": {
           "c": "Throttle",
-          "b": "Full throttle",
-          "s": ""
+          "m": {
+            "": "Full throttle"
+          }
         },
         "X": {
           "c": "Throttle",
-          "b": "Cut throttle",
-          "s": ""
+          "m": {
+            "": "Cut throttle"
+          }
         },
         "Space": {
           "c": "Weapons",
-          "b": "Launch / stage",
-          "s": ""
+          "m": {
+            "": "Launch / stage"
+          }
         },
         "F": {
           "c": "Flight Systems",
-          "b": "Hold: invert SAS",
-          "s": ""
+          "m": {
+            "": "Hold: invert SAS"
+          }
         },
         "R": {
           "c": "Flight Systems",
-          "b": "Toggle RCS",
-          "s": ""
+          "m": {
+            "": "Toggle RCS"
+          }
         },
         "T": {
           "c": "Flight Systems",
-          "b": "Toggle SAS",
-          "s": ""
+          "m": {
+            "": "Toggle SAS"
+          }
         },
         "G": {
           "c": "Flight Systems",
-          "b": "Landing gear",
-          "s": ""
+          "m": {
+            "": "Landing gear"
+          }
         },
         "U": {
           "c": "Flight Systems",
-          "b": "Lights",
-          "s": ""
+          "m": {
+            "": "Lights"
+          }
         },
         "B": {
           "c": "Flight Systems",
-          "b": "Wheel brake",
-          "s": ""
+          "m": {
+            "": "Wheel brake"
+          }
         },
         "M": {
           "c": "Menus",
-          "b": "Map view",
-          "s": ""
+          "m": {
+            "": "Map view"
+          }
         },
         ".": {
           "c": "Misc",
-          "b": "Time warp up",
-          "s": ""
+          "m": {
+            "": "Time warp up"
+          }
         },
         ",": {
           "c": "Misc",
-          "b": "Time warp down",
-          "s": ""
+          "m": {
+            "": "Time warp down"
+          }
         },
         "Ins": {
           "c": "Menus",
-          "b": "Staging controls",
-          "s": ""
+          "m": {
+            "": "Staging controls"
+          }
         },
         "Del": {
           "c": "Menus",
-          "b": "Docking controls",
-          "s": ""
+          "m": {
+            "": "Docking controls"
+          }
         }
       },
       "mouse": {}
-    }
-  ],
-  "cats": [
-    "Steering",
-    "Throttle",
-    "Flight Systems",
-    "Weapons",
-    "Targeting",
-    "Ship Modes",
-    "Camera",
-    "Menus",
-    "Misc",
-    "Movement",
-    "Interaction",
-    "Menu Access",
-    "Look",
-    "System",
-    "List Navigation",
-    "Select / Back",
-    "Map Control",
-    "Dialog"
-  ],
-  "legendColors": {
-    "Steering": "#FF7A1A",
-    "Throttle": "#1E90FF",
-    "Flight Systems": "#00D1FF",
-    "Weapons": "#FF2D2D",
-    "Targeting": "#FFD500",
-    "Ship Modes": "#A6FF00",
-    "Camera": "#B040FF",
-    "Menus": "#00E5A0",
-    "Misc": "#B0B8C4",
-    "Movement": "#FF7A1A",
-    "Interaction": "#FFD500",
-    "Menu Access": "#00E5A0",
-    "Look": "#00D1FF",
-    "System": "#B0B8C4",
-    "List Navigation": "#1E90FF",
-    "Select / Back": "#FF7A1A",
-    "Map Control": "#B040FF",
-    "Dialog": "#FFD500"
-  },
-  "mouseRows": [
-    {
-      "id": "lmb",
-      "name": "Left click"
-    },
-    {
-      "id": "rmb",
-      "name": "Right click"
-    },
-    {
-      "id": "mmb",
-      "name": "Wheel click"
-    },
-    {
-      "id": "wup",
-      "name": "Wheel up"
-    },
-    {
-      "id": "wdn",
-      "name": "Wheel down"
-    },
-    {
-      "id": "wtl",
-      "name": "Wheel tilt left"
-    },
-    {
-      "id": "wtr",
-      "name": "Wheel tilt right"
-    },
-    {
-      "id": "dpu",
-      "name": "DPI up (left edge)"
-    },
-    {
-      "id": "dpd",
-      "name": "DPI down (left edge)"
-    },
-    {
-      "id": "g4",
-      "name": "G4 thumb"
-    },
-    {
-      "id": "g5",
-      "name": "G5 thumb"
-    },
-    {
-      "id": "g6",
-      "name": "G6 thumb"
-    },
-    {
-      "id": "g7",
-      "name": "G7 thumb"
-    },
-    {
-      "id": "g8",
-      "name": "G8 thumb"
-    },
-    {
-      "id": "g9",
-      "name": "G9 thumb"
-    },
-    {
-      "id": "mxy",
-      "name": "Move (X / Y axes)"
     }
   ]
 }

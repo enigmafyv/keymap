@@ -1,8 +1,9 @@
 {
   "format": "keymap-game",
   "version": 1,
-  "exported": "2026-12-24T04:22:14.796Z",
   "game": "Starfield",
+  "id": "sf",
+  "note": "Ship flight keys. Mouse 1 and 2 fire weapons 1 and 2, mouse moves pitch/yaw. Arrow keys manage ship power (alt keys V/C and Z/X).",
   "tabs": [
     {
       "id": "ship",
@@ -11,118 +12,141 @@
       "map": {
         "W": {
           "c": "Throttle",
-          "b": "Increase speed",
-          "s": ""
+          "m": {
+            "": "Increase speed"
+          }
         },
         "S": {
           "c": "Throttle",
-          "b": "Decrease speed",
-          "s": ""
+          "m": {
+            "": "Decrease speed"
+          }
         },
         "LShift": {
           "c": "Throttle",
-          "b": "Engine boost",
-          "s": ""
+          "m": {
+            "": "Engine boost"
+          }
         },
         "Space": {
           "c": "Ship Modes",
-          "b": "Switch flight mode / undock",
-          "s": ""
+          "m": {
+            "": "Switch flight mode / undock"
+          }
         },
         "Q": {
           "c": "Camera",
-          "b": "Toggle POV",
-          "s": ""
+          "m": {
+            "": "Toggle POV"
+          }
         },
         "E": {
           "c": "Targeting",
-          "b": "Select target",
-          "s": ""
+          "m": {
+            "": "Select target"
+          }
         },
         "G": {
           "c": "Weapons",
-          "b": "Fire weapon 3",
-          "s": ""
+          "m": {
+            "": "Fire weapon 3"
+          }
         },
         "Backspace": {
           "c": "Weapons",
-          "b": "Fire weapon 3 (alt)",
-          "s": ""
+          "m": {
+            "": "Fire weapon 3 (alt)"
+          }
         },
         "R": {
           "c": "Weapons",
-          "b": "Ship action 1",
-          "s": ""
+          "m": {
+            "": "Ship action 1"
+          }
         },
         "F": {
           "c": "Flight Systems",
-          "b": "Open scanner",
-          "s": ""
+          "m": {
+            "": "Open scanner"
+          }
         },
         "O": {
           "c": "Flight Systems",
-          "b": "Repair",
-          "s": ""
+          "m": {
+            "": "Repair"
+          }
         },
         "LAlt": {
           "c": "Flight Systems",
-          "b": "Alternate control hold",
-          "s": ""
+          "m": {
+            "": "Alternate control hold"
+          }
         },
         "↑": {
           "c": "Flight Systems",
-          "b": "More system power",
-          "s": ""
+          "m": {
+            "": "More system power"
+          }
         },
         "↓": {
           "c": "Flight Systems",
-          "b": "Less system power",
-          "s": ""
+          "m": {
+            "": "Less system power"
+          }
         },
         "←": {
           "c": "Flight Systems",
-          "b": "Previous system",
-          "s": ""
+          "m": {
+            "": "Previous system"
+          }
         },
         "→": {
           "c": "Flight Systems",
-          "b": "Next system",
-          "s": ""
+          "m": {
+            "": "Next system"
+          }
         },
         "V": {
           "c": "Flight Systems",
-          "b": "More power (alt)",
-          "s": ""
+          "m": {
+            "": "More power (alt)"
+          }
         },
         "C": {
           "c": "Flight Systems",
-          "b": "Less power (alt)",
-          "s": ""
+          "m": {
+            "": "Less power (alt)"
+          }
         },
         "Z": {
           "c": "Flight Systems",
-          "b": "Previous system (alt)",
-          "s": ""
+          "m": {
+            "": "Previous system (alt)"
+          }
         },
         "X": {
           "c": "Flight Systems",
-          "b": "Next system (alt)\nExit ship",
-          "s": ""
+          "m": {
+            "": "Next system (alt)\nExit ship"
+          }
         },
         "H": {
           "c": "Menus",
-          "b": "Quick-ship",
-          "s": ""
+          "m": {
+            "": "Quick-ship"
+          }
         },
         "Tab": {
           "c": "Menus",
-          "b": "Data menu",
-          "s": ""
+          "m": {
+            "": "Data menu"
+          }
         },
         "Esc": {
           "c": "Menus",
-          "b": "Cancel",
-          "s": ""
+          "m": {
+            "": "Cancel"
+          }
         }
       },
       "mouse": {
@@ -150,177 +174,84 @@
       "map": {
         "W": {
           "c": "Steering",
-          "b": "Forward",
-          "s": ""
+          "m": {
+            "": "Forward"
+          }
         },
         "S": {
           "c": "Steering",
-          "b": "Back",
-          "s": ""
+          "m": {
+            "": "Back"
+          }
         },
         "A": {
           "c": "Steering",
-          "b": "Strafe left",
-          "s": ""
+          "m": {
+            "": "Strafe left"
+          }
         },
         "D": {
           "c": "Steering",
-          "b": "Strafe right",
-          "s": ""
+          "m": {
+            "": "Strafe right"
+          }
         },
         "E": {
           "c": "Misc",
-          "b": "Activate",
-          "s": ""
+          "m": {
+            "": "Activate"
+          }
         },
         "F": {
           "c": "Misc",
-          "b": "Hand scanner / flashlight",
-          "s": ""
+          "m": {
+            "": "Hand scanner / flashlight"
+          }
         },
         "G": {
           "c": "Weapons",
-          "b": "Throw grenade",
-          "s": ""
+          "m": {
+            "": "Throw grenade"
+          }
         },
         "Q": {
           "c": "Menus",
-          "b": "Open quick-keys",
-          "s": ""
+          "m": {
+            "": "Open quick-keys"
+          }
         },
         "H": {
           "c": "Menus",
-          "b": "Quick-ship",
-          "s": ""
+          "m": {
+            "": "Quick-ship"
+          }
         },
         "Tab": {
           "c": "Menus",
-          "b": "Data menu",
-          "s": ""
+          "m": {
+            "": "Data menu"
+          }
         },
         "LCtrl": {
           "c": "Steering",
-          "b": "Sneak",
-          "s": ""
+          "m": {
+            "": "Sneak"
+          }
         },
         "Caps": {
           "c": "Steering",
-          "b": "Toggle always-run",
-          "s": ""
+          "m": {
+            "": "Toggle always-run"
+          }
         },
         "npNum": {
           "c": "Steering",
-          "b": "Auto-move",
-          "s": ""
+          "m": {
+            "": "Auto-move"
+          }
         }
       },
       "mouse": {}
-    }
-  ],
-  "cats": [
-    "Steering",
-    "Throttle",
-    "Flight Systems",
-    "Weapons",
-    "Targeting",
-    "Ship Modes",
-    "Camera",
-    "Menus",
-    "Misc",
-    "Movement",
-    "Interaction",
-    "Menu Access",
-    "Look",
-    "System",
-    "List Navigation",
-    "Select / Back",
-    "Map Control",
-    "Dialog"
-  ],
-  "legendColors": {
-    "Steering": "#FF7A1A",
-    "Throttle": "#1E90FF",
-    "Flight Systems": "#00D1FF",
-    "Weapons": "#FF2D2D",
-    "Targeting": "#FFD500",
-    "Ship Modes": "#A6FF00",
-    "Camera": "#B040FF",
-    "Menus": "#00E5A0",
-    "Misc": "#B0B8C4",
-    "Movement": "#FF7A1A",
-    "Interaction": "#FFD500",
-    "Menu Access": "#00E5A0",
-    "Look": "#00D1FF",
-    "System": "#B0B8C4",
-    "List Navigation": "#1E90FF",
-    "Select / Back": "#FF7A1A",
-    "Map Control": "#B040FF",
-    "Dialog": "#FFD500"
-  },
-  "mouseRows": [
-    {
-      "id": "lmb",
-      "name": "Left click"
-    },
-    {
-      "id": "rmb",
-      "name": "Right click"
-    },
-    {
-      "id": "mmb",
-      "name": "Wheel click"
-    },
-    {
-      "id": "wup",
-      "name": "Wheel up"
-    },
-    {
-      "id": "wdn",
-      "name": "Wheel down"
-    },
-    {
-      "id": "wtl",
-      "name": "Wheel tilt left"
-    },
-    {
-      "id": "wtr",
-      "name": "Wheel tilt right"
-    },
-    {
-      "id": "dpu",
-      "name": "DPI up (left edge)"
-    },
-    {
-      "id": "dpd",
-      "name": "DPI down (left edge)"
-    },
-    {
-      "id": "g4",
-      "name": "G4 thumb"
-    },
-    {
-      "id": "g5",
-      "name": "G5 thumb"
-    },
-    {
-      "id": "g6",
-      "name": "G6 thumb"
-    },
-    {
-      "id": "g7",
-      "name": "G7 thumb"
-    },
-    {
-      "id": "g8",
-      "name": "G8 thumb"
-    },
-    {
-      "id": "g9",
-      "name": "G9 thumb"
-    },
-    {
-      "id": "mxy",
-      "name": "Move (X / Y axes)"
     }
   ]
 }

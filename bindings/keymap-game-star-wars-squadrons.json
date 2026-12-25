@@ -1,8 +1,9 @@
 {
   "format": "keymap-game",
   "version": 1,
-  "exported": "2026-12-24T04:22:14.796Z",
   "game": "Star Wars: Squadrons",
+  "id": "sqd",
+  "note": "Mouse: left = primary weapon, X/Y axes = pitch/yaw, wheel = shield/power direction, wheel click = balance. Mouse 4/5 also work for auxiliaries and countermeasures.",
   "tabs": [
     {
       "id": "flight",
@@ -11,133 +12,159 @@
       "map": {
         "1": {
           "c": "Flight Systems",
-          "b": "Power to engines",
-          "s": ""
+          "m": {
+            "": "Power to engines"
+          }
         },
         "2": {
           "c": "Flight Systems",
-          "b": "Power to weapons",
-          "s": ""
+          "m": {
+            "": "Power to weapons"
+          }
         },
         "3": {
           "c": "Flight Systems",
-          "b": "Power to shields",
-          "s": ""
+          "m": {
+            "": "Power to shields"
+          }
         },
         "4": {
           "c": "Flight Systems",
-          "b": "Balance power",
-          "s": ""
+          "m": {
+            "": "Balance power"
+          }
         },
         "5": {
           "c": "Targeting",
-          "b": "Targeting menu",
-          "s": ""
+          "m": {
+            "": "Targeting menu"
+          }
         },
         "6": {
           "c": "Menus",
-          "b": "Comm menu",
-          "s": ""
+          "m": {
+            "": "Comm menu"
+          }
         },
         "W": {
           "c": "Throttle",
-          "b": "Throttle increase",
-          "s": ""
+          "m": {
+            "": "Throttle increase"
+          }
         },
         "S": {
           "c": "Throttle",
-          "b": "Throttle decrease",
-          "s": ""
+          "m": {
+            "": "Throttle decrease"
+          }
         },
         "A": {
           "c": "Steering",
-          "b": "Roll left",
-          "s": ""
+          "m": {
+            "": "Roll left"
+          }
         },
         "D": {
           "c": "Steering",
-          "b": "Roll right",
-          "s": ""
+          "m": {
+            "": "Roll right"
+          }
         },
         "Space": {
           "c": "Throttle",
-          "b": "Boost",
-          "s": ""
+          "m": {
+            "": "Boost"
+          }
         },
         "LShift": {
           "c": "Throttle",
-          "b": "Drift (while boosting)",
-          "s": ""
+          "m": {
+            "": "Drift (while boosting)"
+          }
         },
         "L": {
           "c": "Camera",
-          "b": "Free look",
-          "s": ""
+          "m": {
+            "": "Free look"
+          }
         },
         "Q": {
           "c": "Weapons",
-          "b": "Fire left auxiliary",
-          "s": ""
+          "m": {
+            "": "Fire left auxiliary"
+          }
         },
         "E": {
           "c": "Weapons",
-          "b": "Fire right auxiliary",
-          "s": ""
+          "m": {
+            "": "Fire right auxiliary"
+          }
         },
         "R": {
           "c": "Weapons",
-          "b": "Deploy countermeasures",
-          "s": ""
+          "m": {
+            "": "Deploy countermeasures"
+          }
         },
         "C": {
           "c": "Flight Systems",
-          "b": "Shield focus / power conversion",
-          "s": ""
+          "m": {
+            "": "Shield focus / power conversion"
+          }
         },
         "T": {
           "c": "Targeting",
-          "b": "Select target ahead",
-          "s": ""
+          "m": {
+            "": "Select target ahead"
+          }
         },
         "F": {
           "c": "Targeting",
-          "b": "Cycle targets",
-          "s": ""
+          "m": {
+            "": "Cycle targets"
+          }
         },
         "G": {
           "c": "Targeting",
-          "b": "Target my attacker",
-          "s": ""
+          "m": {
+            "": "Target my attacker"
+          }
         },
         "Y": {
           "c": "Menus",
-          "b": "Team chat",
-          "s": ""
+          "m": {
+            "": "Team chat"
+          }
         },
         "H": {
           "c": "Menus",
-          "b": "Ping target",
-          "s": ""
+          "m": {
+            "": "Ping target"
+          }
         },
         "B": {
           "c": "Menus",
-          "b": "Acknowledge ping",
-          "s": ""
+          "m": {
+            "": "Acknowledge ping"
+          }
         },
         "I": {
           "c": "Menus",
-          "b": "Toggle chat visibility",
-          "s": ""
+          "m": {
+            "": "Toggle chat visibility"
+          }
         },
         "Tab": {
           "c": "Menus",
-          "b": "Show loadout",
-          "s": ""
+          "m": {
+            "": "Show loadout"
+          }
         },
         "Esc": {
           "c": "Menus",
-          "b": "Menu",
-          "s": ""
+          "m": {
+            "": "Menu"
+          }
         }
       },
       "mouse": {
@@ -167,112 +194,6 @@
           }
         }
       }
-    }
-  ],
-  "cats": [
-    "Steering",
-    "Throttle",
-    "Flight Systems",
-    "Weapons",
-    "Targeting",
-    "Ship Modes",
-    "Camera",
-    "Menus",
-    "Misc",
-    "Movement",
-    "Interaction",
-    "Menu Access",
-    "Look",
-    "System",
-    "List Navigation",
-    "Select / Back",
-    "Map Control",
-    "Dialog"
-  ],
-  "legendColors": {
-    "Steering": "#FF7A1A",
-    "Throttle": "#1E90FF",
-    "Flight Systems": "#00D1FF",
-    "Weapons": "#FF2D2D",
-    "Targeting": "#FFD500",
-    "Ship Modes": "#A6FF00",
-    "Camera": "#B040FF",
-    "Menus": "#00E5A0",
-    "Misc": "#B0B8C4",
-    "Movement": "#FF7A1A",
-    "Interaction": "#FFD500",
-    "Menu Access": "#00E5A0",
-    "Look": "#00D1FF",
-    "System": "#B0B8C4",
-    "List Navigation": "#1E90FF",
-    "Select / Back": "#FF7A1A",
-    "Map Control": "#B040FF",
-    "Dialog": "#FFD500"
-  },
-  "mouseRows": [
-    {
-      "id": "lmb",
-      "name": "Left click"
-    },
-    {
-      "id": "rmb",
-      "name": "Right click"
-    },
-    {
-      "id": "mmb",
-      "name": "Wheel click"
-    },
-    {
-      "id": "wup",
-      "name": "Wheel up"
-    },
-    {
-      "id": "wdn",
-      "name": "Wheel down"
-    },
-    {
-      "id": "wtl",
-      "name": "Wheel tilt left"
-    },
-    {
-      "id": "wtr",
-      "name": "Wheel tilt right"
-    },
-    {
-      "id": "dpu",
-      "name": "DPI up (left edge)"
-    },
-    {
-      "id": "dpd",
-      "name": "DPI down (left edge)"
-    },
-    {
-      "id": "g4",
-      "name": "G4 thumb"
-    },
-    {
-      "id": "g5",
-      "name": "G5 thumb"
-    },
-    {
-      "id": "g6",
-      "name": "G6 thumb"
-    },
-    {
-      "id": "g7",
-      "name": "G7 thumb"
-    },
-    {
-      "id": "g8",
-      "name": "G8 thumb"
-    },
-    {
-      "id": "g9",
-      "name": "G9 thumb"
-    },
-    {
-      "id": "mxy",
-      "name": "Move (X / Y axes)"
     }
   ]
 }

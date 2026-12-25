@@ -3,6 +3,54 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.58.3] - 2026-12-25
+
+### Changed
+- **Help popovers have more room between lines.** Items are spaced further apart with taller lines. Step-by-step instructions are now proper numbered lists with each step on its own indented line, starting with the **First time here?** steps in the Games help (previously "1) ... 2) ..." ran together in one paragraph).
+
+## [0.58.2] - 2026-12-25
+
+### Added
+- **Resizable text in help popovers.** Each help (i) popover has **A-** and **A+** buttons in its title bar, with the current size between them. They change the text size of every help popover from 70% to 200% in steps of 10%. Click the percentage to return to 100%. The size is remembered and included in Export Settings, and the manual is updated.
+
+## [0.58.1] - 2026-12-25
+
+### Fixed
+- **Help popovers no longer run off the bottom when moved.** Dragging a help (i) popover lower now shortens it so its bottom stays at the bottom of the window (its list scrolls inside), and dragging it back up gives it its full height again. Your chosen size is not changed by moving it. The same happens when the window is resized. It stays at least 120 pixels tall, and it cannot be dragged lower than that.
+
+## [0.58.0] - 2026-12-25
+
+### Added
+- **Resizable help popovers.** Every help (i) popover can be resized by dragging its right edge (width), bottom edge (height) or bottom-right corner (both), like the drawer. Double-click an edge to restore the default size. Each popover remembers its own size, the size is included in Export Settings, and a popover still never grows larger than the window (a long one scrolls inside). The manual is updated.
+
+## [0.57.1] - 2026-12-25
+
+### Fixed
+- **Help (i) popovers fit the window.** A long popover, such as the Games help, was taller than the screen and ran off the bottom. It is now never taller than the window, its title bar stays in view, and the list inside has its own scroll bar. It also shrinks or grows to match the window when you resize it while it is open, and stays on screen.
+
+## [0.57.0] - 2026-12-25
+
+### Changed
+- **Games now come from JSON files instead of being built into the page.** The 11 built-in games are gone from `keymap.html` (it is about 30 KB smaller), and the same bindings now live in the `bindings` folder, one file per game, and in a `bindings.zip` attached to every release. Their ids are unchanged, so edits you made to a built-in game come back when you open its file. Files and folders are read inside your browser, so this works when you open `keymap.html` by double-clicking it, and the page still makes no network requests.
+- Every time the page opens, a **start window** asks you to open your games. **Choose file(s)** takes one game file, several, or `bindings.zip`; **Choose folder** reads every game file in a folder (and its subfolders); files, folders and zips can also be dragged onto the window. A single game file opens at once; with several games a tick list appears with every game ticked and a **Select all / none** button. Opening games replaces the games you had, and your edits to a game are kept and come back when you open that game again.
+- **Use last session** in the start window carries on with the games you had before, without choosing files again. **Skip for now** leaves the keyboard empty ("No game loaded", with the keyboard dimmed) and shows an **Open games** button beside the title, and your last session stays available. **Open games...** on the Games tab opens the same window at any time.
+- Games keep a stable id from their file, so reopening a game finds your edits. Exported game files now include the game's id and note.
+- Add New Game can read a folder too (**Choose a folder...**), and its tick list also has **Select all / none**.
+- You can now remove every game. Removing a game removes your edits to it too; open the file again to bring it back. **Restore Removed Games** and **Select imported only** are gone, since no game is built in any more.
+- The release now has a second file, `bindings.zip` (game files only). `release/keymap.zip` still holds only `keymap.html`, and `update_keymap.sh` builds both.
+
+### Added
+- **How to load games** walkthrough, on the Games tab, the start window and the empty keyboard. It uses the same step-by-step highlighting as the Tutorial, and shows where to download `bindings.zip` and how to open it. The Games help (**i**) button starts with a **First time here?** summary of the same steps.
+- Manual, tutorial text and README updated for all of the above.
+
+## [0.56.1] - 2026-12-25
+
+### Changed
+- **Manual revised** to cover every recent update, with these changes: a new description of the legend (click to recolor, double-click to rename, Shift+click to highlight a category) and of searching by category (section 2); per-layer category dropdowns in the key popover (section 3); mode chips and mode colors with Combine modes (section 4); layer categories in game files, the template, AI wording and exports (sections 5 to 7); the two-row Bindings table split into clear steps (section 8); a clean, step-by-step description of the print buttons (what is printed, every layer at full strength, color and black-and-white, the Modes row, PDF file names, pop-ups) and the per-game keyboard size defaults (section 12); the tab title (section 13); and new troubleshooting entries for stuck modifiers, gray keys, clipped text, blocked print windows, PDF names, the round tube bow and highlights (section 16). The Controls help popover also lists notes background, keyboard size, printing and the old monitor, and the Bindings help describes the two rows.
+
+### Fixed
+- Several manual entries added in earlier versions showed a literal "\n" between items. They now break lines normally.
+
 ## [0.56.0] - 2026-12-24
 
 ### Added

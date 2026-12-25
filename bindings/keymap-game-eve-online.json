@@ -1,8 +1,9 @@
 {
   "format": "keymap-game",
   "version": 1,
-  "exported": "2026-12-24T04:22:14.796Z",
   "game": "EVE Online",
+  "id": "eve",
+  "note": "Many commands are hold-key-then-click, e.g. hold Q and click a target to approach, W to orbit, E to keep at range, A to align. Alt+ and Ctrl+ combos open windows and fire modules.",
   "tabs": [
     {
       "id": "ship",
@@ -11,168 +12,224 @@
       "map": {
         "1": {
           "c": "Ship Modes",
-          "b": "Tag item 1",
-          "s": "Defense mode"
+          "m": {
+            "": "Tag item 1",
+            "S": "Defense mode"
+          }
         },
         "2": {
           "c": "Ship Modes",
-          "b": "Tag item 2",
-          "s": "Sharpshooter mode"
+          "m": {
+            "": "Tag item 2",
+            "S": "Sharpshooter mode"
+          }
         },
         "3": {
           "c": "Ship Modes",
-          "b": "Tag item 3",
-          "s": "Propulsion mode"
+          "m": {
+            "": "Tag item 3",
+            "S": "Propulsion mode"
+          }
         },
         "A": {
           "c": "Steering",
-          "b": "Align to",
-          "s": ""
+          "m": {
+            "": "Align to"
+          }
         },
         "Q": {
           "c": "Steering",
-          "b": "Approach",
-          "s": ""
+          "m": {
+            "": "Approach"
+          }
         },
         "W": {
           "c": "Steering",
-          "b": "Orbit",
-          "s": ""
+          "m": {
+            "": "Orbit"
+          }
         },
         "E": {
           "c": "Steering",
-          "b": "Keep at range",
-          "s": ""
+          "m": {
+            "": "Keep at range"
+          }
         },
         "D": {
           "c": "Steering",
-          "b": "Dock / jump / gate",
-          "s": ""
+          "m": {
+            "": "Dock / jump / gate"
+          }
         },
         "S": {
           "c": "Steering",
-          "b": "Warp to",
-          "s": ""
+          "m": {
+            "": "Warp to"
+          }
         },
         "C": {
           "c": "Targeting",
-          "b": "Track\nSh: Auto tracking",
-          "s": ""
+          "m": {
+            "": "Track",
+            "S": "Auto tracking"
+          }
         },
         "T": {
           "c": "Targeting",
-          "b": "Show info",
-          "s": ""
+          "m": {
+            "": "Show info"
+          }
         },
         "V": {
           "c": "Targeting",
-          "b": "Directional scan",
-          "s": ""
+          "m": {
+            "": "Directional scan"
+          }
         },
         "B": {
           "c": "Targeting",
-          "b": "Refresh scan probe",
-          "s": ""
+          "m": {
+            "": "Refresh scan probe"
+          }
         },
         "LCtrl": {
           "c": "Targeting",
-          "b": "Lock target\nCtrl+Shift: unlock",
-          "s": ""
+          "m": {
+            "": "Lock target",
+            "SC": "unlock"
+          }
         },
         "LShift": {
           "c": "Targeting",
-          "b": "Select",
-          "s": ""
+          "m": {
+            "": "Select"
+          }
         },
         "LAlt": {
           "c": "Camera",
-          "b": "Look at",
-          "s": ""
+          "m": {
+            "": "Look at"
+          }
         },
         "F1": {
           "c": "Weapons",
-          "b": "High slot 1\nAlt: med 1\nCtrl: low 1",
-          "s": ""
+          "m": {
+            "": "High slot 1",
+            "A": "med 1",
+            "C": "low 1"
+          }
         },
         "F2": {
           "c": "Weapons",
-          "b": "High slot 2\nAlt: med 2\nCtrl: low 2",
-          "s": ""
+          "m": {
+            "": "High slot 2",
+            "A": "med 2",
+            "C": "low 2"
+          }
         },
         "F3": {
           "c": "Weapons",
-          "b": "High slot 3\nAlt: med 3\nCtrl: low 3",
-          "s": ""
+          "m": {
+            "": "High slot 3",
+            "A": "med 3",
+            "C": "low 3"
+          }
         },
         "F4": {
           "c": "Weapons",
-          "b": "High slot 4\nAlt: med 4\nCtrl: low 4",
-          "s": ""
+          "m": {
+            "": "High slot 4",
+            "A": "med 4",
+            "C": "low 4"
+          }
         },
         "F5": {
           "c": "Weapons",
-          "b": "High slot 5\nAlt: med 5\nCtrl: low 5",
-          "s": ""
+          "m": {
+            "": "High slot 5",
+            "A": "med 5",
+            "C": "low 5"
+          }
         },
         "F6": {
           "c": "Weapons",
-          "b": "High slot 6\nAlt: med 6\nCtrl: low 6",
-          "s": ""
+          "m": {
+            "": "High slot 6",
+            "A": "med 6",
+            "C": "low 6"
+          }
         },
         "F7": {
           "c": "Weapons",
-          "b": "High slot 7\nAlt: med 7\nCtrl: low 7",
-          "s": ""
+          "m": {
+            "": "High slot 7",
+            "A": "med 7",
+            "C": "low 7"
+          }
         },
         "F8": {
           "c": "Weapons",
-          "b": "High slot 8\nAlt: med 8\nCtrl: low 8",
-          "s": ""
+          "m": {
+            "": "High slot 8",
+            "A": "med 8",
+            "C": "low 8"
+          }
         },
         "R": {
           "c": "Weapons",
-          "b": "Ctrl: Reload ammo",
-          "s": ""
+          "m": {
+            "C": "Reload ammo"
+          }
         },
         "Space": {
           "c": "Throttle",
-          "b": "Ctrl: Stop ship\nCtrl+Alt: Full speed",
-          "s": ""
+          "m": {
+            "C": "Stop ship",
+            "CA": "Full speed"
+          }
         },
         "np+": {
           "c": "Throttle",
-          "b": "Accelerate",
-          "s": ""
+          "m": {
+            "": "Accelerate"
+          }
         },
         "np-": {
           "c": "Throttle",
-          "b": "Decelerate",
-          "s": ""
+          "m": {
+            "": "Decelerate"
+          }
         },
         "↑": {
           "c": "Steering",
-          "b": "Pitch up",
-          "s": ""
+          "m": {
+            "": "Pitch up"
+          }
         },
         "↓": {
           "c": "Steering",
-          "b": "Pitch down",
-          "s": ""
+          "m": {
+            "": "Pitch down"
+          }
         },
         "←": {
           "c": "Steering",
-          "b": "Turn left",
-          "s": ""
+          "m": {
+            "": "Turn left"
+          }
         },
         "→": {
           "c": "Steering",
-          "b": "Turn right",
-          "s": ""
+          "m": {
+            "": "Turn right"
+          }
         },
         "Z": {
           "c": "Misc",
-          "b": "Alt: Show all brackets\nBroadcast: spotted enemy",
-          "s": ""
+          "m": {
+            "A": "Show all brackets",
+            "": "Broadcast: spotted enemy"
+          }
         }
       },
       "mouse": {}
@@ -184,247 +241,172 @@
       "map": {
         "4": {
           "c": "Menus",
-          "b": "Alt: New Eden Store",
-          "s": ""
+          "m": {
+            "A": "New Eden Store"
+          }
         },
         "A": {
           "c": "Menus",
-          "b": "Alt: Character sheet",
-          "s": ""
+          "m": {
+            "A": "Character sheet"
+          }
         },
         "C": {
           "c": "Menus",
-          "b": "Alt: Inventory",
-          "s": ""
+          "m": {
+            "A": "Inventory"
+          }
         },
         "D": {
           "c": "Menus",
-          "b": "Alt: Directional scanner\nCtrl: Tactical overlay",
-          "s": ""
+          "m": {
+            "A": "Directional scanner",
+            "C": "Tactical overlay"
+          }
         },
         "E": {
           "c": "Menus",
-          "b": "Alt: Contacts",
-          "s": ""
+          "m": {
+            "A": "Contacts"
+          }
         },
         "F": {
           "c": "Menus",
-          "b": "Alt: Fitting\nCtrl: FPS monitor",
-          "s": ""
+          "m": {
+            "A": "Fitting",
+            "C": "FPS monitor"
+          }
         },
         "G": {
           "c": "Menus",
-          "b": "Alt: Item hangar",
-          "s": ""
+          "m": {
+            "A": "Item hangar"
+          }
         },
         "I": {
           "c": "Menus",
-          "b": "Alt: Mail",
-          "s": ""
+          "m": {
+            "A": "Mail"
+          }
         },
         "J": {
           "c": "Menus",
-          "b": "Alt: Opportunities",
-          "s": ""
+          "m": {
+            "A": "Opportunities"
+          }
         },
         "L": {
           "c": "Menus",
-          "b": "Locations",
-          "s": ""
+          "m": {
+            "": "Locations"
+          }
         },
         "M": {
           "c": "Menus",
-          "b": "Alt: The Agency",
-          "s": ""
+          "m": {
+            "A": "The Agency"
+          }
         },
         "N": {
           "c": "Menus",
-          "b": "Alt: Ship hangar",
-          "s": ""
+          "m": {
+            "A": "Ship hangar"
+          }
         },
         "O": {
           "c": "Menus",
-          "b": "Ctrl: Sensor overlay",
-          "s": ""
+          "m": {
+            "C": "Sensor overlay"
+          }
         },
         "P": {
           "c": "Menus",
-          "b": "Alt: Probe scanner",
-          "s": ""
+          "m": {
+            "A": "Probe scanner"
+          }
         },
         "R": {
           "c": "Menus",
-          "b": "Alt: Regional market",
-          "s": ""
+          "m": {
+            "A": "Regional market"
+          }
         },
         "S": {
           "c": "Menus",
-          "b": "Alt: Industry\nCtrl: Autopilot",
-          "s": ""
+          "m": {
+            "A": "Industry",
+            "C": "Autopilot"
+          }
         },
         "T": {
           "c": "Menus",
-          "b": "Alt: Personal assets",
-          "s": ""
+          "m": {
+            "A": "Personal assets"
+          }
         },
         "V": {
           "c": "Menus",
-          "b": "Alt: Activity tracker",
-          "s": ""
+          "m": {
+            "A": "Activity tracker"
+          }
         },
         "W": {
           "c": "Menus",
-          "b": "Alt: Wallet\nCtrl: Close window",
-          "s": ""
+          "m": {
+            "A": "Wallet",
+            "C": "Close window"
+          }
         },
         "X": {
           "c": "Menus",
-          "b": "Alt: Skills",
-          "s": ""
+          "m": {
+            "A": "Skills"
+          }
         },
         "Y": {
           "c": "Menus",
-          "b": "Alt: Redeem items",
-          "s": ""
+          "m": {
+            "A": "Redeem items"
+          }
         },
         "F9": {
           "c": "Menus",
-          "b": "Solar system map",
-          "s": ""
+          "m": {
+            "": "Solar system map"
+          }
         },
         "F10": {
           "c": "Menus",
-          "b": "Map",
-          "s": ""
+          "m": {
+            "": "Map"
+          }
         },
         "F11": {
           "c": "Menus",
-          "b": "Map browser",
-          "s": ""
+          "m": {
+            "": "Map browser"
+          }
         },
         "F12": {
           "c": "Menus",
-          "b": "Help",
-          "s": ""
+          "m": {
+            "": "Help"
+          }
         },
         "\\": {
           "c": "Menus",
-          "b": "Neocom menu",
-          "s": ""
+          "m": {
+            "": "Neocom menu"
+          }
         },
         "LAlt": {
           "c": "Camera",
-          "b": "Alt+1 tactical cam\nAlt+2 orbit cam\nAlt+3 first person",
-          "s": ""
+          "m": {
+            "": "Alt+1 tactical cam\nAlt+2 orbit cam\nAlt+3 first person"
+          }
         }
       },
       "mouse": {}
-    }
-  ],
-  "cats": [
-    "Steering",
-    "Throttle",
-    "Flight Systems",
-    "Weapons",
-    "Targeting",
-    "Ship Modes",
-    "Camera",
-    "Menus",
-    "Misc",
-    "Movement",
-    "Interaction",
-    "Menu Access",
-    "Look",
-    "System",
-    "List Navigation",
-    "Select / Back",
-    "Map Control",
-    "Dialog"
-  ],
-  "legendColors": {
-    "Steering": "#FF7A1A",
-    "Throttle": "#1E90FF",
-    "Flight Systems": "#00D1FF",
-    "Weapons": "#FF2D2D",
-    "Targeting": "#FFD500",
-    "Ship Modes": "#A6FF00",
-    "Camera": "#B040FF",
-    "Menus": "#00E5A0",
-    "Misc": "#B0B8C4",
-    "Movement": "#FF7A1A",
-    "Interaction": "#FFD500",
-    "Menu Access": "#00E5A0",
-    "Look": "#00D1FF",
-    "System": "#B0B8C4",
-    "List Navigation": "#1E90FF",
-    "Select / Back": "#FF7A1A",
-    "Map Control": "#B040FF",
-    "Dialog": "#FFD500"
-  },
-  "mouseRows": [
-    {
-      "id": "lmb",
-      "name": "Left click"
-    },
-    {
-      "id": "rmb",
-      "name": "Right click"
-    },
-    {
-      "id": "mmb",
-      "name": "Wheel click"
-    },
-    {
-      "id": "wup",
-      "name": "Wheel up"
-    },
-    {
-      "id": "wdn",
-      "name": "Wheel down"
-    },
-    {
-      "id": "wtl",
-      "name": "Wheel tilt left"
-    },
-    {
-      "id": "wtr",
-      "name": "Wheel tilt right"
-    },
-    {
-      "id": "dpu",
-      "name": "DPI up (left edge)"
-    },
-    {
-      "id": "dpd",
-      "name": "DPI down (left edge)"
-    },
-    {
-      "id": "g4",
-      "name": "G4 thumb"
-    },
-    {
-      "id": "g5",
-      "name": "G5 thumb"
-    },
-    {
-      "id": "g6",
-      "name": "G6 thumb"
-    },
-    {
-      "id": "g7",
-      "name": "G7 thumb"
-    },
-    {
-      "id": "g8",
-      "name": "G8 thumb"
-    },
-    {
-      "id": "g9",
-      "name": "G9 thumb"
-    },
-    {
-      "id": "mxy",
-      "name": "Move (X / Y axes)"
     }
   ]
 }

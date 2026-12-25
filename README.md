@@ -2,7 +2,7 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.56.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.58.3. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -11,6 +11,12 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 1. Click the link above. It always gives you the newest release.
 2. Unzip the file. It holds a single file, `keymap.html`.
 3. Open `keymap.html` in any modern browser. There is nothing to install.
+
+Super Keymap holds no games of its own, so also download the games:
+
+**[Download the games (bindings.zip)](../../releases/latest/download/bindings.zip)**
+
+You do not need to unzip it. When Super Keymap starts, it asks you to open your games: press **Choose file(s)...**, pick `bindings.zip`, tick the games you want and press **Open**. The next time, press **Use last session**. The same game files are in the [`bindings`](bindings) folder of this repository. The **How to load games** button on the Games tab walks you through it.
 
 Older versions and release notes are on the [Releases page](../../releases).
 
@@ -50,7 +56,7 @@ When the page loads, the Super Keymap box art fades in: a red and gold 16-bit er
 > *The Super Keymap box art splash with the sheen passing across the title.*
 
 ### Many games
-Super Keymap includes X4 and nine other games. You can add your own from a JSON file (drag it in; the game name fills in from the file, and you can type a different one), put the games in any order you like (drag them, or sort A to Z or Z to A), cycle through them with the arrow buttons just left of the title, or the Page Up and Page Down keys, to compare bindings, rename any game, remove several games you do not use at once with Delete Games, and bring back removed built-in games.
+Super Keymap holds no games itself. Games are JSON binding files: `bindings.zip` (attached to every release, and also in the `bindings` folder) holds X4: Foundations, Star Wars: X-Wing Alliance and Squadrons, Elite Dangerous, Star Citizen, EVE Online, Everspace 2, Kerbal Space Program, Starfield, Space Engineers and No Man's Sky. A start window opens each time the app starts, and takes one file, several files, a folder or a zip (by choosing or dragging them in), with a tick list and **Select all / none** when there are several games. **Use last session** skips it next time, and **Skip for now** leaves the keyboard empty with an **Open games** button. You can add your own from a JSON file (the game name fills in from the file, and you can type a different one), put the games in any order you like (drag them, or sort A to Z or Z to A), cycle through them with the arrow buttons just left of the title, or the Page Up and Page Down keys, to compare bindings, rename any game, remove several games you do not use at once with Delete Games, and bring any game back by opening its file again.
 
 **Blank Game Template (JSON)** on the Games tab downloads an empty game file that lists every key, your categories and the mouse buttons, with written instructions inside. Fill it in by hand, or give it to an AI assistant with the name of a game and ask it to fill in the values, then load the finished file with **Add New Game**. The manual's section 6, "Getting more keybindings with an AI assistant", walks through it step by step and gives wording you can paste into the AI.
 
@@ -127,7 +133,7 @@ The page, the left drawer and the mouse drawer each have their own dark or light
 
 1. Download or clone this repository.
 2. Open `keymap.html` in a modern browser (Chrome, Edge, Firefox or Safari).
-3. Open the left drawer with the button on the left edge, choose a game on the **Games** tab and start clicking keys.
+3. Load your games from `bindings.zip` (the start window opens by itself; see Download above), then open the left drawer with the button on the left edge, choose a game on the **Games** tab and start clicking keys.
 
 The first time you open it, Super Keymap offers a short tutorial.
 
