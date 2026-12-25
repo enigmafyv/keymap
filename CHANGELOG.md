@@ -3,6 +3,11 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.60.0] - 2026-12-25
+
+### Added
+- **Move the mode tabs.** The tabs above the keyboard can now be dragged to a new spot, the same way as the game pills: a floating copy follows the pointer, a dashed placeholder shows where the tab will land and the others make room. Release to drop, or press Esc to cancel. A **Reorder** button beside Combine modes (shown when a game has two or more tabs) adds left and right arrow buttons to each tab, which also work on touch screens; press **Done** to finish. The new order is saved with the game, the Bindings tab's subtabs and the mode numbers with Combine modes follow it, and Undo takes a move back. Manual and help text updated.
+
 ## [0.59.1] - 2026-12-25
 
 ### Changed
