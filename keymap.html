@@ -291,6 +291,9 @@ body:not(.dark) .mled{background:linear-gradient(#f6f7f9,#d2d5db);color:#555;bor
 #gprev,#gnext{width:34px;height:34px;padding:0;border:2px solid #666;border-radius:50%;background:#2b2d31;color:#eee;cursor:pointer;font-size:16px;line-height:1;display:inline-flex;align-items:center;justify-content:center}#gprev:hover,#gnext:hover{border-color:#0ff}body:not(.dark) #gprev,body:not(.dark) #gnext{background:#e9ecef;color:#222;border-color:#999}
 #gtool,#ctool{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 8px}#gtool button,#ctool button{padding:5px 10px;font-size:12px}#gtool button.on,#ctool button.on{background:#0ff;color:#111;border-color:#0ff}#greohint,#creohint{margin:0 0 8px}.cr .cn{cursor:grab}.cr.drag{opacity:1!important;background:transparent!important;border:2px dashed #0ff!important;border-radius:6px;box-shadow:none!important}.cr.drag>*{visibility:hidden}#leg div.drag{background:transparent!important;border:2px dashed #0ff!important;color:transparent!important;box-shadow:none!important}#leg div.drag>*{visibility:hidden}body.creo #leg div{cursor:grab;touch-action:none}body.creo #catlist .cr{touch-action:none}.cr .cmv{min-width:28px}
 #pills .pill{position:relative}#pills.reo .pill{cursor:grab;touch-action:none}#pills.reo .pen2,#pills.reo .px2{display:none!important}
+body.ropen #theme{z-index:19}
+#combl,#treo:not(.on),#addtab{background:rgba(255,255,255,.88);color:#1a1a1a;border-radius:8px}#combl{padding:6px 10px;border:2px solid #777;margin-left:0}#treo:not(.on),#addtab{border-color:#777}
+body.dark #combl,body.dark #treo:not(.on),body.dark #addtab{background:rgba(31,32,35,.88);color:#e6e6e6;border-color:#888}
 #skver{color:#0bd;text-decoration:underline;cursor:pointer}#skver:hover{color:#0ff}#drawer.dl #skver,#drawer.light #skver{color:#0a6a8a}
 #treo{display:none;padding:8px 12px;border:2px dashed #777;border-radius:8px;background:transparent;cursor:pointer;font-size:14px;color:inherit;margin-left:8px;align-self:center}body.dark #treo{color:#ddd;border-color:#888}#treo.on{background:#0bd;color:#fff;border-style:solid}
 #tabs .t.drag{opacity:1!important;background:transparent!important;border:2px dashed #0ff!important;color:transparent!important;box-shadow:none!important}#tabs .t.drag>*{visibility:hidden}#tabs.reo .t{cursor:grab;touch-action:none}#tabs.reo .t i{display:none}.t .pmv{margin:0 4px}
@@ -1612,7 +1615,7 @@ dtb.onclick=()=>setDT(!dwr.classList.contains('dl'));setDT(localStorage.getItem(
 function setAllGroups(c){document.querySelectorAll('tr.gh').forEach(g=>{GCOL[g.dataset.t+'|'+g.dataset.g]=c});localStorage.setItem('x4gcol',JSON.stringify(GCOL));filt()}
 $('gcall').onclick=()=>setAllGroups(true);$('gxall').onclick=()=>setAllGroups(false);
 
-let TEND=null,TSTEPS=[
+let TEND=null,TAFT=null,TSTEPS=[
 {t:'Welcome to Super Keymap',x:'This short tour shows each part of the app and dims everything else so you can see what is being described. Use <b>Next</b> and <b>Back</b>, or the arrow keys. Press <b>Esc</b> or <b>Skip</b> to leave. You can run it again from the <b>&#9654; Tutorial</b> button on the drawer\'s Controls tab.'},
 {t:'Search',sel:['#q','#bar button','#bar .info'],x:'Type a key name or an action, such as <b>fire</b> or <b>map</b>. The tabs show how many keys match. <b>Clear</b> empties the box, and the <b>i</b> icon opens help.'},
 {t:'Combine modes',sel:['#tabs','#combl'],demo:true,xb:'When a game has two or more modes, <b>Combine modes</b> shows all of them on the keyboard at once. The tabs get numbers 1, 2, 3, and each binding on a key gets the same superscript number, so you can tell which mode it belongs to.',x:'When a game has two or more modes, <b>Combine modes</b> shows all of them on the keyboard at once. The tabs get numbers 1, 2, 3, and each binding on a key gets the same superscript number, so you can tell which mode it belongs to.',before:()=>{const s=TSTEPS[tourI],n=tDemoOn();s.x=s.xb+(n?' <i>'+n+'</i>':'')}},
@@ -1669,11 +1672,11 @@ function tShow(i){tourI=i;const s=TSTEPS[i];rDrawer(false);if(!s.demo)tDemoOff()
  const el=s.sel&&document.querySelector([].concat(s.sel)[0]);if(el&&!el.closest('#drawer,#dbtn'))el.scrollIntoView({block:'center',behavior:'instant'});
  tPlace();setTimeout(()=>{if(tourI==i)tPlace()},s.delay||80)}
 function tKey(e){if(tourI<0)return;if(e.key=='Escape'){e.preventDefault();e.stopPropagation();endTour()}else if(e.key=='ArrowRight'||e.key=='Enter'){e.preventDefault();e.stopPropagation();const s=TSTEPS[tourI];s.last?endTour():tShow(tourI+1)}else if(e.key=='ArrowLeft'){e.preventDefault();e.stopPropagation();if(tourI>0)tShow(tourI-1)}}
-let TOURKB=false;function startTour(steps,onEnd){if(tourI>=0)return;TSTEPS=Array.isArray(steps)?steps:TMAIN;TEND=typeof onEnd=='function'?onEnd:null;TOURKB=KBH;if(KBH)kbSet(false,true);closeAllPops();drawer(false);document.querySelector('#dtabs span[data-d="ctl"]').click();
+let TOURKB=false;function startTour(steps,onEnd,onAfter){if(tourI>=0)return;TSTEPS=Array.isArray(steps)?steps:TMAIN;TEND=typeof onEnd=='function'?onEnd:null;TAFT=typeof onAfter=='function'?onAfter:null;TOURKB=KBH;if(KBH)kbSet(false,true);closeAllPops();drawer(false);document.querySelector('#dtabs span[data-d="ctl"]').click();
  tBlock=document.createElement('div');tBlock.id='tourblock';tBlock.className='tourx';tHl=document.createElement('div');tHl.id='tourhl';tCard=document.createElement('div');tCard.className='tourcard tourx';
  document.body.append(tBlock,tHl,tCard);window.addEventListener('resize',tPlace);window.addEventListener('scroll',tPlace,true);window.addEventListener('keydown',tKey,true);tShow(0)}
 function endTour(){tourI=-1;tDemoOff();{const f=TEND;TEND=null;if(f)f()}if(TOURKB){TOURKB=false;kbSet(true,true)}[tBlock,tHl,tCard].forEach(e=>e&&e.remove());window.removeEventListener('resize',tPlace);window.removeEventListener('scroll',tPlace,true);window.removeEventListener('keydown',tKey,true);
- localStorage.setItem('kmtour','done');drawer(false);rDrawer(false);document.querySelector('#dtabs span[data-d="ctl"]').click();window.scrollTo(0,0)}
+ localStorage.setItem('kmtour','done');drawer(false);rDrawer(false);document.querySelector('#dtabs span[data-d="ctl"]').click();window.scrollTo(0,0);{const f=TAFT;TAFT=null;if(f)f()}}
 $('tourbtn').onclick=()=>startTour();
 function askTour(){if(tourI>=0||$('tourask'))return;const pref=localStorage.getItem('kmtourpref');
  if(pref=='no')return;if(pref=='yes'){startTour();return}
@@ -1701,7 +1704,7 @@ const sklogo=$('sklogo');sklogo.innerHTML=skMake(true);skAttach(sklogo.firstChil
 const spon=$('spon');spon.checked=localStorage.getItem('kmsplash')!='off';spon.onchange=()=>{if(spon.checked)localStorage.removeItem('kmsplash');else localStorage.setItem('kmsplash','off')};$('sppv').onclick=()=>skShow(true);
 if(localStorage.getItem('kmsplash')!='off')skShow();
 let MLED=(()=>{try{const o=JSON.parse(localStorage.getItem('kmmodled')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#ff2a2a',g:o.g!==false,f:o.f!==false}}catch(e){}return{c:'#ff2a2a',g:true,f:true}})();
-const SK_VER='0.60.2';$('skver').textContent='v'+SK_VER;
+const SK_VER='0.60.5';$('skver').textContent='v'+SK_VER;
 function mledSave(){localStorage.setItem('kmmodled',JSON.stringify(MLED))}
 
 let NB=(()=>{try{const o=JSON.parse(localStorage.getItem('kmnotebg')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#000000',a:typeof o.a=='number'&&isFinite(o.a)?Math.max(0,Math.min(1,Math.round(o.a*100)/100)):0}}catch(e){}return{c:'#000000',a:0}})();
@@ -1947,7 +1950,7 @@ const HSTEPS=[
 {t:'5. Press Open',sel:['#stopen'],before:()=>{drawer(false);stDemoShow()},delay:200,x:'<b>Open</b> loads the ticked games and shows the first one on the keyboard. Each game becomes a pill on the Games tab. Opening games replaces the ones you had, but your edits to a game come back whenever you open that game again.'},
 {t:'Next time',sel:['#stlast'],before:()=>{drawer(false);stDemoShow()},delay:200,x:'The next time you start Super Keymap, press <b>Use last session</b> to carry on with the games you had, without choosing files again. <b>Skip for now</b> leaves the keyboard empty, with an <b>Open games</b> button above it.'},
 {t:'You are ready',last:true,before:()=>{stHide();drawer(false)},x:'That is all. <b>How to load games</b> on the Games tab, and the <b>i</b> help button there, repeat these steps any time.'}];
-function startHow(){stHide();startTour(HSTEPS,()=>{stHide();drawer(false)})}
+function startHow(){stHide();const on=document.querySelector('#dtabs span.on'),was={tab:on&&on.dataset.d,open:document.body.classList.contains('open')};startTour(HSTEPS,()=>{stHide();drawer(false)},()=>{const t=was.tab&&document.querySelector('#dtabs span[data-d="'+was.tab+'"]');if(t)t.click();if(was.open)drawer(true)})}
 $('howb').onclick=()=>startHow();$('ghow').onclick=()=>startHow();
 setTimeout(()=>skAfter(()=>stOpen(askTour)),700);
 

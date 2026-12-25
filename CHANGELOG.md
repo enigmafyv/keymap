@@ -11,6 +11,21 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.60.5] - 2026-12-25
+
+### Fixed
+- **Combine modes, + Tab and Reorder are readable on any background.** In light mode these three controls had no background of their own, so their dark text was hard to read over a dark background image. Each now sits on a solid-looking chip (a near-white one with dark text in light mode, a near-black one with light text in dark mode), so the text stays readable over any picture.
+
+## [0.60.4] - 2026-12-25
+
+### Fixed
+- **How to load games now leaves the drawer where it was.** When the walkthrough ended (by finishing or skipping), the drawer jumped to the Controls tab. It now goes back to the tab you were on (such as Games) and reopens if it was open when you started. The main Tutorial behaves as before.
+
+## [0.60.3] - 2026-12-25
+
+### Changed
+- **The page light/dark theme button now hides behind the mouse drawer** when it slides out, instead of floating on top of it. It comes back when the drawer closes.
+
 ## [0.60.2] - 2026-12-25
 
 ### Added
