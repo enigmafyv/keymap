@@ -15,9 +15,15 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
-- **Modifier LEDs has quick color buttons.** A new Quick colors row sets the LED color in one click: red (the default), orange, yellow, green, cyan, blue, purple, pink and white. The button for the current color is outlined, the swatch still opens the full color picker, and the section's title shows the color name. The old Red reset button is replaced by the red quick color. (v0.63.2)
-- **Each Controls section title now shows its main setting.** Because the sections start closed, the title tells you the setting without opening it, in the same font as the title, for example "Old monitor (CRT) · Enabled", "Intro splash · Disabled", "Modifier LEDs · Red, glow", "Themes · Christmas", "Keyboard LED · Rainbow Wave, speed 1x", and for Keyboard size "key width 114%, key height 120%, key gap 4, main to arrows 7, arrows to 10-keys 7". Background image shows its name (or None), Notes background its color and opacity, Hex pattern its state and size, and Legend categories how many there are. The titles update as you change a setting or switch games, and the filter box searches them. Themes now says Disabled, not off, when themes are turned off. (v0.63.1)
-- Fixed: the new section arrows and hint in v0.63.0 shared names with the Legend categories reorder feature, which could hide that section's up and down arrow buttons and its hint. Both features now work side by side. (v0.63.1)
+## [0.64.0] - 2026-12-25
+
+### Added
+- **The Keyboard LED patterns can use one color or several colors you choose, not just a rainbow.** A new Colors choice in the Keyboard LED section sets what the four animated patterns use: **Rainbow** (the default, so existing setups look the same), **One color** (pick it with a swatch), or **Several colors** (set how many, from 2 to 12, and pick each one with its own swatch). With several colors, Wave, Center Ripple and Diagonal Cascade blend from one color to the next, and Breathing uses the next color on every breath. With one color, the patterns pulse that color's brightness, and Breathing fades it in and out. The Darkest and Brightest handles still control the fade, and 20% is fully dark. The section title shows the choice, for example "Wave, 3 colors, speed 1x". The colors are saved with Export Settings. The patterns are now named Wave and Breathing.
+- **Each Controls section title shows its main setting**, in the same font as the title, for example "Old monitor (CRT) · Enabled", "Intro splash · Disabled", "Modifier LEDs · Red, glow", "Themes · Christmas", and for Keyboard size "key width 114%, key height 120%, key gap 4, main to arrows 7, arrows to 10-keys 7". The titles update as you change a setting or switch games, and the filter box searches them.
+- **Modifier LEDs has quick color buttons** for red (the default), orange, yellow, green, cyan, blue, purple, pink and white. The swatch still opens the full color picker.
+
+### Fixed
+- The section arrows and hint added in 0.63.0 shared names with the Legend categories reorder feature, which could hide that section's up and down arrow buttons and its hint. Both features now work side by side.
 
 ## [0.63.0] - 2026-12-25
 
