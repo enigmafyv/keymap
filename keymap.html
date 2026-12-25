@@ -1634,7 +1634,7 @@ $('gcall').onclick=()=>setAllGroups(true);$('gxall').onclick=()=>setAllGroups(fa
 
 let TEND=null,TAFT=null,TSTEPS=[
 {t:'Welcome to Super Keymap',x:'This short tour shows each part of the app and dims everything else so you can see what is being described. Use <b>Next</b> and <b>Back</b>, or the arrow keys. Press <b>Esc</b> or <b>Skip</b> to leave. You can run it again from the <b>&#9654; Tutorial</b> button on the drawer\'s Controls tab.'},
-{t:'Search',sel:['#q','#bar button','#bar .info'],x:'Type a key name or an action, such as <b>fire</b> or <b>map</b>. The tabs show how many keys match. <b>Clear</b> empties the box, and the <b>i</b> icon opens help.'},
+{t:'Search',sel:['#q','#bar button','#bar .info'],x:'Type a key name or an action, such as <b>fire</b> or <b>map</b>. The tabs show how many keys match. <b>Clear</b> empties the box, and so does <b>right-clicking</b> it. The <b>i</b> icon opens help.'},
 {t:'Combine modes',sel:['#tabs','#combl'],demo:true,xb:'When a game has two or more modes, <b>Combine modes</b> shows all of them on the keyboard at once. The tabs get numbers 1, 2, 3, and each binding on a key gets the same superscript number, so you can tell which mode it belongs to.',x:'When a game has two or more modes, <b>Combine modes</b> shows all of them on the keyboard at once. The tabs get numbers 1, 2, 3, and each binding on a key gets the same superscript number, so you can tell which mode it belongs to.',before:()=>{const s=TSTEPS[tourI],n=tDemoOn();s.x=s.xb+(n?' <i>'+n+'</i>':'')}},
 
 {t:'Modifier LEDs',sel:['#modleds'],x:'On a phone or tablet with no Ctrl, Shift or Alt key, tap these buttons to turn each modifier on or off. They act like holding the key: the keyboard and mouse views show that layer. On small screens the same buttons also float along the bottom. Change their color in Controls.'},
@@ -1721,7 +1721,7 @@ const sklogo=$('sklogo');sklogo.innerHTML=skMake(true);skAttach(sklogo.firstChil
 const spon=$('spon');spon.checked=localStorage.getItem('kmsplash')!='off';spon.onchange=()=>{if(spon.checked)localStorage.removeItem('kmsplash');else localStorage.setItem('kmsplash','off')};$('sppv').onclick=()=>skShow(true);
 if(localStorage.getItem('kmsplash')!='off')skShow();
 let MLED=(()=>{try{const o=JSON.parse(localStorage.getItem('kmmodled')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#ff2a2a',g:o.g!==false,f:o.f!==false}}catch(e){}return{c:'#ff2a2a',g:true,f:true}})();
-const SK_VER='0.62.1';$('skver').textContent='v'+SK_VER;
+const SK_VER='0.62.2';$('skver').textContent='v'+SK_VER;
 function mledSave(){localStorage.setItem('kmmodled',JSON.stringify(MLED))}
 
 let NB=(()=>{try{const o=JSON.parse(localStorage.getItem('kmnotebg')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#000000',a:typeof o.a=='number'&&isFinite(o.a)?Math.max(0,Math.min(1,Math.round(o.a*100)/100)):0}}catch(e){}return{c:'#000000',a:0}})();
