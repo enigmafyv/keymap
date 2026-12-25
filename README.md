@@ -4,7 +4,7 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 
 > **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
 
-> Version 0.65.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.66.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -72,7 +72,7 @@ The Bindings tab lists every key with a column for each modifier layer. Each key
 > *The Bindings tab with layer buttons, the Group by menu, Collapse all and Expand all, and a grouped table of keys.*
 
 ### Mouse bindings and mouse drawer
-Choose a preset (Standard, Logitech G604, Logitech G502 HERO, Razer Naga V2 Pro) or build a custom mouse with up to 40 extra buttons. The mouse drawer on the right shows the mouse from above and from the thumb side. Every button gets a numbered dot and a callout where you can edit its binding and pick its category, so mouse buttons are colored and searched just like keys: searching, or Shift+clicking a legend block, outlines the matching mouse buttons and fades the rest. Drag a dot between the two drawings to put a button where it really is. Both drawers have a padlock button: lock a drawer open and clicking keys on the keyboard no longer closes it.
+Choose a preset (Standard, Logitech G604, Logitech G502 HERO, Razer Naga V2 Pro) or build a custom mouse with up to 40 extra buttons. The mouse drawer on the right shows the mouse from above and from the thumb side. Every button gets a numbered dot and a callout where you can edit its binding and pick its category, so mouse buttons are colored and searched just like keys: searching, or Shift+clicking a legend block, outlines the matching mouse buttons and fades the rest. Drag a dot between the two drawings to put a button where it really is. Both drawers have a padlock button: lock a drawer open and clicking keys on the keyboard no longer closes it. Each drawer can also float as a window you drag, resize and make see-through while you work on the keys behind it, and the left drawer can be docked on the right instead.
 
 ![Mouse drawer](docs/screenshots/05-mouse-drawer.png)
 > *The right-hand mouse drawer with the top view and thumb side drawings, numbered dots, leader lines and editable callouts.*

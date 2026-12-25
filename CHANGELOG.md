@@ -15,6 +15,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+## [0.66.0] - 2026-12-25
+
+### Added
+- **The drawers can float, and the left drawer can dock on the right.** A new position button in each drawer's header (next to the padlock) cycles the left drawer through **docked on the left** (as before), **floating** and **docked on the right**, and the mouse drawer through **docked on the right** and **floating**. A floating drawer is a window: drag its blue title bar to move it (the mouse drawer's header is its handle), drag its bottom-right corner to resize it, and use **See-through** to fade it while the pointer is away, so you can work on the keys behind it; it turns solid again when you point at it or use it. A floating drawer stays open while you click the keyboard, and closes with its ✕ or the ☰ / mouse button. Docked on the right, the left drawer sits next to the mouse drawer, with its tab and the mouse button stacked on the right edge, and its resize handle moves to its left edge. The position, size and see-through level are remembered and saved with Export Settings. On screens narrower than about 760 pixels the drawers stay docked. The manual, the tutorial (a new Move the drawer step) and the README describe it.
+
 ## [0.65.0] - 2026-12-25
 
 ### Added
