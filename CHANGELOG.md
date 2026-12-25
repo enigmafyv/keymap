@@ -15,8 +15,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
-- **The README now carries the pinned note, and the virus-scanning advice has its own section.** The note about how the app was made and how to check it sits right after the app description at the top of the README, and a new section at the very bottom, Scanning the file for viruses and malware, lists the free scanning services (VirusTotal, MetaDefender Cloud and Hybrid Analysis) with the caveat that a clean result is not a guarantee. The pinned note links to that section. The changelog's pinned note is unchanged. (v0.64.2)
-- **The Bindings tab's modifier buttons are now titled "Key combos" and labeled the way you read them.** The buttons read All combos, Key alone, Shift+key, Ctrl+key, Ctrl+Shift+key, Alt+key and More combos (Shift+Alt+key, Ctrl+Alt+key and Ctrl+Shift+Alt+key), and the table's column headings use the same wording. The manual, the help text and the tour describe them. (v0.64.1)
+## [0.65.0] - 2026-12-25
+
+### Added
+- **Mouse buttons have categories, and the search and the legend highlight them.** Every mouse button can now have a category, and a different one for each key combo, just like a key. In the Bindings tab, each mouse row has a category dropdown under it for every column, and in the mouse drawer each callout has a dropdown for the layer being shown. The button's number, dot, line and callout edge take the category's color. Typing a binding into a button with no category gives it Misc, and the legend lists a category used only by the mouse. When you search (words, `cat:` searches or a quoted button such as `"rmb`) or Shift+click a block in the legend, the matching mouse buttons are outlined in red and the others fade, the same way the keys are highlighted, and the matches are counted on the tab. The Bindings tab's search, filter and `cat:` searches match mouse bindings and categories too. Categories are saved with each game, included in Export Game and Export Settings, and follow category renames. The blank game template now shows the category field for mouse buttons.
+- **The Bindings tab's modifier buttons are titled "Key combos" and labeled the way you read them:** All combos, Key alone, Shift+key, Ctrl+key, Ctrl+Shift+key, Alt+key and More combos, with matching column headings.
+
+### Changed
+- The README now carries the pinned note about how the app was made, right after the app description, and the virus-scanning advice has its own section at the bottom.
 
 ## [0.64.0] - 2026-12-25
 
