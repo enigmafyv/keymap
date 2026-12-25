@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **The Bindings tab's modifier buttons are now titled "Key combos" and labeled the way you read them.** The buttons read All combos, Key alone, Shift+key, Ctrl+key, Ctrl+Shift+key, Alt+key and More combos (Shift+Alt+key, Ctrl+Alt+key and Ctrl+Shift+Alt+key), and the table's column headings use the same wording. The manual, the help text and the tour describe them. (v0.64.1)
+
 ## [0.64.0] - 2026-12-25
 
 ### Added
