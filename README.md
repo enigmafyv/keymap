@@ -2,7 +2,9 @@
 
 Super Keymap is a single-file web app for building and viewing keyboard and mouse control maps for games. Open `keymap.html` in any modern browser: there is nothing to install, no account and no network access. Everything you enter stays in your browser, and you can back it up or share it as a JSON file.
 
-> Version 0.64.1. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
+
+> Version 0.64.2. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -164,3 +166,13 @@ The in-app Manual, the tutorial, the mouse diagrams, this README and the changel
 ## License
 
 No license has been chosen yet.
+
+## Scanning the file for viruses and malware
+
+To scan `keymap.html` (or `bindings.zip`) for viruses and malware, you can upload it to a free service such as:
+
+- [VirusTotal](https://www.virustotal.com/gui/home/upload) checks a file against dozens of antivirus engines. Files you upload are shared with its security community.
+- [MetaDefender Cloud](https://metadefender.com/) scans a file with 20 or more antivirus engines.
+- [Hybrid Analysis](https://hybrid-analysis.com/) runs a file in a sandbox and reports what it does. It is free, with upload limits.
+
+A clean result is good evidence, not a guarantee: scanners look for known malware and suspicious behavior, and cannot judge whether code does only what it says. For that reason, the pinned note near the top of this page also suggests asking someone you trust to read the code.

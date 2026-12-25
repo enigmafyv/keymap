@@ -1837,7 +1837,7 @@ const sklogo=$('sklogo');sklogo.innerHTML=skMake(true);skAttach(sklogo.firstChil
 const spon=$('spon');spon.checked=localStorage.getItem('kmsplash')!='off';spon.onchange=()=>{if(spon.checked)localStorage.removeItem('kmsplash');else localStorage.setItem('kmsplash','off')};$('sppv').onclick=()=>skShow(true);
 if(localStorage.getItem('kmsplash')!='off')skShow();
 let MLED=(()=>{try{const o=JSON.parse(localStorage.getItem('kmmodled')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#ff2a2a',g:o.g!==false,f:o.f!==false}}catch(e){}return{c:'#ff2a2a',g:true,f:true}})();
-const SK_VER='0.64.1';$('skver').textContent='v'+SK_VER;
+const SK_VER='0.64.2';$('skver').textContent='v'+SK_VER;
 function mledSave(){localStorage.setItem('kmmodled',JSON.stringify(MLED))}
 
 let NB=(()=>{try{const o=JSON.parse(localStorage.getItem('kmnotebg')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#000000',a:typeof o.a=='number'&&isFinite(o.a)?Math.max(0,Math.min(1,Math.round(o.a*100)/100)):0}}catch(e){}return{c:'#000000',a:0}})();
