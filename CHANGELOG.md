@@ -3,6 +3,17 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.59.1] - 2026-12-25
+
+### Changed
+- **Tutorial: Combine modes step now switches to a multi-mode game when it can.** If the game you are viewing has only one mode and another loaded game has several, the tour switches to the one with the most modes for that step (for example X4: Foundations), ticks Combine modes, explains this on the card, and switches back to your game when you leave the step, press Skip or press Esc. Only when no loaded game has several modes (or none is loaded) does it fall back to the temporary Example mode from 0.59.0. Nothing is saved either way, and your last-used game stays your last session. Manual updated.
+
+## [0.59.0] - 2026-12-25
+
+### Changed
+- **The Tutorial's Combine modes step now works with any game.** Combine modes only exists for games with two or more modes, so with a one-mode game (or no game loaded) the step used to point at nothing. Now the tour adds a temporary **Example mode** to the current game (or two small example modes when there is nothing to show), ticks Combine modes so the numbered bindings are visible, and removes it all when you leave the step, skip, press Esc or finish. It is kept in memory only: nothing is saved, so your game, your edits and your last session are untouched.
+- **Open games starts on the game with the most modes.** After you open several games, the one with the most modes (such as X4: Foundations, with three) is shown first instead of the first in the list. Pills stay in A to Z order. Manual updated.
+
 ## [0.58.3] - 2026-12-25
 
 ### Changed

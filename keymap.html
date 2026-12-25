@@ -390,7 +390,7 @@ body.prt-bw [data-pc="8"]{--pb:#fff}
 <li>When you search, each tab shows how many keys match (see section 2).</li></ul>
 <h3 id="m5"><span>5. Games</span><a class="topl" data-go="top">Top</a></h3><ul><li><b>Games tab:</b> each pill loads a game's bindings and tabs. The drawer closes after you choose. Each game keeps its own edits, and its own <b>keyboard size</b> (Controls tab, section 12). To rename a game, hover over its pill and click the blue &#9998; badge, then type the new name.</li>
 <li><b>Where games come from:</b> the app holds no games of its own. Games are binding files (JSON), and the project publishes a set of them as <b>bindings.zip</b> with every release (the same files sit in the <code>bindings</code> folder of the repository: X4: Foundations, Star Wars: X-Wing Alliance and Squadrons, Elite Dangerous, Star Citizen, EVE Online, Everspace 2, Kerbal Space Program, Starfield, Space Engineers and No Man's Sky). You can also make your own, see section 6.</li>
-<li><b>The start window:</b> every time the page opens, a window asks you to open your games. <b>Choose file(s)&hellip;</b> takes one game file, several, or <b>bindings.zip</b>; <b>Choose folder&hellip;</b> reads every game file in a folder (including its subfolders); you can also drag files, a folder or the zip onto the window. A single game file opens at once. With several games, a list appears with every game ticked, and <b>Select all / none</b> flips every box; press <b>Open</b> to load the ticked ones. Settings files and files with no bindings are skipped, and the window tells you which. Game files are read inside your browser, and nothing is uploaded.</li>
+<li><b>The start window:</b> every time the page opens, a window asks you to open your games. <b>Choose file(s)&hellip;</b> takes one game file, several, or <b>bindings.zip</b>; <b>Choose folder&hellip;</b> reads every game file in a folder (including its subfolders); you can also drag files, a folder or the zip onto the window. A single game file opens at once, and when you open several games the one with the most modes is shown first. With several games, a list appears with every game ticked, and <b>Select all / none</b> flips every box; press <b>Open</b> to load the ticked ones. Settings files and files with no bindings are skipped, and the window tells you which. Game files are read inside your browser, and nothing is uploaded.</li>
 <li><b>Use last session</b> in that window carries on with the games you had open last time, without choosing files again (the games are kept in your browser). <b>Skip for now</b> leaves the keyboard empty, with an <b>Open games</b> button beside the title, and your last session stays available. Opening games replaces the games you have loaded, but your edits to a game are kept, and they come back when you open that game again (a game is matched by its id, which is stored in its file). <b>Open games&hellip;</b> on the Games tab opens the same window at any time.</li>
 <li><b>How to load games:</b> the button on the Games tab (also on the start window and the empty keyboard) runs a short walkthrough like the Tutorial. It shows where to download bindings.zip, what to press and how to tick games.</li>
 <li><b>Order of games:</b> drag a game pill to a new spot with the mouse. A floating copy follows your pointer, and a dashed placeholder shows exactly where the game will land, with the other games making room. Let go to drop it there, or press <b>Esc</b> to cancel. Or press <b>Reorder</b> and use the &lsaquo; and &rsaquo; buttons on each pill, which also works on touch screens. Press <b>Done</b> to finish. <b>Sort A&rarr;Z</b> and <b>Sort Z&rarr;A</b> put every game in alphabetical order, and numbers sort naturally (Game 2 before Game 10). Your order is remembered and included in Export Settings. Games you add later go to the end.</li>
@@ -487,6 +487,7 @@ body.prt-bw [data-pc="8"]{--pb:#fff}
 <h3 id="m14"><span>14. Tutorial</span><a class="topl" data-go="top">Top</a></h3><ul><li>When the page loads, it asks whether you want the tutorial. Choose <b>Yes, show me</b> or <b>No thanks</b>.</li>
 <li>Tick <b>Remember my selection</b> to stop being asked after No, or to start the tour automatically each time after Yes. Without it you are asked again next time.</li>
 <li>Replay the tour any time with <b>&#9654; Tutorial</b> on the Controls tab. A remembered choice does not affect it.</li>
+<li>The <b>Combine modes</b> step needs a game with two or more modes. If the current game has only one mode and another loaded game has several, the tour switches to the one with the most modes for that step, ticks Combine modes for you, and switches back to your game when you leave the step, press Skip or press Esc. If no loaded game has several modes, or no game is loaded, it adds a temporary <b>Example mode</b> (or two small example modes, when there is nothing to show) and removes it again. Nothing from it is saved.</li>
 <li>During the tour use <b>Next</b> and <b>Back</b>, or the arrow keys. <b>Esc</b> or <b>Skip</b> ends it. To change a remembered choice, clear this site's data in your browser.</li></ul>
 <h3 id="m15"><span>15. Editing this manual</span><a class="topl" data-go="top">Top</a></h3><ul><li>Press <b>&#9998; Edit</b> under the search bar to switch the manual to Markdown mode. Press <b>View</b> to switch back to the formatted view. Searching also returns you to the formatted view.</li>
 <li>Headings build the contents list: <code># Heading 1</code>, <code>## Heading 2</code> and <code>### Heading 3</code>. The list follows the order of the headings in the text.</li>
@@ -564,7 +565,7 @@ function defTab(pid,tid){const p=PROF.find(x=>x.id==pid);return p&&p.tabs.find(t
 const NONE={id:'none',name:'No game loaded',note:'Press Open games to load your bindings.',tabs:[{id:'none',name:'No game',note:'',map:{},mouse:{}}]};
 function loadProfile(id){if(!PROF.find(p=>p.id==id))id=PROF.length?PROF[0].id:'none';prof=id;document.body.classList.toggle('nogame',id=='none');tabs=norm(clone(id=='none'?NONE.tabs:(S.saved[id]||PROF.find(p=>p.id==id).tabs)));tabs.forEach(t=>{if(!t.mouse){const d=defTab(id,t.id);t.mouse=d&&d.mouse?clone(d.mouse):{}}});cur=tabs.find(t=>t.id==S.tab)?S.tab:tabs[0].id;if(HRESET)HRESET()}
 function meta(){if(prof!='none'){S.profile=prof;S.tab=cur}localStorage.setItem('x4v3',JSON.stringify(S))}
-var HK=null,HRESET=null;function persist(){if(prof!='none')S.saved[prof]=tabs;meta();if(HK)HK()}
+var HK=null,HRESET=null,TDEMO=null;function persist(){if(TDEMO)return;if(prof!='none')S.saved[prof]=tabs;meta();if(HK)HK()}
 var TOV=null;const T=()=>TOV||tabs.find(t=>t.id==cur),PF=()=>PROF.find(p=>p.id==prof)||NONE;
 const EMPTY={c:'Unbound',m:{}};
 const get=(t,id)=>t.map[id]||EMPTY;
@@ -1563,7 +1564,8 @@ $('gcall').onclick=()=>setAllGroups(true);$('gxall').onclick=()=>setAllGroups(fa
 let TEND=null,TSTEPS=[
 {t:'Welcome to Super Keymap',x:'This short tour shows each part of the app and dims everything else so you can see what is being described. Use <b>Next</b> and <b>Back</b>, or the arrow keys. Press <b>Esc</b> or <b>Skip</b> to leave. You can run it again from the <b>&#9654; Tutorial</b> button on the drawer\'s Controls tab.'},
 {t:'Search',sel:['#q','#bar button','#bar .info'],x:'Type a key name or an action, such as <b>fire</b> or <b>map</b>. The tabs show how many keys match. <b>Clear</b> empties the box, and the <b>i</b> icon opens help.'},
-{t:'Combine modes',sel:['#tabs','#combl'],x:'When a game has two or more modes, <b>Combine modes</b> shows all of them on the keyboard at once. The tabs get numbers 1, 2, 3, and each binding on a key gets the same superscript number, so you can tell which mode it belongs to.'},
+{t:'Combine modes',sel:['#tabs','#combl'],demo:true,xb:'When a game has two or more modes, <b>Combine modes</b> shows all of them on the keyboard at once. The tabs get numbers 1, 2, 3, and each binding on a key gets the same superscript number, so you can tell which mode it belongs to.',x:'When a game has two or more modes, <b>Combine modes</b> shows all of them on the keyboard at once. The tabs get numbers 1, 2, 3, and each binding on a key gets the same superscript number, so you can tell which mode it belongs to.',before:()=>{const s=TSTEPS[tourI],n=tDemoOn();s.x=s.xb+(n?' <i>'+n+'</i>':'')}},
+
 {t:'Modifier LEDs',sel:['#modleds'],x:'On a phone or tablet with no Ctrl, Shift or Alt key, tap these buttons to turn each modifier on or off. They act like holding the key: the keyboard and mouse views show that layer. On small screens the same buttons also float along the bottom. Change their color in Controls.'},
 {t:'Undo and Redo',sel:['#hundo','#hredo'],x:'Undo takes back your last keyboard or mouse change, such as a binding, a tab or a mouse button, and Redo brings it back. Ctrl+Z and Ctrl+Y work too when no text box is selected. The mouse view has its own pair of buttons.'},
 {t:'Hide the keyboard',sel:['#kbtog'],x:'This button hides the keyboard, legend and note so you can see your background, and shows them again. Your choice is remembered. The tour shows the keyboard while it runs.'},
@@ -1584,6 +1586,19 @@ let TEND=null,TSTEPS=[
 {t:'Mouse drawer',sel:['#rdrawer'],before:()=>{drawer(false);rDrawer(true)},delay:600,x:'Two drawings of your mouse, from above and the thumb side, with a numbered callout for every button you have defined. Choose a mouse or add buttons at the top, and <b>drag a dot</b> to move a button to where it really is, even from one drawing to the other. <b>Click a callout to edit its binding</b>, pick a modifier layer at the top (or hold Shift, Ctrl or Alt), and double-click a name to rename it. To add or remove buttons or change mouse, use the Bindings tab.'},
 {t:'You are ready',x:'That is the tour. Open the <b>Manual</b> tab any time for details, use <b>Export Settings</b> to back up everything you change, and replay this tour from <b>&#9654; Tutorial</b> on the Controls tab.',last:true}];
 const TMAIN=TSTEPS;
+const tEsc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),tNt=g=>(S.saved[g.id]||g.tabs).length;
+function tDemoOn(){if(TDEMO||tabs.length>1)return '';
+ const alt=PROF.filter(g=>g.id!=prof&&tNt(g)>1).reduce((a,g)=>!a||tNt(g)>tNt(a)?g:a,null);
+ if(alt){const o={game:true,prof,cur,gid:alt.id,from:PF().name,ocomb:(S.comb&&(alt.id in S.comb))?S.comb[alt.id]:undefined};TDEMO=o;S.comb=S.comb||{};S.comb[alt.id]=true;loadProfile(alt.id);renderPills();renderAll();
+  return 'This game has only one mode, so the tour switched to <b>'+tEsc(alt.name)+'</b>, which has '+tNt(alt)+' modes, and ticked Combine modes for you. It switches back to <b>'+tEsc(o.from)+'</b> when you leave this step, and nothing is saved.'}
+ const o={tabs,cur,prof,comb:(S.comb&&(prof in S.comb))?S.comb[prof]:undefined};
+ const t=norm(clone(tabs))[0],ok=k=>get(t,k).c!='Unbound';let bound=Object.keys(t.map).filter(ok),smp=bound.length<4;
+ if(smp){t.map={};t.name='Example flight';[['W','Forward'],['A','Left'],['S','Back'],['D','Right'],['Space','Up'],['E','Use'],['F','Fire']].forEach(([k,x])=>{if(LAY.some(y=>y.id==k))t.map[k]={c:CATS[0]||'Misc',m:{'':'Example: '+x}}});bound=Object.keys(t.map)}
+ const t2={id:'tdemo',name:smp?'Example walking':'Example mode',note:'',map:{},mouse:{}};bound.slice(0,14).forEach((k,i)=>{t2.map[k]={c:CATS[(i+3)%CATS.length]||'Misc',m:{'':'Example: other action'}}});
+ TDEMO=o;tabs=[t,t2];cur=t.id;S.comb=S.comb||{};S.comb[prof]=true;renderAll();return 'This game has only one mode, and no other loaded game has several, so the tour added a temporary <b>Example mode</b> and ticked Combine modes for you. It is removed when you leave this step, and nothing is saved.'}
+function tDemoOff(){if(!TDEMO)return;const o=TDEMO;TDEMO=null;
+ if(o.game){if(o.ocomb===undefined)delete S.comb[o.gid];else S.comb[o.gid]=o.ocomb;loadProfile(o.prof);if(tabs.some(t=>t.id==o.cur))cur=o.cur;renderPills();renderAll();return}
+ tabs=o.tabs;cur=o.cur;if(o.comb===undefined)delete S.comb[o.prof];else S.comb[o.prof]=o.comb;renderAll()}
 let tourI=-1,tBlock=null,tHl=null,tCard=null;
 function tRect(sel){const els=[].concat(sel).map(s=>document.querySelector(s)).filter(Boolean);if(!els.length)return null;let L=1e9,T=1e9,R=-1e9,B=-1e9;els.forEach(e=>{const r=e.getBoundingClientRect();L=Math.min(L,r.left);T=Math.min(T,r.top);R=Math.max(R,r.right);B=Math.max(B,r.bottom)});return{l:L,t:T,r:R,b:B}}
 function tPlace(){if(tourI<0)return;const s=TSTEPS[tourI],vw=innerWidth,vh=innerHeight,cw=tCard.offsetWidth,ch=tCard.offsetHeight;let r=s.sel?tRect(s.sel):null;
@@ -1596,7 +1611,7 @@ function tPlace(){if(tourI<0)return;const s=TSTEPS[tourI],vw=innerWidth,vh=inner
  else if(r.l-g-cw>=10){x=r.l-g-cw-p;y=cl(r.t,10,vh-ch-10)}
  else{x=(vw-cw)/2;y=vh-ch-20}
  tCard.style.left=x+'px';tCard.style.top=y+'px'}
-function tShow(i){tourI=i;const s=TSTEPS[i];rDrawer(false);if(s.before)s.before();
+function tShow(i){tourI=i;const s=TSTEPS[i];rDrawer(false);if(!s.demo)tDemoOff();if(s.before)s.before();
  tCard.innerHTML='<div class="tc">Step '+(i+1)+' of '+TSTEPS.length+'</div><h4></h4><div class="tx"></div><div class="tb"><button class="skip" id="tskip">Skip</button><span class="sp"></span><button id="tback">Back</button><button class="pri" id="tnext"></button></div>';
  tCard.querySelector('h4').textContent=s.t;tCard.querySelector('.tx').innerHTML=s.x;$('tback').disabled=i==0;$('tnext').textContent=s.last?'Finish':'Next';
  $('tskip').onclick=endTour;$('tback').onclick=()=>tShow(i-1);$('tnext').onclick=()=>s.last?endTour():tShow(i+1);
@@ -1606,7 +1621,7 @@ function tKey(e){if(tourI<0)return;if(e.key=='Escape'){e.preventDefault();e.stop
 let TOURKB=false;function startTour(steps,onEnd){if(tourI>=0)return;TSTEPS=Array.isArray(steps)?steps:TMAIN;TEND=typeof onEnd=='function'?onEnd:null;TOURKB=KBH;if(KBH)kbSet(false,true);closeAllPops();drawer(false);document.querySelector('#dtabs span[data-d="ctl"]').click();
  tBlock=document.createElement('div');tBlock.id='tourblock';tBlock.className='tourx';tHl=document.createElement('div');tHl.id='tourhl';tCard=document.createElement('div');tCard.className='tourcard tourx';
  document.body.append(tBlock,tHl,tCard);window.addEventListener('resize',tPlace);window.addEventListener('scroll',tPlace,true);window.addEventListener('keydown',tKey,true);tShow(0)}
-function endTour(){tourI=-1;{const f=TEND;TEND=null;if(f)f()}if(TOURKB){TOURKB=false;kbSet(true,true)}[tBlock,tHl,tCard].forEach(e=>e&&e.remove());window.removeEventListener('resize',tPlace);window.removeEventListener('scroll',tPlace,true);window.removeEventListener('keydown',tKey,true);
+function endTour(){tourI=-1;tDemoOff();{const f=TEND;TEND=null;if(f)f()}if(TOURKB){TOURKB=false;kbSet(true,true)}[tBlock,tHl,tCard].forEach(e=>e&&e.remove());window.removeEventListener('resize',tPlace);window.removeEventListener('scroll',tPlace,true);window.removeEventListener('keydown',tKey,true);
  localStorage.setItem('kmtour','done');drawer(false);rDrawer(false);document.querySelector('#dtabs span[data-d="ctl"]').click();window.scrollTo(0,0)}
 $('tourbtn').onclick=()=>startTour();
 function askTour(){if(tourI>=0||$('tourask'))return;const pref=localStorage.getItem('kmtourpref');
@@ -1635,7 +1650,7 @@ const sklogo=$('sklogo');sklogo.innerHTML=skMake(true);skAttach(sklogo.firstChil
 const spon=$('spon');spon.checked=localStorage.getItem('kmsplash')!='off';spon.onchange=()=>{if(spon.checked)localStorage.removeItem('kmsplash');else localStorage.setItem('kmsplash','off')};$('sppv').onclick=()=>skShow(true);
 if(localStorage.getItem('kmsplash')!='off')skShow();
 let MLED=(()=>{try{const o=JSON.parse(localStorage.getItem('kmmodled')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#ff2a2a',g:o.g!==false,f:o.f!==false}}catch(e){}return{c:'#ff2a2a',g:true,f:true}})();
-const SK_VER='0.58.3';$('skver').textContent='v'+SK_VER;
+const SK_VER='0.59.1';$('skver').textContent='v'+SK_VER;
 function mledSave(){localStorage.setItem('kmmodled',JSON.stringify(MLED))}
 
 let NB=(()=>{try{const o=JSON.parse(localStorage.getItem('kmnotebg')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#000000',a:typeof o.a=='number'&&isFinite(o.a)?Math.max(0,Math.min(1,Math.round(o.a*100)/100)):0}}catch(e){}return{c:'#000000',a:0}})();
@@ -1849,7 +1864,7 @@ function stShow(res){stRes=res;$('stfound').innerHTML='';$('stmsg').textContent=
  $('stlist').style.display='block';res.games.forEach((g,i)=>{const l=document.createElement('label');l.className='grow';const c=document.createElement('input');c.type='checkbox';c.className='gchk';c.value=i;c.checked=true;c.onchange=stCount;const s=document.createElement('small');const nt=g.tabs.length;s.textContent='('+stPl(nt,'tab')+')';l.append(c,document.createTextNode(g.name+' '),s);$('stfound').appendChild(l)});stCount()}
 function stCommit(res,idx){const notes=[],ex={cats:res.cats,legendColors:res.lc,mouseRows:res.mr};CUSTOM.length=0;PROF.length=0;GORD=[];let first=null;
  idx.forEach(i=>{const g=res.games[i],r=addGameTabs(g.name,g.tabs,ex,notes,{id:g.id,note:g.note});if(r&&!first)first=r});
- LAST=[];saveCustom();saveOrd();S.tab=null;loadProfile(first?first.id:'none');meta();renderPills();renderAll();stClose();if(notes.length)alert(notes.join('\n'))}
+ LAST=[];saveCustom();saveOrd();if(PROF.length)first=PROF.reduce((a,g)=>g.tabs.length>a.tabs.length?g:a,PROF[0]);S.tab=null;loadProfile(first?first.id:'none');meta();renderPills();renderAll();stClose();if(notes.length)alert(notes.join('\n'))}
 function stOpen(after,demo){stAfter=after||null;stDemo=!!demo;stRes=null;$('stmsg').textContent='';$('stlist').style.display='none';$('stfound').innerHTML='';$('stopen').disabled=true;$('stopen').textContent='Open';
  const lb=$('stlast'),n=LAST.length;lb.style.display=((n&&!PROF.length)||demo)?'block':'none';lb.textContent='Use last session ('+stPl(demo&&!n?3:n,'game')+')';lb.title=LAST.map(g=>g.name).join(', ');
  $('sttext').textContent=PROF.length?'Opening games replaces the games loaded now. Your edits to a game are kept and come back when you open that game again.':'Super Keymap does not come with games. Open a binding file (.json), a folder of them, or bindings.zip.'+(n?' Or carry on with the games you had last time.':'');
