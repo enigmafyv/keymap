@@ -3,6 +3,12 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [0.56.0] - 2026-12-24
+
+### Added
+- **Search by category.** The search box above the keyboard now also matches category names (on any layer of the key, and in every mode when modes are combined), so typing `throttle` highlights every key with a Throttle binding as well as keys whose text contains the word. Start with `cat:` (for example `cat:throttle`) to match category names only. The Bindings tab filter and the tab match counts use the same matching.
+- **Shift+click a legend block** to highlight every key in that category with the same highlight as a search. Shift+click more blocks to add them, Shift+click one again to remove it, and press **Clear** to remove them all. Legend highlights and a search add together. A plain click still opens the color picker and a double-click still renames. Manual and README updated.
+
 ## [0.55.1] - 2026-12-24
 
 ### Fixed
