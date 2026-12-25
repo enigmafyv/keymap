@@ -15,6 +15,17 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+## [0.62.0] - 2026-12-25
+
+### Added
+- **`update_keymap.sh --update-keymaps` (or `-k`) prepares your keymaps every time.** It moves the keymaps you exported from the app (`keymap-game-*.json`, or a combined `keymap-games*.zip`) from the project folder into `bindings/`, matching each to its existing file by game id (a new game gets a new file); tidies every file so they all have the same layout (it drops the export timestamp and the mouse rows that are not needed, and keeps mouse rows only for games that use buttons outside the standard mouse); and validates every file in `bindings/`. The checks cover valid JSON, the file format, game name and id (each must be unique), tab ids and names, key ids that exist on the keyboard, modifier combinations, text bindings, categories that are not defined, and games with no bindings at all. Errors (red) stop the script before anything is committed; warnings (such as an unknown key id) are listed and do not. The exported originals are moved to `Archive/`. It can run on its own, with no update zip present, or together with an update; either way it runs before `bindings.zip` is built, so the release always contains the tidied files.
+
+### Changed
+- `update_keymap.sh` now only treats `keymap-X.Y.Z.zip` files as updates, so an exported `keymap-games.zip` is never mistaken for one.
+- Update zips no longer contain the `bindings/` folder, so applying an update can never overwrite your own keymaps. Your `bindings/` folder in the project is the source for `bindings.zip`.
+
+Nothing is rolled up in this entry, because v0.61.0 was the last release.
+
 ## [0.61.0] - 2026-12-25
 
 ### Changed
