@@ -15,6 +15,9 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Each Controls section title now shows its main setting.** Because the sections start closed, the title tells you the setting without opening it, in the same font as the title, for example "Old monitor (CRT) · Enabled", "Intro splash · Disabled", "Modifier LEDs · Red, glow", "Themes · Christmas", "Keyboard LED · Rainbow Wave, speed 1x", and for Keyboard size "key width 114%, key height 120%, key gap 4, main to arrows 7, arrows to 10-keys 7". Background image shows its name (or None), Notes background its color and opacity, Hex pattern its state and size, and Legend categories how many there are. The titles update as you change a setting or switch games, and the filter box searches them. Themes now says Disabled, not off, when themes are turned off. (v0.63.1)
+- Fixed: the new section arrows and hint in v0.63.0 shared names with the Legend categories reorder feature, which could hide that section's up and down arrow buttons and its hint. Both features now work side by side. (v0.63.1)
+
 ## [0.63.0] - 2026-12-25
 
 ### Added
