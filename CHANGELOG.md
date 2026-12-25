@@ -11,6 +11,18 @@
 All notable changes to Super Keymap are documented here.
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project uses [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+<!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
+
+## [0.61.0] - 2026-12-25
+
+### Changed
+- **update_keymap.sh now asks before it commits, pushes and releases.** After it unpacks an update and builds the release zips, it shows the commit message it made from this changelog and waits while you test. Answer **y** to commit and push, **e** to edit the message first, or anything else to leave the update uncommitted (run `./update_keymap.sh --finish` later). The message lists every changelog bullet tagged with an update number for the versions since the last commit, so several tested updates in a row are all kept in the history, even if you only commit after the last one.
+- **Releases are now only for minor versions.** For a new X.Y.0 version the script also asks whether to publish the GitHub release, attaching `release/keymap.zip` and `release/bindings.zip` and using that version's section of this changelog as the release notes (it needs the GitHub CLI, `gh`). Patch updates (X.Y.Z) are committed and pushed without a release; `--release` offers one anyway.
+- New options: `--yes` (do not ask), `--no-git` (only unpack), `--finish` (only the commit, push and release questions) and `--release`. `--commit` still works and means `--yes`.
+- **Changelog layout:** updates between releases now collect under **Unreleased**, each bullet tagged with its update number, and are rolled up into one entry when the next minor version is released. Nothing is rolled up in this entry, because v0.60.5 was the last release.
+
 ## [0.60.5] - 2026-12-25
 
 ### Fixed
