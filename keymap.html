@@ -3,7 +3,7 @@
 body{font-family:Calibri,Arial,sans-serif;margin:12px;background:#fff}
 #bar{margin-bottom:8px;margin-left:44px}#q{font-size:20px;padding:6px 10px;width:380px;border:2px solid #333;border-radius:6px}
 #tabrow{display:flex;gap:8px;align-items:flex-start;margin:0 0 8px 44px;width:var(--kbw,1446px);box-sizing:border-box}
-#tabs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 0;min-width:0}#tabs .t{flex:1 1 130px;min-width:0;box-sizing:border-box}#addtab{flex:none}#combl,#treo{flex:none;align-self:center}
+#tabs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 0;min-width:0}#tabs .t{flex:1 1 130px;min-width:0;box-sizing:border-box}#addtab{flex:none}#combl,#treo,#tabrow>.info{flex:none;align-self:center}
 .t{user-select:none;position:relative;padding:8px 30px 8px 14px;border:2px solid #333;border-radius:8px;background:#ddd;cursor:pointer;font-weight:bold;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .t.on{background:#333;color:#fff}.t small{background:#ff0;color:#c00;border-radius:8px;padding:0 6px;margin-left:6px;display:none}
 .t i{position:absolute;right:8px;top:8px;font-style:normal;font-size:13px;opacity:.55}.t i:hover{opacity:1;color:#f33}
@@ -1806,7 +1806,7 @@ const HELPPOS=[['.sec[data-sec=led] .sh .chev','before','led'],['.sec[data-sec=b
  ['#prbw','after','print'],['#csq','after','ctlfilt'],['#cbreo','after','ctlsec'],
  ['#laytitle','in','combos'],['#gby','afterparent','gby'],
  ['#gscroll>h3','in','pickgame'],['#howb','after','howto'],['#openb','after','opengames'],['#greo','after','gorder'],['#gdata h3','in','gdata'],['#exp','after','exps'],['#imp','after','imps'],['#addb','after','addgame'],['#tplb','after','tpl'],['#expg','after','expg'],['#delb','after','gdel'],
- ['#q + button','after','search'],['#hredo','after','undo'],['#kbtog','after','hidekb'],['#treo','after','tabs'],['#combl','after','comb']];
+ ['#q + button','after','search'],['#hredo','after','undo'],['#kbtog','after','hidekb'],['#addtab','after','tabs'],['#combl','after','comb']];
 HELPPOS.forEach(([sel,mode,key])=>{const t=document.querySelector(sel);if(!t||!INFO[key])return;const ic=document.createElement('span'),nm=INFO[key][0].replace(/ help$/,'');ic.className='info mini';ic.dataset.info=key;ic.title='Help: '+nm;ic.setAttribute('role','button');ic.setAttribute('aria-label','Help: '+nm);ic.textContent='i';
  if(mode=='before')t.insertAdjacentElement('beforebegin',ic);else if(mode=='after'){t.insertAdjacentElement('afterend',ic);const sy=()=>{ic.style.display=getComputedStyle(t).display=='none'?'none':''};sy();new MutationObserver(sy).observe(t,{attributes:true,attributeFilter:['style','class','hidden']})}else if(mode=='afterparent')t.parentNode.insertAdjacentElement('afterend',ic);else t.appendChild(ic)});
 document.querySelectorAll('.info').forEach(ic=>{ic.onmouseenter=()=>{clearTimeout(iHide);clearTimeout(iHov);iHov=setTimeout(()=>showInfo(ic,false),IDELAY)};ic.onmouseleave=()=>{clearTimeout(iHov);schedIp()};ic.onclick=e=>{e.stopPropagation();clearTimeout(iHov);showInfo(ic,true)};['pointerdown','mousedown','dblclick'].forEach(ev=>ic.addEventListener(ev,e=>e.stopPropagation()))});
@@ -2039,7 +2039,7 @@ const sklogo=$('sklogo');sklogo.innerHTML=skMake(true);skAttach(sklogo.firstChil
 const spon=$('spon');spon.checked=localStorage.getItem('kmsplash')!='off';spon.onchange=()=>{if(spon.checked)localStorage.removeItem('kmsplash');else localStorage.setItem('kmsplash','off')};$('sppv').onclick=()=>skShow(true);
 if(localStorage.getItem('kmsplash')!='off')skShow();
 let MLED=(()=>{try{const o=JSON.parse(localStorage.getItem('kmmodled')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#ff2a2a',g:o.g!==false,f:o.f!==false}}catch(e){}return{c:'#ff2a2a',g:true,f:true}})();
-const SK_VER='0.72.2';$('skver').textContent='v'+SK_VER;
+const SK_VER='0.72.3';$('skver').textContent='v'+SK_VER;
 function mledSave(){localStorage.setItem('kmmodled',JSON.stringify(MLED))}
 
 const NBN=o=>{o=(o&&typeof o=='object'&&!Array.isArray(o))?o:{};return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#000000',a:typeof o.a=='number'&&isFinite(o.a)?Math.max(0,Math.min(1,Math.round(o.a*100)/100)):0}};

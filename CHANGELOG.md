@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **The Tabs help icon sits beside + Tab.** It used to be at the far right of the tab row, away from the button it describes. It now sits just to the right of **+ Tab**, at the left end of the row, and still opens the help for tabs. (v0.72.3)
+
 - **Help popovers no longer say where their button is.** Because each popover opens right beside the item it describes, wording about position is gone: the Combine modes popover no longer says "(beside + Tab, for games with two or more tabs)", and Undo and Redo, Hide keyboard, the Background image BG toggle, the Data section, Open games, the section Expand all and Collapse all buttons, the Keyboard LED colors and the lists of icons in the Keyboard, Bindings and Games popovers lost similar phrases such as "next to the search box", "left of Remove" and "at the top". The manual's Themes entry now correctly says the Styles category has eleven themes. (v0.72.2)
 
 - **Clicking a help icon locks its popover again.** A help popover opens unlocked, whether you hover over its **i** icon or click it. While it is open, click the icon again to lock it (the lock button turns amber), and click the icon once more to unlock it. The lock button in the title bar still does the same. (v0.72.1)
