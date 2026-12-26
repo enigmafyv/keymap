@@ -2,8 +2,8 @@
   "format": "keymap-game",
   "version": 1,
   "game": "X4: Foundations",
-  "id": "x4f",
-  "note": "",
+  "id": "g-x4-foundations",
+  "note": "Imported bindings.",
   "tabs": [
     {
       "id": "general",
@@ -11,53 +11,67 @@
       "note": "Mouse: Middle button = fire primary at cursor | Shift + Middle button (hold) = mouse look | Mouse move = steer. 'Sh:' = Shift combo, 'Ctrl:' = Ctrl combo. Gray = unbound by default.",
       "map": {
         "1": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
             "": "Primary grp 1",
             "S": "Travel mode"
+          },
+          "cc": {
+            "S": "Flight Systems"
           }
         },
         "2": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
             "": "Primary grp 2",
             "S": "Scan mode"
+          },
+          "cc": {
+            "S": "Flight Systems"
           }
         },
         "3": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
             "": "Primary grp 3",
             "S": "Long range scan"
+          },
+          "cc": {
+            "S": "Flight Systems"
           }
         },
         "4": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
             "": "Primary grp 4",
             "S": "SETA"
+          },
+          "cc": {
+            "S": "Flight Systems"
           }
         },
         "5": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
-            "": "Secondary grp 1"
+            "": "Secondary grp 1",
+            "S": ""
           }
         },
         "6": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
-            "": "Secondary grp 2"
+            "": "Secondary grp 2",
+            "S": ""
           }
         },
         "7": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
             "": "Secondary grp 3"
           }
         },
         "8": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
             "": "Secondary grp 4"
           }
@@ -139,38 +153,55 @@
           "m": {
             "": "Roll left",
             "S": "Exit game"
+          },
+          "cc": {
+            "S": "Menus"
           }
         },
         "W": {
-          "c": "Steering",
+          "c": "Throttle",
           "m": {
-            "": "Strafe up"
+            "": "Accelerate"
           }
         },
         "E": {
           "c": "Steering",
           "m": {
             "": "Roll right",
-            "S": "Closest enemy"
+            "S": "Closest enemy",
+            "SC": "Open Radial Menu 2",
+            "C": "Edit Follow Camera Position"
+          },
+          "cc": {
+            "SC": "Menus",
+            "C": "Camera"
           }
         },
         "T": {
           "c": "Targeting",
           "m": {
-            "": "Target object"
+            "": "Target Object in Map\n",
+            "C": "Toggle Head Tracking"
+          },
+          "cc": {
+            "C": "Camera"
           }
         },
         "I": {
           "c": "Menus",
           "m": {
-            "S": "Player info"
+            "S": "Player info",
+            "": "Object info"
           }
         },
         "O": {
-          "c": "Menus",
+          "c": "Interaction",
           "m": {
-            "": "Object info\nHold: Container magnet",
-            "S": "Settings"
+            "": "Hold: Container magnet",
+            "S": "Options Menu"
+          },
+          "cc": {
+            "S": "Menus"
           }
         },
         "P": {
@@ -187,10 +218,13 @@
           }
         },
         "S": {
-          "c": "Steering",
+          "c": "Throttle",
           "m": {
-            "": "Strafe down",
+            "": "Decelerate",
             "S": "Save game"
+          },
+          "cc": {
+            "S": "Menus"
           }
         },
         "D": {
@@ -204,13 +238,18 @@
         "F": {
           "c": "Menus",
           "m": {
-            "": "Interaction menu"
+            "": "Interact",
+            "S": "Scan Object"
+          },
+          "cc": {
+            "S": "Interaction"
           }
         },
         "G": {
-          "c": "Flight Systems",
+          "c": "System",
           "m": {
-            "S": "Guidance"
+            "S": "Guidance",
+            "": "Teleport to Object"
           }
         },
         "H": {
@@ -222,23 +261,30 @@
           }
         },
         "K": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
             "": "Next ammo"
           }
         },
         "L": {
-          "c": "Weapons",
+          "c": "Weapons & Shields",
           "m": {
             "": "Fire secondary",
             "S": "Load game"
+          },
+          "cc": {
+            "S": "Menus"
           }
         },
         "Enter": {
           "c": "Menus",
           "m": {
             "": "Quick-action menu",
-            "S": "Ship info"
+            "S": "Ship info",
+            "C": "Toggle Chat"
+          },
+          "cc": {
+            "C": "System"
           }
         },
         "LShift": {
@@ -248,43 +294,64 @@
           }
         },
         "Z": {
-          "c": "Throttle",
+          "c": "Unbound",
           "m": {
-            "": "Decelerate / reverse"
+            "": "",
+            "S": "Full Forward",
+            "C": "Object Comm"
+          },
+          "cc": {
+            "S": "Throttle",
+            "C": "Interaction"
           }
         },
         "X": {
-          "c": "Throttle",
+          "c": "Unbound",
           "m": {
-            "": "Accelerate",
+            "": "",
             "S": "Match target speed"
+          },
+          "cc": {
+            "S": "Throttle"
           }
         },
         "C": {
           "c": "Menus",
           "m": {
-            "": "Object comms",
+            "": "Strafe Down",
             "S": "Countermeasures"
+          },
+          "cc": {
+            "S": "Weapons & Shields"
           }
         },
         "V": {
-          "c": "Misc",
+          "c": "Map Control",
           "m": {
-            "S": "Toggle sound"
+            "S": "Toggle sound",
+            "": "Multiverse Map"
           }
         },
         "N": {
-          "c": "Flight Systems",
+          "c": "Menus",
           "m": {
-            "S": "Direct mouse steering"
+            "S": "Direct mouse steering",
+            "": "Diplomacy Menu"
+          },
+          "cc": {
+            "S": "Steering"
           }
         },
         "M": {
-          "c": "Menus",
+          "c": "Map Control",
           "m": {
             "": "Map",
             "S": "Missions",
             "C": "Radar mode"
+          },
+          "cc": {
+            "S": "Menus",
+            "C": "Camera"
           }
         },
         "RShift": {
@@ -300,11 +367,15 @@
           }
         },
         "Space": {
-          "c": "Weapons",
+          "c": "Steering",
           "m": {
-            "": "Fire primary",
+            "": "Strafe Up",
             "S": "Mouse steering",
             "C": "Flight assist"
+          },
+          "cc": {
+            "C": "Steering",
+            "S": "Steering"
           }
         },
         "RCtrl": {
@@ -314,7 +385,7 @@
           }
         },
         "Pause": {
-          "c": "Misc",
+          "c": "System",
           "m": {
             "": "Pause game"
           }
@@ -334,7 +405,7 @@
         "Del": {
           "c": "Menus",
           "m": {
-            "": "Settings"
+            "": "Options Menu"
           }
         },
         "End": {
@@ -432,19 +503,135 @@
           "m": {
             "": "Change camera mode"
           }
+        },
+        "R": {
+          "c": "Unbound",
+          "m": {
+            "SC": "Open Radial Menu"
+          },
+          "cc": {
+            "SC": "Menus"
+          }
+        },
+        "np+": {
+          "c": "Camera",
+          "m": {
+            "": "Zoom In"
+          }
+        },
+        "np-": {
+          "c": "Camera",
+          "m": {
+            "": "Zoom Out"
+          }
+        },
+        "Y": {
+          "c": "Camera",
+          "m": {
+            "": "VE Goggles Zoom In",
+            "S": "VE Goggles Zoom Out\n"
+          }
+        },
+        "Ins": {
+          "c": "Targeting",
+          "m": {
+            "": "Toggle Target Lock"
+          }
+        },
+        "ScrLk": {
+          "c": "Camera",
+          "m": {
+            "": "Reset Head Tracking"
+          }
+        },
+        "F7": {
+          "c": "Unbound",
+          "m": {
+            "": ""
+          }
+        },
+        "F8": {
+          "c": "Unbound",
+          "m": {
+            "": ""
+          }
+        },
+        "F10": {
+          "c": "Unbound",
+          "m": {
+            "": ""
+          }
+        },
+        "F11": {
+          "c": "Unbound",
+          "m": {
+            "": ""
+          }
+        },
+        "F12": {
+          "c": "Unbound",
+          "m": {
+            "": ""
+          }
+        },
+        "`": {
+          "c": "Unbound",
+          "m": {
+            "": "",
+            "S": ""
+          }
         }
       },
       "mouse": {
         "mmb": {
           "m": {
-            "": "Fire primary at cursor",
+            "": "",
             "S": "Mouse look (hold)"
-          }
+          },
+          "c": "Unbound"
         },
         "mxy": {
           "m": {
             "": "Steer (mouse steering)"
-          }
+          },
+          "c": "Unbound"
+        },
+        "wup": {
+          "m": {
+            "": "Throttle Up"
+          },
+          "c": "Unbound"
+        },
+        "wdn": {
+          "m": {
+            "": "Throttle Down"
+          },
+          "c": "Unbound"
+        },
+        "g4": {
+          "m": {
+            "": "Toggle Mouse Steering"
+          },
+          "c": "Unbound"
+        },
+        "lmb": {
+          "m": {
+            "": "Fire Primary at cursor",
+            "S": "Target Object"
+          },
+          "c": "Unbound"
+        },
+        "rmb": {
+          "m": {
+            "": "Interaction Menu"
+          },
+          "c": "Unbound"
+        },
+        "g5": {
+          "m": {
+            "": "Fire Secondary Weapons"
+          },
+          "c": "Unbound"
         }
       }
     },
@@ -592,12 +779,14 @@
         "lmb": {
           "m": {
             "": "Interaction menu"
-          }
+          },
+          "c": "Unbound"
         },
         "mxy": {
           "m": {
             "": "Look"
-          }
+          },
+          "c": "Unbound"
         }
       }
     },
@@ -838,19 +1027,76 @@
         "lmb": {
           "m": {
             "": "Select / drag to pan map"
-          }
+          },
+          "c": "Unbound"
         },
         "wup": {
           "m": {
             "": "Zoom in (map)"
-          }
+          },
+          "c": "Unbound"
         },
         "wdn": {
           "m": {
             "": "Zoom out (map)"
-          }
+          },
+          "c": "Unbound"
         }
       }
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons & Shields",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog",
+    "Comms",
+    "Weapons"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons & Shields": "#ff7575",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#ae66ff",
+    "Menus": "#00E5A0",
+    "Misc": "#251eff",
+    "Movement": "#FF7A1A",
+    "Interaction": "#655ffe",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#ff66cc",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#fe5786",
+    "Comms": "#69fb00",
+    "Weapons": "#FF2D2D"
+  },
+  "mouseRows": [
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
     }
   ]
 }
