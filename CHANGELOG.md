@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **The legend row has a help icon.** A small **i** at the right end of the legend row under the keyboard now explains what the legend is and how to use it: click a block to recolor its category, Shift+click to highlight its keys (Shift+click more blocks to add them, or one again to remove it), and double-click to rename the category, plus what the mode numbers on a block mean with Combine modes on. The icon is hidden in printouts. The tutorial's Legend step, the manual and the overview help popover mention it. (v0.75.0)
+
 - **Shift+clicking a legend category no longer highlights text.** Shift+click is also the browser's way of extending a text selection, so highlighting a category of keys could also select the text between your last click and the legend. The legend now stops that selection change when Shift is held. Shift+click still highlights the category as before, a plain click still changes its color, and you can still select and copy text everywhere else. (v0.74.2)
 
 - **Reorder moved next to the tabs.** The **Reorder** button above the keyboard now sits right after the tabs and to the left of **Combine modes**, instead of at the far right end of the row. The manual's description of the tab row says the same. (v0.74.1)
