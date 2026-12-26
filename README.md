@@ -4,7 +4,7 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 
 > **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
 
-> Version 0.71.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.71.1. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -123,7 +123,7 @@ The Themes section has a **Seasonal** category, whose gentle animated effects fo
 Turn the whole app into a single-color monitor. **CRT Green** and **CRT Orange** presets switch on the monochrome monitor in one click, and you can fine-tune the color, intensity, brightness and contrast, and choose whether it sits in front of everything (the whole app) or behind the keyboard and menus. **Scan lines** add the thin horizontal lines of a tube screen, with adjustable color, opacity, spacing, thickness and layer. The lines can **flicker** like signal interference (or fade in and out smoothly), and a glowing band can sweep down the screen, both with adjustable speed, depth and size. **Vertical hold** effects add creeping scan lines, a rolling dark bar and occasional slips of the whole screen, all adjustable. A **glass reflection** adds a glare, a faint window reflection, darkened edges and rounded corners. **Burn-in** leaves a faint ghost of any picture you choose (its white or see-through parts) on the screen, with adjustable color, opacity, position, size, blur and layer. **Round tube** bows the whole picture like the curved glass of a tube monitor, with an adjustable amount (it bends the picture in Chrome and Edge, draws a curved frame in browsers that cannot bend the page, such as Safari, and does both in Firefox).
 
 ### Built-in manual and tutorial
-The Manual tab has a collapsible contents list, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.
+The Manual tab has a floating contents box that you can drag anywhere and collapse out of the way (it stays where you put it), sections you can collapse or expand by clicking their headings, with **Expand all** and **Collapse all** buttons at the top, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.
 
 ### Help on every control
 Small **i** icons sit beside the section titles and buttons in the Controls, Bindings and Games tabs, and beside the search box, Undo and Redo, Hide keyboard, Combine modes and the tabs. Hold the pointer over one, or click it, to see help for just that control, instead of one long list for the whole tab. The larger **i** at the top of each tab gives a short overview. Help windows can be moved, resized, locked open and set to a larger text size.
