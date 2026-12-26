@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **The Data header on the Games tab no longer has a help icon.** It was not needed: each button in the Data section already has its own icon. (v0.75.1)
+
 ## [0.75.0] - 2026-12-25
 
 ### Added
