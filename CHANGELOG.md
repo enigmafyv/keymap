@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Drawers now sit behind the theme effects.** With **Show behind the keyboard and drawers** turned off, the animated theme effects (snow, hearts, fire glow and the rest) now fall over the drawers as well as the keyboard, so the drawers float behind the effects. Key popovers, the drawer tabs and dialogs stay on top, and clicks still pass through the effects. With the setting on, nothing changes. (v0.70.2)
+
 - **Legend categories now run in two columns.** The list of categories in the Controls tab uses two columns when the drawer is wide enough, and one column when it is narrow, so it takes about half the height. The **None** row stays full width at the bottom, dragging a category to a new spot works across both columns (in reading order), and the Reorder arrows are now described as moving a category earlier or later in the list. (v0.70.1)
 
 ## [0.70.0] - 2026-12-25
