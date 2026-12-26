@@ -1205,6 +1205,7 @@ function buildBody(d,k){const body=d.querySelector('.body');body.innerHTML='';d.
    const p=pfx(c,k);if(p)pf.textContent=p+' ';else pf.style.display='none';
    if(comb){const sp=document.createElement('sup');sp.className='mn';sp.textContent=ti+1;sp.style.color=MC(ti);ln.appendChild(sp);if(first&&ti>0&&d._lines.length)ln.classList.add('msep');first=false}
    ln.append(pf,tx);body.appendChild(ln);const o={c,ln,tx};if(comb)o.tn=ti;o.col=kcol(layerCat(e,c));o.colL=shade(o.col,.55);d._lines.push(o)})});kbFontQ()}
+$('leg').addEventListener('mousedown',e=>{if(e.shiftKey&&!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
 const noteEl=$('note');noteEl.contentEditable='true';noteEl.spellcheck=false;noteEl.title='Click to edit this note';
 function defNote(){return ((T().note||'')+' '+(PF().note||'')).trim()}
 function renderNote(){const t=T();noteEl.textContent=(typeof t.noteText=='string')?t.noteText:defNote()}
@@ -2053,7 +2054,7 @@ const sklogo=$('sklogo');sklogo.innerHTML=skMake(true);skAttach(sklogo.firstChil
 const spon=$('spon');spon.checked=localStorage.getItem('kmsplash')!='off';spon.onchange=()=>{if(spon.checked)localStorage.removeItem('kmsplash');else localStorage.setItem('kmsplash','off')};$('sppv').onclick=()=>skShow(true);
 if(localStorage.getItem('kmsplash')!='off')skShow();
 let MLED=(()=>{try{const o=JSON.parse(localStorage.getItem('kmmodled')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#ff2a2a',g:o.g!==false,f:o.f!==false,t:o.t===true}}catch(e){}return{c:'#ff2a2a',g:true,f:true,t:false}})();
-const SK_VER='0.74.1';$('skver').textContent='v'+SK_VER;
+const SK_VER='0.74.2';$('skver').textContent='v'+SK_VER;
 function mledSave(){localStorage.setItem('kmmodled',JSON.stringify(MLED))}
 
 const NBN=o=>{o=(o&&typeof o=='object'&&!Array.isArray(o))?o:{};return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#000000',a:typeof o.a=='number'&&isFinite(o.a)?Math.max(0,Math.min(1,Math.round(o.a*100)/100)):0}};
