@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Help icons sit on the corner of their button.** The small **i** help icons that used to sit beside a button, with a gap that made them look like they belonged to the next button, now overlap the top-right corner of the control they explain: Open games, How to load games, Reorder, the Export, Import, Add New Game, Blank Game Template, Export Game and Delete Games buttons, the Controls filter box, and Clear, Redo, Hide keyboard, + Tab and Combine modes above the keyboard. An icon only moves there when it would cover no words and would not be cut off by the edge of a panel. Otherwise, or if the layout changes (a narrow window or drawer, for example), it stays beside its button as before. The manual's note on the help icons says so. (v0.75.2)
+
 - **The Data header on the Games tab no longer has a help icon.** It was not needed: each button in the Data section already has its own icon. (v0.75.1)
 
 ## [0.75.0] - 2026-12-25
