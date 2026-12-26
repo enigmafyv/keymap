@@ -15,9 +15,18 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
-- **Help icons sit on the corner of their button.** The small **i** help icons that used to sit beside a button, with a gap that made them look like they belonged to the next button, now overlap the top-right corner of the control they explain: Open games, How to load games, Reorder, the Export, Import, Add New Game, Blank Game Template, Export Game and Delete Games buttons, the Controls filter box, and Clear, Redo, Hide keyboard, + Tab and Combine modes above the keyboard. An icon only moves there when it would cover no words and would not be cut off by the edge of a panel. Otherwise, or if the layout changes (a narrow window or drawer, for example), it stays beside its button as before. The manual's note on the help icons says so. (v0.75.2)
+## [0.76.0] - 2026-12-26
 
-- **The Data header on the Games tab no longer has a help icon.** It was not needed: each button in the Data section already has its own icon. (v0.75.1)
+### Added
+- **Add New Game takes several files at once.** Choose or drop more than one JSON file, or a zip, or press **Choose a folder**, and tick the games to add. A single file still fills in its name from the file. This is now the one way to bring games in from the Games tab.
+- **A "Start with my last games" switch on the Games tab.** It turns the start window off (the app opens straight to the games you had last time) and back on, in the place where the Open games button used to be. It is the same setting as **Always use my last session** in the start window.
+
+### Changed
+- **Open games and Add New Game are no longer two ways to do the same thing.** The **Open games…** button at the top of the Games tab is gone; use **Add New Game (JSON)…** at the bottom, which adds games without replacing the ones you have. The start window still opens when the app starts, and the **Open games** button still shows on the empty keyboard. The help popovers, the How to load games walkthrough, the tutorial and the manual describe the change.
+- **Help icons sit on the corner of their button.** The small **i** help icons that used to sit beside a button, with a gap that made them look like they belonged to the next button, now overlap the top-right corner of the control they explain: How to load games, Reorder, the Export, Import, Add New Game, Blank Game Template, Export Game and Delete Games buttons, the Controls filter box, and Clear, Redo, Hide keyboard, + Tab and Combine modes above the keyboard. An icon only moves there when it would cover no words and would not be cut off by the edge of a panel. Otherwise, or if the layout changes (a narrow window or drawer, for example), it stays beside its button as before. The manual's note on the help icons says so.
+
+### Removed
+- **The help icon beside the Data header** on the Games tab. Each button in the Data section already has its own icon.
 
 ## [0.75.0] - 2026-12-25
 
