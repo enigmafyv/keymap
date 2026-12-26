@@ -15,7 +15,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
-- **Temporary updater test.** The version line at the bottom of the Controls page now ends with "(updater test)". This is only to check the update process and will be removed in a later update. (v0.78.11)
+- **Removed the temporary updater test.** The version line at the bottom of the Controls page shows only the app name and version again. (v0.78.12)
 
 - **Removed the leftover shift-arrow symbol.** The single-key editor's title showed a shift arrow between a key and its shifted character (for example "1 / ⇧ !"). It now reads "1 / !". That was the last place the symbol appeared. (v0.78.10)
 
