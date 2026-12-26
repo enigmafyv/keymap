@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **The Sort choice moved into the Keyboard bindings title bar.** It now takes the place of Collapse all / Expand all: with Group by **Key type** or **Legend category** you see Collapse all / Expand all, and with **None** you see **Sort** (QWERTY, A→Z, Z→A). The Group by row no longer changes size. Clicking them does not open or close the section, and the help icon stays at the far right. Manual, help text and `docs/FEATURES.md` updated. (v0.78.9)
+
 - **Fixed the help icon drifting to the middle of the Keyboard bindings title bar.** With Group by **None** (when Collapse all / Expand all are hidden) the **i** icon now stays at the far right, next to the arrow, in every grouping. (v0.78.8)
 
 - **Collapse all / Expand all only show when there are groups.** On the Bindings page they now appear only for Group by **Key type** and **Legend category**, and are hidden for **None**, where there is nothing to collapse. Manual, help text and `docs/FEATURES.md` updated. (v0.78.7)
