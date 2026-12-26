@@ -4,7 +4,7 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 
 > **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
 
-> Version 0.68.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.69.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -84,7 +84,7 @@ Edit the legend categories and their colors with the built-in color picker, and 
 > *The built-in color picker open over the legend categories list.*
 
 ### Background image and matching legend colors
-Upload a picture on the Controls tab to use as the page background, with a Fit control and two Dim sliders, one for dark mode and one for light mode, side by side, to keep text readable. Each mode keeps its own dim, so an undimmed dark theme and a fully dimmed light theme stay as you set them when you switch. Untick **Show the background image** to hide the picture without losing it, and tick it again to bring it back. Turn on **Set legend colors from the image** and Super Keymap finds the picture's main colors, one per color family, and gives the legend vibrant versions of them. You choose how many colors to sample (default 8). A gradient counts as one color, a single-color picture gets lighter and darker versions of it, and any color you set yourself stays pinned.
+Upload a picture on the Controls tab to use as the page background, with a Fit control and two Dim sliders, one for dark mode and one for light mode, side by side, to keep text readable. Each mode keeps its own dim, so an undimmed dark theme and a fully dimmed light theme stay as you set them when you switch. Press the **BG On / BG Off** button, just left of Remove, to hide the picture without losing it, and press it again to bring it back. Turn on **Set legend colors from the image** and Super Keymap finds the picture's main colors, one per color family, and gives the legend vibrant versions of them. You choose how many colors to sample (default 8). A gradient counts as one color, a single-color picture gets lighter and darker versions of it, and any color you set yourself stays pinned.
 
 ![Background image](docs/screenshots/10-background.png)
 > *The Controls tab Background image section with the thumbnail, Dim slider and sampled color strip, next to the keyboard over a background picture with matching legend colors.*

@@ -15,6 +15,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+## [0.69.0] - 2026-12-25
+
+### Changed
+- **The background image toggle is now a button.** In the Background image section, the **Show the background image** checkbox is replaced by a **BG On / BG Off** button just left of **Remove**. It shows the current state, is highlighted while the image is showing, and works the same way: the picture, its Fit and Dim settings and the legend colors taken from it are all kept while it is off.
+
 ## [0.68.0] - 2026-12-25
 
 ### Added
