@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Two-way choices are now slider toggles.** Controls that offer exactly two options show them as a small slider with one option on each side, and sit beside a related control to save vertical space: **Fit** (Cover or Contain, just left of the BG On / BG Off button), the **Layer** of each old monitor effect (In front or Behind, on the same row as that effect's checkbox), the scan-line flicker **Style** (Interference or Smooth pulse), the vertical hold **Direction** (Up or Down) and the **export type** in the Export Game window (One zip or Separate files). Click either word or the knob, or use the arrow keys. The full wording is in each toggle's tooltip, and the toggles grey out when their effect is off. The Background image section is about 40 pixels shorter and the Old monitor section about 300 pixels shorter. (v0.69.1)
+
 ## [0.69.0] - 2026-12-25
 
 ### Changed
