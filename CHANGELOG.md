@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Collapse all / Expand all moved into the Keyboard bindings heading.** They only affect the keyboard groups, so they now sit on the right of that section's title bar instead of in the Group by row. Clicking them does not open or close the section itself. Manual and `docs/FEATURES.md` updated. (v0.78.5)
+
 - **Bindings tab: Group by is now a row of buttons, and None can be sorted.** **Key type**, **Legend category** and **None** are buttons (the chosen one is highlighted) instead of a drop-down. With **None**, a **Sort** choice appears with **QWERTY** (keyboard order, as before), **A→Z** and **Z→A** (alphabetical by key name, with F2 before F10). The choices are remembered and saved with Export Settings. Manual, help popover and `docs/FEATURES.md` updated. (v0.78.4)
 
 - **Compare Games has Undo and Redo.** Two buttons in the window's header (and on the minimized bar), plus Ctrl+Z and Ctrl+Y, step back and forward through everything you change in the window: toggles, typed values, moved values, tab pairing and the All Master / All Other buttons. Undoing every change counts as untouched, so closing the window then needs no confirmation. The app's own Undo and Redo are not affected. Manual, help popover and `docs/FEATURES.md` updated. (v0.78.3)
