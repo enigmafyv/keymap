@@ -4,7 +4,7 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 
 > **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
 
-> Version 0.70.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.70.1. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -78,7 +78,7 @@ Choose a preset (Standard, Logitech G604, Logitech G502 HERO, Razer Naga V2 Pro)
 > *The right-hand mouse drawer with the top view and thumb side drawings, numbered dots, leader lines and editable callouts.*
 
 ### Colors and LED effects
-Edit the legend categories and their colors with the built-in color picker, and rename a category (with the pencil button, or by double-clicking it in the legend) to change it everywhere it is used. The Controls tab also has animated keyboard LED effects, with RGB Off as the default; the animated patterns can use a rainbow, one color, or several colors you choose.
+Edit the legend categories and their colors with the built-in color picker, and rename a category (with the pencil button, or by double-clicking it in the legend) to change it everywhere it is used. The categories list uses two columns when the drawer is wide enough, to save space. The Controls tab also has animated keyboard LED effects, with RGB Off as the default; the animated patterns can use a rainbow, one color, or several colors you choose.
 
 ![Color picker](docs/screenshots/06-color-picker.png)
 > *The built-in color picker open over the legend categories list.*
