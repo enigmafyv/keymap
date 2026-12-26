@@ -15,7 +15,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
-- **The background image can be hidden without losing it.** A new **Show the background image** checkbox in the Background image section hides the picture you uploaded and brings it back when you tick it again. The picture, its Fit and Dim settings, and the legend colors taken from it are all kept, and the section title shows "Hidden" while it is off. Uploading a new picture turns it back on, and the setting is saved with Export Settings. (v0.67.1)
+## [0.68.0] - 2026-12-25
+
+### Added
+- **Help for each control, instead of one long list.** The big help windows on the Controls, Bindings, Games and keyboard pages used to list everything in one block. Now each section title, button and control has its own small **i** icon (beside the Keyboard LED, Background image, Hex pattern, Modifier LEDs, Intro splash, Themes, Legend categories, Notes background, Keyboard size and Old monitor sections; Print color and Print B&W; the settings filter and section controls; Key combos, Group by and the keyboard and mouse bindings sections; the Games list, Open games, How to load games, ordering and renaming, and the Export Settings, Import Settings, Add New Game, Blank Game Template, Export Game and Delete Games buttons; and the search box, Undo and Redo, Hide keyboard, Combine modes and the tabs). Hold the pointer over one, or click it, to see help for just that item. The larger **i** at the top of each tab is now a short overview. Clicking a section's icon no longer opens or closes the section, and the settings filter ignores the icons.
+- **The background image can be hidden without losing it.** A new **Show the background image** checkbox in the Background image section hides the picture you uploaded and brings it back when you tick it again. The picture, its Fit and Dim settings, and the legend colors taken from it are all kept, and the section title shows "Hidden" while it is off. Uploading a new picture turns it back on, and the setting is saved with Export Settings.
 
 ## [0.67.0] - 2026-12-25
 

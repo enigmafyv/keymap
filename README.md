@@ -4,7 +4,7 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 
 > **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
 
-> Version 0.67.1. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.68.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -118,6 +118,9 @@ Turn the whole app into a single-color monitor. **CRT Green** and **CRT Orange**
 
 ### Built-in manual and tutorial
 The Manual tab has a collapsible contents list, search, adjustable text size and a Markdown editor, so you can add your own notes. A guided tutorial walks first-time users through the app and can be replayed at any time.
+
+### Help on every control
+Small **i** icons sit beside the section titles and buttons in the Controls, Bindings and Games tabs, and beside the search box, Undo and Redo, Hide keyboard, Combine modes and the tabs. Hold the pointer over one, or click it, to see help for just that control, instead of one long list for the whole tab. The larger **i** at the top of each tab gives a short overview. Help windows can be moved, resized, locked open and set to a larger text size.
 
 ![Manual](docs/screenshots/07-manual.png)
 > *The Manual tab with the contents list, search bar and text size buttons.*
