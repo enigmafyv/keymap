@@ -37,7 +37,7 @@ Click any key to edit its bindings in a popover, including Ctrl, Shift and Alt c
 > *A key popover open on a key, showing its bindings, the Add combo row and the lock button.*
 
 ## One game, several modes
-Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can be added, renamed and removed. Every tab keeps its own bindings and its own editable note under the keyboard.
+Each game has its own tabs, such as General, Walking and Menu for X4. Tabs can be added, renamed and removed. **Ctrl+Alt+Page Down** and **Ctrl+Alt+Page Up** switch to the next and previous tab, while **Page Down** and **Page Up** alone switch games. Every tab keeps its own bindings and its own editable note under the keyboard.
 
 **Combine modes** shows every mode on the keyboard at once, which suits games with only a few bindings per mode, such as Starfield's Ship Flight and On Foot. The tabs are numbered, and each binding on a key carries a matching colored superscript, so you can tell which mode it belongs to. The legend lists every category from every mode, each with the numbers of the modes that use it.
 

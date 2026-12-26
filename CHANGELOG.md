@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Ctrl+Alt+Page Up and Page Down switch tabs.** They move to the previous or next tab of the current game and wrap around at the ends. Page Up and Page Down alone still switch games. (v0.79.1)
+
 ## [0.79.0] - 2026-12-26
 
 - **Symbol keys show their Shift line like other keys.** Number and punctuation keys no longer list the shifted symbol in the key's binding area when it has no binding. A filled Shift binding now starts with **SH:**, and Shift still switches the key's top label to the symbol. (v0.79.0)
