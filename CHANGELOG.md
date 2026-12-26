@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Clicking a help icon locks its popover again.** A help popover opens unlocked, whether you hover over its **i** icon or click it. While it is open, click the icon again to lock it (the lock button turns amber), and click the icon once more to unlock it. The lock button in the title bar still does the same. (v0.72.1)
+
 ## [0.72.0] - 2026-12-25
 
 ### Added
