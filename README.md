@@ -4,7 +4,7 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 
 > **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
 
-> Version 0.71.3. See [CHANGELOG.md](CHANGELOG.md) for the version history, and [docs/FEATURES.md](docs/FEATURES.md) for every feature in detail.
+> Version 0.71.4. See [CHANGELOG.md](CHANGELOG.md) for the version history, and [docs/FEATURES.md](docs/FEATURES.md) for every feature in detail.
 
 ## Download
 
@@ -55,7 +55,7 @@ Older versions and release notes are on the [Releases page](../../releases).
 - **Old monitor (CRT).** A single-color monitor look with scan lines, flicker, glow, screen reflection and burn-in. [More](docs/FEATURES.md#old-monitor-crt)
 - **Keyboard size and text.** Key size sliders, and key text that is fixed, fitted to the largest entry, or fitted to each key. [More](docs/FEATURES.md#keyboard-size)
 - **Print diagram.** Print the keyboard, legend and note in color or black and white. [More](docs/FEATURES.md#print-diagram)
-- **Manual, tutorial and help.** A built-in manual you can edit, a guided tutorial, and a small **i** help icon beside each control. [More](docs/FEATURES.md#built-in-manual-and-tutorial)
+- **Manual, tutorial and help.** A built-in manual you can edit, a guided tutorial you can run in full or one topic at a time, and a small **i** help icon beside each control. [More](docs/FEATURES.md#built-in-manual-and-tutorial)
 
 The full guide, with every option, is in [docs/FEATURES.md](docs/FEATURES.md).
 
