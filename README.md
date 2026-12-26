@@ -4,7 +4,7 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 
 > **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
 
-> Version 0.70.3. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
+> Version 0.71.0. See [CHANGELOG.md](CHANGELOG.md) for everything the app does today.
 
 ## Download
 
@@ -100,6 +100,9 @@ The top of the Controls tab has **Print color** and **Print B&W** buttons beside
 
 ### Keyboard size
 The Controls tab has a **Keyboard size** section with sliders for key width, key height, the gap between keys, the gap between the main keys and the arrow keys, and the gap between the arrow keys and the number pad. Each shows its value, and a line below names the game and reports the resulting keyboard size and all five values. Each slider also has a number box for typing an exact value, and a **Paste values** box applies a whole set at once from that line (or five plain numbers); **Copy** copies the current game's values. **The size is remembered for each game**, so a busy game can have big keys and a simple one a smaller keyboard. Taller keys leave room for more text, and the printed diagram uses the same sizes. **Reset** gives the game the default size, **Use as default** makes the current sizes the default for games with no size of their own, and **Original size** returns to the original proportions.
+
+### Key text size
+The Controls tab has a **Key text size** section for the text inside the keys. **Fixed** uses one size for every key, set with a slider or a number box whose up and down arrows move it by 1. **Fit all** finds the biggest single size at which the key with the most text still fits, so a lot of text means smaller text everywhere and little text means bigger text. **Fit each** gives every key the biggest size that fits its own text. In the two fit modes the slider sets the largest size allowed, and a note under it names the key that decided the size. The text updates as you edit, and the printed diagram uses the same sizes.
 
 ### Notes background
 The Controls tab has a **Notes background** section that sets a color and opacity behind the note text under the keyboard, so it stays readable over any background image or theme. Choose a color and opacity with the swatch, use **Dark** or **Light** for a quick choice, or **None** to remove it. Dark mode and light mode each keep their own notes background.
