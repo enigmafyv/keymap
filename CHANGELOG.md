@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Number-pad keys are named KP everywhere.** Number-pad keys now read **KP0** to **KP9**, **KP+**, **KP-**, **KP/**, **KP\***, **KP.**, **KP Enter** and **KP Num** on the keyboard, in the Bindings list (including the A→Z / Z→A sort), in Compare Games and in the key pop-ups, the same as the Print list already did, so they are no longer confused with the main-keyboard keys. In the filter box, `"7` now finds only the main 7, and `"kp7` or `"np7` finds the number-pad 7. Saved games are unaffected (key ids did not change). Manual, help text and `docs/FEATURES.md` updated. (v0.78.6)
+
 - **Collapse all / Expand all moved into the Keyboard bindings heading.** They only affect the keyboard groups, so they now sit on the right of that section's title bar instead of in the Group by row. Clicking them does not open or close the section itself. Manual and `docs/FEATURES.md` updated. (v0.78.5)
 
 - **Bindings tab: Group by is now a row of buttons, and None can be sorted.** **Key type**, **Legend category** and **None** are buttons (the chosen one is highlighted) instead of a drop-down. With **None**, a **Sort** choice appears with **QWERTY** (keyboard order, as before), **A→Z** and **Z→A** (alphabetical by key name, with F2 before F10). The choices are remembered and saved with Export Settings. Manual, help popover and `docs/FEATURES.md` updated. (v0.78.4)
