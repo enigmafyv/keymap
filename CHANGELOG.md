@@ -15,6 +15,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **The Compare Games toggle has a single knob.** It was drawn as two arrow-labelled halves, which looked like two sliders. It is now one track with one knob, like the other sliders: the knob sits on the left to keep the master's value and on the right to take the other game's. Click anywhere on it to switch, or use the arrow keys, Space or Enter. The knob sits half-way and dims when you have edited the Result by hand. (v0.78.2)
+
+- **The Compare Games slider is now a toggle like the others.** It uses the same styled toggle as the other two-way settings, with a left arrow for keeping the master and a right arrow for taking the other game, and the **Keep** column header has arrows around it to match. (The old three-position slider's middle "empty" spot is gone: edit the Result to leave a cell empty.) (v0.78.1)
+- **Two-way toggles switch when you click anywhere on them.** Before, you had to click the side you wanted, and clicking the side that was already chosen did nothing. Now a click on either side flips the toggle, in Compare Games and in the other two-choice toggles (such as Cover/Contain, In front/Behind and One zip/Separate files). The On/Off switches already worked this way, and the three-choice selectors (such as Fixed/Fit all/Fit each) still select the side you click. (v0.78.1)
+
 ## [0.78.0] - 2026-12-26
 
 ### Added
