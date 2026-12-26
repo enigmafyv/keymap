@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **New theme: Retro Sun.** A classic synthwave sunset in the Styles category, next to the monochrome themes: a big sun striped with yellow at the top, orange in the middle and neon pink at the bottom, with its stripes slowly sliding down, a glowing horizon, twinkling stars and a moving neon pink grid. It follows the usual theme settings (on or off, amount, in front of or behind the keyboard, light or dark mode), and has its own 16-bit pixel-art scene for the **Pixel-art scene background** option. The manual and README list it. (v0.71.2)
+
 - **The manual's sections collapse, and its contents box floats.** Click any heading in the manual to collapse or expand that section (a collapsed section hides everything under its heading, including smaller headings), or use the new **Expand all** and **Collapse all** buttons beside the search box. Following a contents link or a search match opens the sections it needs, and your collapsed sections are remembered. The **Contents** box now floats over the manual instead of scrolling away: drag its title bar to put it anywhere, and it stays there (it is kept inside the manual, even when the drawer is resized). Click the title to collapse it to just the title, and press the **↺** button to send it back to the top right corner. The position and collapsed sections are saved with Export Settings. (v0.71.1)
 
 ## [0.71.0] - 2026-12-25
