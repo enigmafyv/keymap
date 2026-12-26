@@ -64,6 +64,14 @@ Super Keymap holds no games itself. Games are JSON binding files: `bindings.zip`
 ![Games tab](screenshots/03-games.png)
 > *The Games tab with game buttons, the red remove button showing on hover, and the Game files, Settings and Reset groups at the bottom.*
 
+## Comparing and merging games
+
+**Compare Games** (in the Game files group on the Games tab) merges two loaded games, such as two copies of the same game, into one. Choose a **Master** (the game that keeps its name and id) and an **Other** game. Tabs are paired by name, and drop-downs let you pair tabs by hand when the names differ; tick **Keep in result** or **Add to result** to choose which tabs the merged game has.
+
+Each row is a key (or mouse button) on the modifier layer you are viewing, in the style of vimdiff: the master's value, a slider, the other game's value and a **Result** column. Slide left to keep the master's value, right to take the other game's, or to the middle to leave the cell empty; you can also type your own value in the Result. Differing words are highlighted, and every modifier button shows how many differences it holds. **Mouse** and **Names & notes** switch to those lists, and **All Master** and **All Other** reset a whole tab to one side.
+
+Select a row to open the mover below the list. It moves (or copies) a value from any modifier, or from another key, into any modifier of the result, by clicking the value and then the Result cell or by dragging it, so a value on the plain key in one game can end up on Ctrl+key. **Minimize** shrinks the window to a bar and shows the result on the real keyboard so you can check it. **Apply** updates the master (one **Undo** step takes it back) or saves the result as a new game; nothing changes before that, and the other game is never changed. Up and Down (or J and K) select a row, N and P jump between differences, M and O keep the master or take the other, and Esc closes the window.
+
 ## Bindings table
 The Bindings tab lists every key with a column for each modifier layer. Each key takes two rows: the bindings you type on top, and a **category** for each layer beneath, so the plain key can be Target while Shift on the same key is Communications. The key popovers have the same category choices. Holding a modifier colors the key by that layer's category. Group rows by key type or category, collapse or expand all groups, filter, and hide unbound keys.
 

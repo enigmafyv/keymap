@@ -15,7 +15,13 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
-- **The intro splash no longer has a Skip button.** Clicking anywhere or pressing any key already closed it, so the button was extra. The manual and the Intro splash help no longer mention it. Pressing Tab still moves to the **Do not show this intro again** box. (v0.77.1)
+## [0.78.0] - 2026-12-26
+
+### Added
+- **Compare Games.** A new button in the Game files group on the Games tab opens a side-by-side merge of two loaded games. Pick a Master and an Other game; tabs are paired by name or by hand. Each row shows the master's value, a slider, the other game's value and an editable Result: slide left to keep the master, right to take the other game, or to the middle to leave it empty. Modifier buttons (each with a count of differences), Mouse and Names & notes views, highlighted differing words, All Master and All Other buttons and a search box help you work through a long list. A mover under the list moves or copies a value from any modifier, or from another key, into any modifier of the result. Minimize shrinks the window to a bar and shows the result on the keyboard. Apply updates the master in one Undo step, or saves a new game. Manual, help popover, `docs/FEATURES.md` and README updated.
+
+### Removed
+- **The intro splash no longer has a Skip button.** Clicking anywhere or pressing any key already closed it, so the button was extra. The manual and the Intro splash help no longer mention it. Pressing Tab still moves to the **Do not show this intro again** box.
 
 ## [0.77.0] - 2026-12-26
 
