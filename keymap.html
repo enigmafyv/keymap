@@ -1783,7 +1783,7 @@ document.addEventListener('keydown',e=>{if(e.key=='Escape'&&hp&&!hp.pinned)close
 function showPop(k,d){if(POPS.some(p=>p.id==k.id&&(p.pinned||p===hp)))return;if(hp&&!hp.pinned)closePop(hp);
  const el=document.createElement('div');el.className='pop';
  el.innerHTML='<div class="ph"><span class="pk"></span><span class="pb"><button class="pp" title="Lock in view">&#128275;</button><button class="px" title="Close">&#10005;</button></span></div><div class="box"></div>';
- el.querySelector('.pk').textContent=k.sym?k.l+'  /  \u21E7 '+k.sym:k.l;
+ el.querySelector('.pk').textContent=k.sym?k.l+'  /  '+k.sym:k.l;
  const p={id:k.id,el,pinned:false,tas:{},box:el.querySelector('.box')};popBody(p);
  document.body.appendChild(el);POPS.push(p);hp=p;
  const r=d.getBoundingClientRect();let left=r.right+8;if(left+290>innerWidth)left=Math.max(8,r.left-290);let top=Math.min(r.top,innerHeight-el.offsetHeight-8);el.style.left=left+'px';el.style.top=Math.max(8,top)+'px';
@@ -2133,7 +2133,7 @@ const sklogo=$('sklogo');sklogo.innerHTML=skMake(true);skAttach(sklogo.firstChil
 const spon=$('spon');spon.checked=localStorage.getItem('kmsplash')!='off';spon.onchange=()=>{if(spon.checked)localStorage.removeItem('kmsplash');else localStorage.setItem('kmsplash','off')};$('sppv').onclick=()=>skShow(true);
 if(localStorage.getItem('kmsplash')!='off')skShow();
 let MLED=(()=>{try{const o=JSON.parse(localStorage.getItem('kmmodled')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#ff2a2a',g:o.g!==false,f:o.f!==false,t:o.t===true}}catch(e){}return{c:'#ff2a2a',g:true,f:true,t:false}})();
-const SK_VER='0.78.9';$('skver').textContent='v'+SK_VER;
+const SK_VER='0.78.10';$('skver').textContent='v'+SK_VER;
 function mledSave(){localStorage.setItem('kmmodled',JSON.stringify(MLED))}
 
 const NBN=o=>{o=(o&&typeof o=='object'&&!Array.isArray(o))?o:{};return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#000000',a:typeof o.a=='number'&&isFinite(o.a)?Math.max(0,Math.min(1,Math.round(o.a*100)/100)):0}};
