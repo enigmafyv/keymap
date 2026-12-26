@@ -446,7 +446,7 @@ body.prt-bw [data-pc="8"]{--pb:#fff}
 <li>Press <b>Hide keyboard</b> next to the search box to hide the keyboard, legend and note so you can see your background. Press <b>Show keyboard</b> to bring them back. Your choice is remembered.</li>
 <li>On your first visit the app offers a short tutorial. You can replay it any time with <b>&#9654; Tutorial</b> at the top of the Controls tab, which also lets you pick just one topic.</li></ol>
 <h3 id="m2"><span>2. Reading the keyboard</span><a class="topl" data-go="top">Top</a></h3><ul><li>Each key shows its label on top and its bindings below. Every binding's text is colored by the <b>legend category</b> of its modifier layer, and the key's label and bottom border use the plain key's category. The legend is under the keyboard.</li>
-<li>Prefixes mark modifier combos: <b>SH:</b> Shift, <b>CTR:</b> Ctrl, <b>ALT:</b> Alt, for example <b>CTR+SH:</b>. On keys with a Shift symbol, such as 9, the Shift line starts with the symbol, like (.</li>
+<li>Prefixes mark modifier combos: <b>SH:</b> Shift, <b>CTR:</b> Ctrl, <b>ALT:</b> Alt, for example <b>CTR+SH:</b>. Keys with a Shift symbol, such as 9, use <b>SH:</b> too, and like other keys show the line only when it has a binding.</li>
 <li><b>Nothing held:</b> only the plain binding is in color. Combo lines are gray.</li>
 <li><b>Modifier held:</b> the matching line lights up in its legend color and moves to the top of the key. The plain binding turns gray. Hold two or three modifiers to see those combos. The key's label and bottom border also change to the category of the layer you hold (with Combine modes on, the first mode that has a binding on that layer decides); a key with no binding on that layer keeps its usual color.</li>
 <li>Holding Shift also changes letters to capitals and number or punctuation keys to their alternate symbol.</li>
@@ -771,7 +771,7 @@ function msyncCatUI(id){const e=mget(T(),id),fix=s=>{const c=s.dataset.c;s.value
  document.querySelectorAll('#mlist tr.bc[data-mid="'+CSS.escape(id)+'"] select').forEach(fix);document.querySelectorAll('#rcanvas .rl[data-mid="'+CSS.escape(id)+'"] select.rcs').forEach(fix);if(window.mrColor)mrColor()}
 const COMBOS=['','S','C','SC','A','SA','CA','SCA'];
 const dn=c=>[c.includes('C')&&'Ctrl',c.includes('S')&&'Shift',c.includes('A')&&'Alt'].filter(Boolean).join('+');
-const pfx=(c,k)=>c===''?'':(c=='S'&&k.sym)?k.sym:[c.includes('C')&&'CTR',c.includes('S')&&'SH',c.includes('A')&&'ALT'].filter(Boolean).join('+')+':';
+const pfx=c=>c===''?'':[c.includes('C')&&'CTR',c.includes('S')&&'SH',c.includes('A')&&'ALT'].filter(Boolean).join('+')+':';
 const comboList=(e,k)=>COMBOS.filter(c=>c===''||(c=='S'&&k.sym)||(c in e.m));
 let CATALIAS=(()=>{try{const o=JSON.parse(localStorage.getItem('kmcatalias')||'null');if(o&&typeof o=='object'&&!Array.isArray(o)){const r={};Object.keys(o).slice(0,300).forEach(k=>{if(typeof o[k]=='string'&&o[k].length<=60)r[k]=o[k]});return r}}catch(e){}return{}})();
 const aliasName=c=>Object.prototype.hasOwnProperty.call(CATALIAS,c)?CATALIAS[c]:c;
@@ -1223,7 +1223,7 @@ const LEGSEL=new Set();
 function mkLeg(names,modes){const L=$('leg');L.innerHTML='';names.forEach(n=>{const d=document.createElement('div');d.dataset.cat=n;d.ondblclick=()=>askRename(n);d.title='Click to recolor, double-click to rename, Shift+click to highlight its keys'+(modes&&modes[n]?' (used in mode'+(modes[n].length>1?'s ':' ')+modes[n].map(i=>i+1).join(', ')+')':'');const s=document.createElement('span');s.textContent=n;d.classList.toggle('sel',LEGSEL.has(n));d.onclick=e=>{if(e.shiftKey){if(CPK)closePicker();if(LEGSEL.has(n))LEGSEL.delete(n);else LEGSEL.add(n);legSync();f();return}if(CPK&&CPK.anchor==d){closePicker();return}openPicker(d,kcol(n),v=>{LC[n]=v;bgPin(n);saveLeg();applyColors();renderCats()})};d.append(s);if(modes&&modes[n])modes[n].forEach(i=>{const sp=document.createElement('sup'),mc=MC(i);sp.className='mn';sp.textContent=i+1;sp.style.background=mc;sp.style.color=ink(mc);d.append(sp)});L.appendChild(d)});
  if(names.length){const ic=document.createElement('span');ic.className='info mini';ic.dataset.info='legrow';ic.title='Help: Legend';ic.setAttribute('role','button');ic.setAttribute('aria-label','Help: Legend');ic.textContent='i';L.appendChild(ic);infoBind(ic)}}
 function relegend(){const seen=[],cb=COMB(),modes=cb?{}:null,add=(c,ti)=>{if(c!='Unbound'&&CATS.includes(c)){if(!seen.includes(c))seen.push(c);if(cb){const a=modes[c]||(modes[c]=[]);if(!a.includes(ti))a.push(ti)}}};
- (cb?tabs:[T()]).forEach((t,ti)=>{LAY.forEach(k=>{const e=get(t,k.id),cs=new Set();if(e.c!='Unbound')cs.add(e.c);if(e.cc)Object.keys(e.cc).forEach(l=>{if(l in e.m||(l=='S'&&k.sym))cs.add(e.cc[l])});cs.forEach(c=>add(c,ti))});
+ (cb?tabs:[T()]).forEach((t,ti)=>{LAY.forEach(k=>{const e=get(t,k.id),cs=new Set();if(e.c!='Unbound')cs.add(e.c);if(e.cc)Object.keys(e.cc).forEach(l=>{if(l in e.m&&!(l=='S'&&k.sym&&!e.m[l].trim()))cs.add(e.cc[l])});cs.forEach(c=>add(c,ti))});
   MROWS.forEach(r=>{const e=(t.mouse||{})[r.id];if(e&&e.m)mouseCats(mget(t,r.id)).forEach(c=>add(c,ti))})});seen.sort((a,b)=>CATS.indexOf(a)-CATS.indexOf(b));mkLeg(seen,modes)}
 function capColors(){Object.entries(KEYD).forEach(([id,d])=>{d._c=kcol(capCat(id));d._cl=shade(d._c,.55);d.style.setProperty('--c',d._c)})}
 function applyColors(){const t=T();capColors();Object.entries(KEYD).forEach(([id,d])=>{d._lines.forEach(o=>{const lt=o.tn!=null?tabs[o.tn]:t;o.col=kcol(layerCat(get(lt,id),o.c));o.colL=shade(o.col,.55)})});
@@ -1236,11 +1236,11 @@ function applyColors(){const t=T();capColors();Object.entries(KEYD).forEach(([id
  if(window.mrColor)mrColor()}
 function setField(id,c,val,src){const e=ent(id);e.m[c]=val;let catChanged=false;
  if(layerCat(e,c)=='Unbound'&&val.trim()){const mc=CATS.includes('Misc')?'Misc':(CATS[0]||'Unbound');if(mc!='Unbound'){if(c==='')e.c=mc;else(e.cc||(e.cc={}))[c]=mc;catChanged=true}}
- persist();const d=KEYD[id];
- if(src!='key'&&d){if(COMB())buildBody(d,d._k);else{const o=d._lines.find(x=>x.c==c);if(o)o.tx.textContent=val}}
+ persist();const d=KEYD[id],symS=c=='S'&&LAYK[id]&&LAYK[id].sym;
+ if(src!='key'&&d){if(COMB()||symS)buildBody(d,d._k);else{const o=d._lines.find(x=>x.c==c);if(o)o.tx.textContent=val}}
  if(src!='list'&&!TOV){const ta=TAS[id+'|'+c];if(ta)ta.value=val}
  POPS.forEach(p=>{const tk=tkey(c);if(p.id==id&&src!='pop'&&p.tas[tk])p.tas[tk].value=val});
- if(catChanged){relegend();applyColors();syncCatUI(id)}
+ if(catChanged||symS){relegend();applyColors();syncCatUI(id)}
  f()}
 function refreshKey(id){const d=KEYD[id];if(d)buildBody(d,d._k);POPS.filter(p=>p.id==id).forEach(popBody)}
 function addCombo(id,c){const e=ent(id);if(!(c in e.m))e.m[c]='';persist();refreshKey(id);buildList();f();const p=POPS.find(x=>x.id==id);if(p&&p.tas[tkey(c)])p.tas[tkey(c)].focus()}
@@ -1248,9 +1248,9 @@ function delCombo(id,c){const e=ent(id);delete e.m[c];if(e.cc){delete e.cc[c];if
 function setCat(id,c){setLayerCat(id,'',c)}
 function buildBody(d,k){const body=d.querySelector('.body');body.innerHTML='';d._lines=[];const comb=COMB();
  (comb?tabs:[T()]).forEach((t,ti)=>{const e=get(t,k.id);let first=true;
-  comboList(e,k).forEach(c=>{if(comb&&!(e.m[c]||'').trim())return;const ln=document.createElement('div');ln.className='ln';const pf=document.createElement('span');pf.className='pf';
+  comboList(e,k).forEach(c=>{if((comb||(c=='S'&&k.sym))&&!(e.m[c]||'').trim())return;const ln=document.createElement('div');ln.className='ln';const pf=document.createElement('span');pf.className='pf';
    const tx=document.createElement('span');tx.className='tx';tx.textContent=e.m[c]||'';
-   const p=pfx(c,k);if(p)pf.textContent=p+' ';else pf.style.display='none';
+   const p=pfx(c);if(p)pf.textContent=p+' ';else pf.style.display='none';
    if(comb){const sp=document.createElement('sup');sp.className='mn';sp.textContent=ti+1;sp.style.color=MC(ti);ln.appendChild(sp);if(first&&ti>0&&d._lines.length)ln.classList.add('msep');first=false}
    ln.append(pf,tx);body.appendChild(ln);const o={c,ln,tx};if(comb)o.tn=ti;o.col=kcol(layerCat(e,c));o.colL=shade(o.col,.55);d._lines.push(o)})});kbFontQ()}
 $('leg').addEventListener('mousedown',e=>{if(e.shiftKey&&!e.target.closest('input,textarea,[contenteditable="true"]'))e.preventDefault()});
@@ -2133,7 +2133,7 @@ const sklogo=$('sklogo');sklogo.innerHTML=skMake(true);skAttach(sklogo.firstChil
 const spon=$('spon');spon.checked=localStorage.getItem('kmsplash')!='off';spon.onchange=()=>{if(spon.checked)localStorage.removeItem('kmsplash');else localStorage.setItem('kmsplash','off')};$('sppv').onclick=()=>skShow(true);
 if(localStorage.getItem('kmsplash')!='off')skShow();
 let MLED=(()=>{try{const o=JSON.parse(localStorage.getItem('kmmodled')||'null');if(o&&typeof o=='object'&&!Array.isArray(o))return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#ff2a2a',g:o.g!==false,f:o.f!==false,t:o.t===true}}catch(e){}return{c:'#ff2a2a',g:true,f:true,t:false}})();
-const SK_VER='0.78.12';$('skver').textContent='v'+SK_VER;
+const SK_VER='0.79.0';$('skver').textContent='v'+SK_VER;
 function mledSave(){localStorage.setItem('kmmodled',JSON.stringify(MLED))}
 
 const NBN=o=>{o=(o&&typeof o=='object'&&!Array.isArray(o))?o:{};return{c:/^#[0-9a-f]{6}$/i.test(o.c)?o.c.toLowerCase():'#000000',a:typeof o.a=='number'&&isFinite(o.a)?Math.max(0,Math.min(1,Math.round(o.a*100)/100)):0}};
