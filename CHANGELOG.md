@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Temporary updater test.** The version line at the bottom of the Controls page now ends with "(updater test)". This is only to check the update process and will be removed in a later update. (v0.78.11)
+
 - **Removed the leftover shift-arrow symbol.** The single-key editor's title showed a shift arrow between a key and its shifted character (for example "1 / ⇧ !"). It now reads "1 / !". That was the last place the symbol appeared. (v0.78.10)
 
 - **The Sort choice moved into the Keyboard bindings title bar.** It now takes the place of Collapse all / Expand all: with Group by **Key type** or **Legend category** you see Collapse all / Expand all, and with **None** you see **Sort** (QWERTY, A→Z, Z→A). The Group by row no longer changes size. Clicking them does not open or close the section, and the help icon stays at the far right. Manual, help text and `docs/FEATURES.md` updated. (v0.78.9)
