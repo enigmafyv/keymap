@@ -4,7 +4,7 @@ Super Keymap is a single-file web app for building and viewing keyboard and mous
 
 > **Pinned note: how this app was made, and how to check it.** Super Keymap was "vibe coded" with the help of Perplexity, an AI assistant: the author described what the app should do and the AI wrote the code. It has been tested, but it has not been independently audited, so please check it yourself before you rely on it. The app is a single HTML file (`keymap.html`) that you can open in any text editor, and it is built to make no network requests of its own. You can also scan the file (or `bindings.zip`) with free online virus checkers; see [Scanning the file for viruses and malware](#scanning-the-file-for-viruses-and-malware) at the bottom of this page. If you are unsure, do not use the app with anything you cannot afford to lose, and ask someone you trust to read the code.
 
-> Version 0.76.0. See [CHANGELOG.md](CHANGELOG.md) for the version history, and [docs/FEATURES.md](docs/FEATURES.md) for every feature in detail.
+> Version 0.77.0. See [CHANGELOG.md](CHANGELOG.md) for the version history, and [docs/FEATURES.md](docs/FEATURES.md) for every feature in detail.
 
 ## Download
 
@@ -70,8 +70,8 @@ The first time you open it, Super Keymap offers a short tutorial.
 ## Saving, backing up and sharing
 
 - Changes save automatically in your browser on that device. Clearing the browser's site data erases them.
-- **Export Settings (JSON)** saves everything you can edit (plus your background image as a separate file), and **Import Settings (JSON)** restores it.
-- **Export Game (JSON)** saves just the games you pick, and **Add New Game (JSON)** brings them back without touching your other settings. Share a settings file to copy your whole setup, or a game file to share a game.
+- **Export Settings** saves everything you can edit (plus your background image as a separate file), and **Import Settings** restores it.
+- **Export Games** saves just the games you pick, and **Import Games** brings them back without touching your other settings. Share a settings file to copy your whole setup, or a game file to share a game.
 
 See [Saving, backing up and sharing](docs/FEATURES.md#saving-backing-up-and-sharing) for the details.
 

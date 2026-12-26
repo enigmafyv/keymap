@@ -15,6 +15,11 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+## [0.77.0] - 2026-12-26
+
+### Changed
+- **The Games tab buttons now follow a File-menu order, with matching names.** The old Data list is split into three labelled groups. **Game files** holds **Blank Game Template** (the "new" step), **Import Games…**, **Export Games…** and **Delete Games…**; **Settings** holds **Import Settings…** and **Export Settings**; **Reset** holds **Reset this game** and **Reset all edits**. Add New Game is now **Import Games…**, so bringing games in and sending them out use the matching words Import and Export. A "…" marks only the buttons that open a dialog, and "(JSON)" is gone from the labels. The Import dialog's title, button (**Import**) and tick-list prompt use the same words. The help popovers, tutorial, How to load games walkthrough, manual, README and `docs/FEATURES.md` use the new names, and the button ids and what each button does are unchanged.
+
 ## [0.76.0] - 2026-12-26
 
 ### Added
