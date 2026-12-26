@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Bindings tab: Group by is now a row of buttons, and None can be sorted.** **Key type**, **Legend category** and **None** are buttons (the chosen one is highlighted) instead of a drop-down. With **None**, a **Sort** choice appears with **QWERTY** (keyboard order, as before), **A→Z** and **Z→A** (alphabetical by key name, with F2 before F10). The choices are remembered and saved with Export Settings. Manual, help popover and `docs/FEATURES.md` updated. (v0.78.4)
+
 - **Compare Games has Undo and Redo.** Two buttons in the window's header (and on the minimized bar), plus Ctrl+Z and Ctrl+Y, step back and forward through everything you change in the window: toggles, typed values, moved values, tab pairing and the All Master / All Other buttons. Undoing every change counts as untouched, so closing the window then needs no confirmation. The app's own Undo and Redo are not affected. Manual, help popover and `docs/FEATURES.md` updated. (v0.78.3)
 
 - **The Compare Games toggle has a single knob.** It was drawn as two arrow-labelled halves, which looked like two sliders. It is now one track with one knob, like the other sliders: the knob sits on the left to keep the master's value and on the right to take the other game's. Click anywhere on it to switch, or use the arrow keys, Space or Enter. The knob sits half-way and dims when you have edited the Result by hand. (v0.78.2)
