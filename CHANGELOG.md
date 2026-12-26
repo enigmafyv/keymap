@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **The intro splash no longer has a Skip button.** Clicking anywhere or pressing any key already closed it, so the button was extra. The manual and the Intro splash help no longer mention it. Pressing Tab still moves to the **Do not show this intro again** box. (v0.77.1)
+
 ## [0.77.0] - 2026-12-26
 
 ### Changed
