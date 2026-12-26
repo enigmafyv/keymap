@@ -15,7 +15,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
-- **Two-way choices are now slider toggles.** Controls that offer exactly two options show them as a small slider with one option on each side, and sit beside a related control to save vertical space: **Fit** (Cover or Contain, just left of the BG On / BG Off button), the **Layer** of each old monitor effect (In front or Behind, on the same row as that effect's checkbox), the scan-line flicker **Style** (Interference or Smooth pulse), the vertical hold **Direction** (Up or Down) and the **export type** in the Export Game window (One zip or Separate files). Click either word or the knob, or use the arrow keys. The full wording is in each toggle's tooltip, and the toggles grey out when their effect is off. The Background image section is about 40 pixels shorter and the Old monitor section about 300 pixels shorter. (v0.69.1)
+## [0.70.0] - 2026-12-25
+
+### Added
+- **Every on/off setting is now an Off | On slider toggle.** The checkboxes for settings (in Controls, Games, the keyboard page, the start window and the intro) are replaced by a small slider with **Off** on the left and **On** on the right, styled like the drawer's buttons: a dark track with a cyan block, the same look as a pressed button, and a grey block when Off. They sit where the checkbox was, work from the label or the toggle (and Space), grey out when their setting is unavailable, and have a light-drawer version. The seasonal theme list uses them too, to choose which themes Automatic may use. The lists of games you tick in the Export, Delete and Add windows stay as tick boxes.
+- **Two-way choices are slider toggles too.** **Fit BG Image** (Cover or Contain), the **Layer** of each old monitor effect (In front or Behind), the scan-line flicker **Style** (Interference or Smooth pulse), the vertical hold **Direction** (Up or Down) and the **export type** (One zip or Separate files) share the same style with one option on each side, and sit beside a related control to save vertical space. Click either word, or press the arrow keys. The full wording is in each toggle's tooltip.
+- **Two-column layouts to save height.** The Themes list, the paired switches in Themes and Modifier LEDs, and the game lists in the Export, Delete and Add windows use two columns when there is room, and one column on a narrow drawer. The Intro splash switch and its Preview button share a row.
+- **The background image can be hidden without losing it.** A **BG** Off / On toggle just left of **Remove** hides the picture you uploaded and brings it back. The picture, its Fit and Dim settings, and the legend colors taken from it are kept, and the section title shows "Hidden" while it is off. Uploading a new picture turns it back on.
+
+### Changed
+- The **Fit** control is now labeled **Fit BG Image** and sits just left of the BG toggle.
 
 ## [0.69.0] - 2026-12-25
 
