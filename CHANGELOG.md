@@ -15,6 +15,14 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+## [0.82.0] - 2026-12-27
+
+- **Panel transparency.** A new **Panel transparency** section in Controls has sliders that make the keyboard and each drawer see-through, up to 90%, so the background, hex pattern and themes show behind them. **Keyboard and page** fades the keyboard plate, key faces, tabs, search box, buttons, legend, Modifier LEDs and the note; **Options drawer** and **Mouse drawer** fade those panels. Only fills fade: text, the colored key bars, the marks, boxes you type into, pop-ups and dialogs stay solid. (v0.82.0)
+
+- **Separate values for dark and light, and a blur.** Each slider keeps its own value for dark and light mode and follows its panel's own theme button, and the label names the mode being edited. **Blur behind panels** (0 to 20 px) softens what shows through, and **Reset transparency** makes everything solid. The settings are saved and included in Export Settings. Printing is never see-through. (v0.82.0)
+
+- **Print now fills the page.** Print color and Print B&W scale the keyboard diagram to the full width of a landscape page. When long bindings make the keys tall, the text shrinks to fit the page height instead of narrowing the whole diagram, and when the keyboard is short the key rows stretch to use the height. Manual, help text and `docs/FEATURES.md` updated. (v0.82.0)
+
 ## [0.81.0] - 2026-12-27
 
 - **Modifier marks on the keys.** Each key now has three small slanted marks at the right end of its label row, in the order Ctrl, Shift, Alt (the same as the Modifier LEDs). Dark means nothing is assigned with that modifier on the key, dim means something is, and bright means that modifier is on, with the same glow as the Modifier LEDs. When a combination is assigned, the marks it involves are split into colored segments: the modifier alone uses the Modifier LED color, and Ctrl+Shift, Ctrl+Alt, Shift+Alt and Ctrl+Shift+Alt each have their own. (v0.81.0)
