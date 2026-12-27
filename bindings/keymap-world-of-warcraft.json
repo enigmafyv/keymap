@@ -1,0 +1,798 @@
+{
+ "format": "keymap-game",
+ "version": 1,
+ "instructions": [
+  "This is a blank Super Keymap game file. Fill it in by hand, or give it to an AI assistant with the name of a game and ask it to fill in the values. Then import it with Games > Import Games.",
+  "Only edit the values. Keep the structure, and keep \"format\" and \"version\" as they are. The result must be valid JSON. The fields \"instructions\", \"keyIds\" and \"categories\" are notes for you and are ignored on import.",
+  "game: the name of the game.",
+  "tabs: one object per control mode, such as On Foot or In Ship. Copy the whole tab object to add another mode, and give each one a different name. note is an optional one-line description of the mode.",
+  "tabs[].map: one entry per keyboard key that has a binding. The key is a key id from keyIds (letters are uppercase, np is the numpad, arrows are the arrow symbols). Delete the entries for keys the game does not use, and add entries for keys it does.",
+  "Each entry has c (a category) and m (the bindings). Choose c from categories, or invent a new category and add it to cats, with a #rrggbb color for it in legendColors. An entry may also have cc, a category for a modifier layer, such as {\"S\": \"Communications\"}: c is the category of the plain key and each cc layer can have its own, and a layer not listed in cc uses c. A key that is not used stays \"Unbound\".",
+  "m holds the bindings by modifier layer. The key \"\" is the plain key press. Other layers: \"S\" is Shift, \"C\" is Ctrl, \"A\" is Alt, and the combinations \"SC\", \"SA\", \"CA\" and \"SCA\". For number and symbol keys, \"S\" is the shifted symbol. Only include the layers that have an action, and keep each value short, such as \"Fire primary weapon\". Use \\n for a second line.",
+  "tabs[].mouse: the same idea for the mouse, using the ids in mouseRows (lmb is the left button, wup is wheel up, and so on). Each entry looks like {\"c\": \"Unbound\", \"m\": {\"\": \"Action\"}}, with c the category and cc the layer categories, exactly as for the keys. Delete the mouse buttons the game does not use. mouseRows can list extra buttons for your mouse.",
+  "For an AI assistant: use the game's default controls unless the user says otherwise, put every action on the correct key and layer, and reply with the finished JSON only."
+ ],
+ "game": "World of Warcraft",
+ "tabs": [
+  {
+   "name": "Main",
+   "note": "Default retail controls (Patch 11.2.7+): A/D strafe, Q/E turn",
+   "map": {
+    "W": {
+     "c": "Movement",
+     "m": {
+      "": "Move forward"
+     }
+    },
+    "S": {
+     "c": "Movement",
+     "m": {
+      "": "Move backward"
+     }
+    },
+    "A": {
+     "c": "Movement",
+     "m": {
+      "": "Strafe left"
+     }
+    },
+    "D": {
+     "c": "Movement",
+     "m": {
+      "": "Strafe right"
+     }
+    },
+    "Q": {
+     "c": "Movement",
+     "m": {
+      "": "Turn left"
+     }
+    },
+    "E": {
+     "c": "Movement",
+     "m": {
+      "": "Turn right"
+     }
+    },
+    "Space": {
+     "c": "Movement",
+     "m": {
+      "": "Jump"
+     }
+    },
+    "↑": {
+     "c": "Movement",
+     "m": {
+      "": "Move forward",
+      "S": "Previous action bar"
+     },
+     "cc": {
+      "S": "Weapons"
+     }
+    },
+    "↓": {
+     "c": "Movement",
+     "m": {
+      "": "Move backward",
+      "S": "Next action bar"
+     },
+     "cc": {
+      "S": "Weapons"
+     }
+    },
+    "←": {
+     "c": "Movement",
+     "m": {
+      "": "Turn left"
+     }
+    },
+    "→": {
+     "c": "Movement",
+     "m": {
+      "": "Turn right"
+     }
+    },
+    "X": {
+     "c": "Movement",
+     "m": {
+      "": "Sit / stand"
+     }
+    },
+    "Z": {
+     "c": "Movement",
+     "m": {
+      "": "Sheathe / unsheathe weapon",
+      "A": "Toggle user interface"
+     },
+     "cc": {
+      "A": "System"
+     }
+    },
+    "Ins": {
+     "c": "Movement",
+     "m": {
+      "": "Pitch up"
+     }
+    },
+    "Del": {
+     "c": "Movement",
+     "m": {
+      "": "Pitch down"
+     }
+    },
+    "npNum": {
+     "c": "Movement",
+     "m": {
+      "": "Toggle autorun"
+     }
+    },
+    "np/": {
+     "c": "Movement",
+     "m": {
+      "": "Toggle run / walk"
+     }
+    },
+    "np0": {
+     "c": "Movement",
+     "m": {
+      "": "Jump"
+     }
+    },
+    "np+": {
+     "c": "Map Control",
+     "m": {
+      "": "Minimap zoom in"
+     }
+    },
+    "np-": {
+     "c": "Map Control",
+     "m": {
+      "": "Minimap zoom out"
+     }
+    },
+    "1": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 1",
+      "A": "Self-cast action button 1",
+      "C": "Secondary action button 1",
+      "S": "Action page 1"
+     },
+     "cc": {
+      "S": "Menus"
+     }
+    },
+    "2": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 2",
+      "A": "Self-cast action button 2",
+      "C": "Secondary action button 2",
+      "S": "Action page 2"
+     },
+     "cc": {
+      "S": "Menus"
+     }
+    },
+    "3": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 3",
+      "A": "Self-cast action button 3",
+      "C": "Secondary action button 3",
+      "S": "Action page 3"
+     },
+     "cc": {
+      "S": "Menus"
+     }
+    },
+    "4": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 4",
+      "A": "Self-cast action button 4",
+      "C": "Secondary action button 4",
+      "S": "Action page 4"
+     },
+     "cc": {
+      "S": "Menus"
+     }
+    },
+    "5": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 5",
+      "A": "Self-cast action button 5",
+      "C": "Secondary action button 5",
+      "S": "Action page 5"
+     },
+     "cc": {
+      "S": "Menus"
+     }
+    },
+    "6": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 6",
+      "A": "Self-cast action button 6",
+      "C": "Secondary action button 6",
+      "S": "Action page 6"
+     },
+     "cc": {
+      "S": "Menus"
+     }
+    },
+    "7": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 7",
+      "A": "Self-cast action button 7",
+      "C": "Secondary action button 7"
+     }
+    },
+    "8": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 8",
+      "A": "Self-cast action button 8",
+      "C": "Secondary action button 8"
+     }
+    },
+    "9": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 9",
+      "A": "Self-cast action button 9",
+      "C": "Secondary action button 9"
+     }
+    },
+    "0": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 10",
+      "A": "Self-cast action button 10",
+      "C": "Secondary action button 10"
+     }
+    },
+    "-": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 11",
+      "A": "Self-cast action button 11",
+      "C": "Master volume down"
+     },
+     "cc": {
+      "C": "System"
+     }
+    },
+    "=": {
+     "c": "Weapons",
+     "m": {
+      "": "Action button 12",
+      "A": "Self-cast action button 12",
+      "C": "Master volume up"
+     },
+     "cc": {
+      "C": "System"
+     }
+    },
+    "F1": {
+     "c": "Targeting",
+     "m": {
+      "": "Target self",
+      "S": "Target pet",
+      "C": "Special action button 1"
+     },
+     "cc": {
+      "C": "Weapons"
+     }
+    },
+    "F2": {
+     "c": "Targeting",
+     "m": {
+      "": "Target party member 1",
+      "S": "Target party pet 1",
+      "C": "Special action button 2"
+     },
+     "cc": {
+      "C": "Weapons"
+     }
+    },
+    "F3": {
+     "c": "Targeting",
+     "m": {
+      "": "Target party member 2",
+      "S": "Target party pet 2",
+      "C": "Special action button 3"
+     },
+     "cc": {
+      "C": "Weapons"
+     }
+    },
+    "F4": {
+     "c": "Targeting",
+     "m": {
+      "": "Target party member 3",
+      "S": "Target party pet 3",
+      "C": "Special action button 4"
+     },
+     "cc": {
+      "C": "Weapons"
+     }
+    },
+    "F5": {
+     "c": "Targeting",
+     "m": {
+      "": "Target party member 4",
+      "S": "Target party pet 4",
+      "C": "Special action button 5"
+     },
+     "cc": {
+      "C": "Weapons"
+     }
+    },
+    "F6": {
+     "c": "Weapons",
+     "m": {
+      "C": "Special action button 6"
+     }
+    },
+    "F7": {
+     "c": "Weapons",
+     "m": {
+      "C": "Special action button 7"
+     }
+    },
+    "F8": {
+     "c": "Weapons",
+     "m": {
+      "C": "Special action button 8"
+     }
+    },
+    "F9": {
+     "c": "Weapons",
+     "m": {
+      "C": "Special action button 9"
+     }
+    },
+    "F10": {
+     "c": "Weapons",
+     "m": {
+      "C": "Special action button 10"
+     }
+    },
+    "Tab": {
+     "c": "Targeting",
+     "m": {
+      "": "Target nearest enemy",
+      "S": "Target previous enemy",
+      "C": "Target nearest friend",
+      "SC": "Target previous friend"
+     }
+    },
+    "G": {
+     "c": "Targeting",
+     "m": {
+      "": "Target last hostile"
+     }
+    },
+    "F": {
+     "c": "Targeting",
+     "m": {
+      "": "Assist target"
+     }
+    },
+    "T": {
+     "c": "Targeting",
+     "m": {
+      "": "Attack target",
+      "S": "Pet attack"
+     }
+    },
+    "V": {
+     "c": "Targeting",
+     "m": {
+      "": "Show enemy nameplates",
+      "S": "Show friendly nameplates",
+      "C": "Show all nameplates"
+     }
+    },
+    "B": {
+     "c": "Menu Access",
+     "m": {
+      "": "Toggle backpack",
+      "S": "Open all bags"
+     }
+    },
+    "C": {
+     "c": "Menu Access",
+     "m": {
+      "": "Character panel"
+     }
+    },
+    "P": {
+     "c": "Menu Access",
+     "m": {
+      "": "Spellbook",
+      "S": "Collections"
+     }
+    },
+    "N": {
+     "c": "Menu Access",
+     "m": {
+      "": "Talents & Spellbook",
+      "S": "PvP group finder"
+     }
+    },
+    "H": {
+     "c": "Menu Access",
+     "m": {
+      "": "Housing dashboard"
+     }
+    },
+    "K": {
+     "c": "Menu Access",
+     "m": {
+      "": "Professions"
+     }
+    },
+    "L": {
+     "c": "Menu Access",
+     "m": {
+      "": "Quest log"
+     }
+    },
+    "M": {
+     "c": "Menu Access",
+     "m": {
+      "": "World map"
+     }
+    },
+    "O": {
+     "c": "Menu Access",
+     "m": {
+      "": "Social (friends / raid)"
+     }
+    },
+    "I": {
+     "c": "Menu Access",
+     "m": {
+      "": "Group Finder"
+     }
+    },
+    "J": {
+     "c": "Menu Access",
+     "m": {
+      "": "Guild & Communities",
+      "S": "Adventure Guide"
+     }
+    },
+    "Y": {
+     "c": "Menu Access",
+     "m": {
+      "": "Achievements"
+     }
+    },
+    "Esc": {
+     "c": "Menu Access",
+     "m": {
+      "": "Game menu"
+     }
+    },
+    "Enter": {
+     "c": "Comms",
+     "m": {
+      "": "Open chat"
+     }
+    },
+    "/": {
+     "c": "Comms",
+     "m": {
+      "": "Open chat with slash"
+     }
+    },
+    "R": {
+     "c": "Comms",
+     "m": {
+      "": "Reply to whisper",
+      "S": "Re-whisper"
+     }
+    },
+    "PgUp": {
+     "c": "Comms",
+     "m": {
+      "": "Chat page up",
+      "C": "Combat log page up"
+     }
+    },
+    "PgDn": {
+     "c": "Comms",
+     "m": {
+      "": "Chat page down",
+      "S": "Chat to bottom",
+      "C": "Combat log page down",
+      "SC": "Combat log to bottom"
+     }
+    },
+    "PrtSc": {
+     "c": "System",
+     "m": {
+      "": "Screenshot"
+     }
+    },
+    "Home": {
+     "c": "Camera",
+     "m": {
+      "": "Previous camera view"
+     }
+    },
+    "End": {
+     "c": "Camera",
+     "m": {
+      "": "Next camera view"
+     }
+    }
+   },
+   "mouse": {
+    "lmb": {
+     "c": "Interaction",
+     "m": {
+      "": "Select / interact\nHold: rotate camera"
+     }
+    },
+    "rmb": {
+     "c": "Movement",
+     "m": {
+      "": "Hold: turn character & steer\nClick: interact"
+     }
+    },
+    "mmb": {
+     "c": "Movement",
+     "m": {
+      "": "Move and steer"
+     }
+    },
+    "mb4": {
+     "c": "Movement",
+     "m": {
+      "": "Toggle autorun"
+     }
+    },
+    "wup": {
+     "c": "Camera",
+     "m": {
+      "": "Zoom camera in",
+      "S": "Previous action bar"
+     },
+     "cc": {
+      "S": "Weapons"
+     }
+    },
+    "wdn": {
+     "c": "Camera",
+     "m": {
+      "": "Zoom camera out",
+      "S": "Next action bar"
+     },
+     "cc": {
+      "S": "Weapons"
+     }
+    }
+   }
+  }
+ ],
+ "cats": [
+  "Steering",
+  "Throttle",
+  "Flight Systems",
+  "Weapons",
+  "Targeting",
+  "Ship Modes",
+  "Camera",
+  "Menus",
+  "Misc",
+  "Movement",
+  "Interaction",
+  "Menu Access",
+  "Look",
+  "System",
+  "List Navigation",
+  "Select / Back",
+  "Map Control",
+  "Dialog",
+  "Weapons & Shields",
+  "Comms"
+ ],
+ "legendColors": {
+  "Steering": "#FF7A1A",
+  "Throttle": "#1E90FF",
+  "Flight Systems": "#00D1FF",
+  "Weapons": "#FF2D2D",
+  "Targeting": "#FFD500",
+  "Ship Modes": "#A6FF00",
+  "Camera": "#B040FF",
+  "Menus": "#00E5A0",
+  "Misc": "#B0B8C4",
+  "Movement": "#FF7A1A",
+  "Interaction": "#FFD500",
+  "Menu Access": "#00E5A0",
+  "Look": "#00D1FF",
+  "System": "#B0B8C4",
+  "List Navigation": "#1E90FF",
+  "Select / Back": "#FF7A1A",
+  "Map Control": "#B040FF",
+  "Dialog": "#FFD500",
+  "Weapons & Shields": "#ff7575",
+  "Comms": "#69fb00"
+ },
+ "mouseRows": [
+  {
+   "id": "lmb",
+   "name": "Left button"
+  },
+  {
+   "id": "rmb",
+   "name": "Right button"
+  },
+  {
+   "id": "mmb",
+   "name": "Middle button"
+  },
+  {
+   "id": "mb4",
+   "name": "Back (Mouse 4)"
+  },
+  {
+   "id": "mb5",
+   "name": "Forward (Mouse 5)"
+  },
+  {
+   "id": "wup",
+   "name": "Wheel up"
+  },
+  {
+   "id": "wdn",
+   "name": "Wheel down"
+  },
+  {
+   "id": "mxy",
+   "name": "Move (X / Y axes)"
+  },
+  {
+   "id": "g4",
+   "name": "G4 thumb"
+  },
+  {
+   "id": "g5",
+   "name": "G5 thumb"
+  }
+ ],
+ "keyIds": [
+  "Esc",
+  "F1",
+  "F2",
+  "F3",
+  "F4",
+  "F5",
+  "F6",
+  "F7",
+  "F8",
+  "F9",
+  "F10",
+  "F11",
+  "F12",
+  "`",
+  "1",
+  "2",
+  "3",
+  "4",
+  "5",
+  "6",
+  "7",
+  "8",
+  "9",
+  "0",
+  "-",
+  "=",
+  "Backspace",
+  "Tab",
+  "Q",
+  "W",
+  "E",
+  "R",
+  "T",
+  "Y",
+  "U",
+  "I",
+  "O",
+  "P",
+  "[",
+  "]",
+  "\\",
+  "Caps",
+  "A",
+  "S",
+  "D",
+  "F",
+  "G",
+  "H",
+  "J",
+  "K",
+  "L",
+  ";",
+  "'",
+  "Enter",
+  "LShift",
+  "Z",
+  "X",
+  "C",
+  "V",
+  "B",
+  "N",
+  "M",
+  ",",
+  ".",
+  "/",
+  "RShift",
+  "LCtrl",
+  "LWin",
+  "LAlt",
+  "Space",
+  "RAlt",
+  "RWin",
+  "Menu",
+  "RCtrl",
+  "PrtSc",
+  "ScrLk",
+  "Pause",
+  "Ins",
+  "Home",
+  "PgUp",
+  "Del",
+  "End",
+  "PgDn",
+  "↑",
+  "←",
+  "↓",
+  "→",
+  "npNum",
+  "np/",
+  "np*",
+  "np-",
+  "np7",
+  "np8",
+  "np9",
+  "np+",
+  "np4",
+  "np5",
+  "np6",
+  "np1",
+  "np2",
+  "np3",
+  "npEnter",
+  "np0",
+  "np."
+ ],
+ "categories": [
+  "Steering",
+  "Throttle",
+  "Flight Systems",
+  "Weapons",
+  "Targeting",
+  "Ship Modes",
+  "Camera",
+  "Menus",
+  "Misc",
+  "Movement",
+  "Interaction",
+  "Menu Access",
+  "Look",
+  "System",
+  "List Navigation",
+  "Select / Back",
+  "Map Control",
+  "Dialog",
+  "Weapons & Shields",
+  "Comms"
+ ]
+}

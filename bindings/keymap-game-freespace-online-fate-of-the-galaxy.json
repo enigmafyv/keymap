@@ -1,0 +1,539 @@
+{
+  "format": "keymap-game",
+  "version": 1,
+  "exported": "2026-12-27T02:02:16.516Z",
+  "game": "FreeSpace Online: Fate of the Galaxy",
+  "id": "g-freespace-online-fate-of-the-galaxy-2",
+  "note": "Imported bindings.",
+  "tabs": [
+    {
+      "name": "Targeting",
+      "note": "",
+      "map": {
+        "T": {
+          "c": "Targeting",
+          "m": {
+            "": "Next ship",
+            "S": "Previous ship",
+            "SA": "Toggle auto-targeting",
+            "A": "Turn off auto-targeting"
+          }
+        },
+        "H": {
+          "c": "Targeting",
+          "m": {
+            "": "Next closest hostile",
+            "S": "Prev closest hostile"
+          }
+        },
+        "Y": {
+          "c": "Targeting",
+          "m": {
+            "": "Next closest friendly",
+            "S": "Prev closest friendly"
+          }
+        },
+        "Space": {
+          "c": "Targeting",
+          "m": {
+            "": "Target ship in reticle",
+            "S": "Target subsystem in reticle"
+          }
+        },
+        "G": {
+          "c": "Targeting",
+          "m": {
+            "S": "Target target's nearest pursuer",
+            "": "Closest attacking ship"
+          }
+        },
+        "F": {
+          "c": "Targeting",
+          "m": {
+            "S": "Target last ship to transmit",
+            "": "Next priority ship"
+          }
+        },
+        "V": {
+          "c": "Targeting",
+          "m": {
+            "": "Next subsystem",
+            "S": "Previous subsystem",
+            "A": "Untarget subsystem"
+          }
+        },
+        "J": {
+          "c": "Targeting",
+          "m": {
+            "": "Target's target"
+          }
+        },
+        "U": {
+          "c": "Targeting",
+          "m": {
+            "": "Next uninspected cargo",
+            "S": "Prev uninspected cargo"
+          }
+        },
+        "K": {
+          "c": "Targeting",
+          "m": {
+            "": "Newest ship in area"
+          }
+        },
+        "B": {
+          "c": "Targeting",
+          "m": {
+            "": "Next live turret",
+            "S": "Previous live turret"
+          }
+        }
+      },
+      "mouse": {},
+      "id": "t17983363026680",
+      "noteText": "Fate of the Galaxy key mappings / bindings"
+    },
+    {
+      "name": "Ship",
+      "note": "",
+      "map": {
+        "W": {
+          "c": "Steering",
+          "m": {
+            "": "Forward thrust",
+            "SA": "Pitch forward"
+          }
+        },
+        "S": {
+          "c": "Steering",
+          "m": {
+            "": "Reverse thrust",
+            "SA": "Pitch backward"
+          }
+        },
+        "A": {
+          "c": "Steering",
+          "m": {
+            "": "Bank left",
+            "SA": "Turn left"
+          }
+        },
+        "D": {
+          "c": "Steering",
+          "m": {
+            "": "Bank right",
+            "SA": "Turn right"
+          }
+        },
+        "N": {
+          "c": "Steering",
+          "m": {
+            "": "Toggle mouse movement mode"
+          }
+        },
+        "Backspace": {
+          "c": "Throttle",
+          "m": {
+            "": "Throttle zero"
+          }
+        },
+        "\\": {
+          "c": "Throttle",
+          "m": {
+            "": "Throttle max"
+          }
+        },
+        "[": {
+          "c": "Throttle",
+          "m": {
+            "": "Throttle 1/3"
+          }
+        },
+        "]": {
+          "c": "Throttle",
+          "m": {
+            "": "Throttle 2/3"
+          }
+        },
+        "Enter": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Enter hyperspace\n(end mission)"
+          }
+        },
+        "O": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Toggle floodlight"
+          }
+        },
+        "P": {
+          "c": "Flight Systems",
+          "m": {
+            "": "Toggle active pause"
+          }
+        },
+        ";": {
+          "c": "Ship Modes",
+          "m": {
+            "": "Toggle S-foils"
+          }
+        }
+      },
+      "mouse": {
+        "rmb": {
+          "c": "Steering",
+          "m": {
+            "": "Toggle mouse movement mode"
+          }
+        },
+        "mxy": {
+          "c": "Steering",
+          "m": {
+            "": "Turn (yaw) / pitch axes"
+          }
+        }
+      },
+      "id": "t17983363026681",
+      "noteText": "Fate of the Galaxy key mappings / bindings"
+    },
+    {
+      "name": "Weapons & Energy",
+      "note": "",
+      "map": {
+        "Z": {
+          "c": "Ship Modes",
+          "m": {
+            "": "Toggle targeting computer"
+          }
+        },
+        "X": {
+          "c": "Ship Modes",
+          "m": {
+            "": "Toggle stationary target mode"
+          }
+        },
+        "Tab": {
+          "c": "Weapons & Shields",
+          "m": {
+            "": "Fire secondary"
+          }
+        },
+        "E": {
+          "c": "Weapons & Shields",
+          "m": {
+            "A": "Cycle primary weapon",
+            "": "Cycle primary fire rate"
+          }
+        },
+        "Q": {
+          "c": "Weapons & Shields",
+          "m": {
+            "A": "Cycle secondary weapon",
+            "": "Cycle secondary fire rate"
+          }
+        },
+        "PgUp": {
+          "c": "Weapons & Shields",
+          "m": {
+            "": "Increase weapon energy",
+            "S": "Decrease weapon energy"
+          }
+        },
+        "End": {
+          "c": "Weapons & Shields",
+          "m": {
+            "": "Increase shield energy",
+            "S": "Decrease shield energy"
+          }
+        },
+        "PgDn": {
+          "c": "Weapons & Shields",
+          "m": {
+            "": "Increase engine energy",
+            "S": "Decrease engine energy"
+          }
+        },
+        "Home": {
+          "c": "Weapons & Shields",
+          "m": {
+            "": "Equalize energy settings"
+          }
+        },
+        "Caps": {
+          "c": "Weapons & Shields",
+          "m": {
+            "": "Equalize shield"
+          }
+        },
+        "W": {
+          "c": "Weapons & Shields",
+          "m": {
+            "A": "Augment forward shield"
+          }
+        },
+        "S": {
+          "c": "Weapons & Shields",
+          "m": {
+            "A": "Augment rear shield"
+          }
+        }
+      },
+      "mouse": {
+        "lmb": {
+          "c": "Weapons & Shields",
+          "m": {
+            "": "Fire Primary Weapon"
+          }
+        }
+      },
+      "id": "t17983363026682",
+      "noteText": "Fate of the Galaxy key mappings / bindings"
+    },
+    {
+      "name": "Miscellaneous",
+      "note": "",
+      "map": {
+        "0": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Return to base"
+          }
+        },
+        "1": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Attack my target"
+          }
+        },
+        "2": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Disable my target"
+          }
+        },
+        "3": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Disarm my target"
+          }
+        },
+        "4": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Attack my subsystem"
+          }
+        },
+        "5": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Protect my target"
+          }
+        },
+        "6": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Ignore my target"
+          }
+        },
+        "7": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Form on my wing"
+          }
+        },
+        "8": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Cover me"
+          }
+        },
+        "9": {
+          "c": "Comms",
+          "m": {
+            "S": "Wingmen: Engage enemy"
+          }
+        },
+        "M": {
+          "c": "Throttle",
+          "m": {
+            "": "Match target speed",
+            "S": "Toggle auto speed matching"
+          }
+        },
+        "-": {
+          "c": "Camera",
+          "m": {
+            "": "Toggle 1st / 3rd person view",
+            "A": "Current target view"
+          }
+        },
+        "=": {
+          "c": "Camera",
+          "m": {
+            "": "Toggle cinematic camera",
+            "A": "Toggle cinematic camera lock",
+            "S": "Center view"
+          }
+        },
+        "L": {
+          "c": "Camera",
+          "m": {
+            "": "Free-look (1st person)"
+          }
+        },
+        ".": {
+          "c": "Camera",
+          "m": {
+            "A": "Increase view distance"
+          }
+        },
+        ",": {
+          "c": "Camera",
+          "m": {
+            "A": "Decrease view distance"
+          }
+        },
+        "↑": {
+          "c": "Camera",
+          "m": {
+            "": "View up"
+          }
+        },
+        "↓": {
+          "c": "Camera",
+          "m": {
+            "": "View rear"
+          }
+        },
+        "←": {
+          "c": "Camera",
+          "m": {
+            "": "View left"
+          }
+        }
+      },
+      "mouse": {},
+      "id": "t17983363026683",
+      "noteText": "Fate of the Galaxy key mappings / bindings"
+    }
+  ],
+  "cats": [
+    "Steering",
+    "Throttle",
+    "Flight Systems",
+    "Weapons & Shields",
+    "Targeting",
+    "Ship Modes",
+    "Camera",
+    "Menus",
+    "Misc",
+    "Movement",
+    "Interaction",
+    "Menu Access",
+    "Look",
+    "System",
+    "List Navigation",
+    "Select / Back",
+    "Map Control",
+    "Dialog",
+    "Comms",
+    "Weapons"
+  ],
+  "legendColors": {
+    "Steering": "#FF7A1A",
+    "Throttle": "#1E90FF",
+    "Flight Systems": "#00D1FF",
+    "Weapons & Shields": "#ff7575",
+    "Targeting": "#FFD500",
+    "Ship Modes": "#A6FF00",
+    "Camera": "#ae66ff",
+    "Menus": "#00E5A0",
+    "Misc": "#251eff",
+    "Movement": "#FF7A1A",
+    "Interaction": "#655ffe",
+    "Menu Access": "#00E5A0",
+    "Look": "#00D1FF",
+    "System": "#ff66cc",
+    "List Navigation": "#1E90FF",
+    "Select / Back": "#FF7A1A",
+    "Map Control": "#B040FF",
+    "Dialog": "#fe5786",
+    "Comms": "#69fb00",
+    "Weapons": "#FF2D2D"
+  },
+  "mouseRows": [
+    {
+      "id": "lmb",
+      "name": "Left click"
+    },
+    {
+      "id": "rmb",
+      "name": "Right click"
+    },
+    {
+      "id": "mmb",
+      "name": "Wheel click"
+    },
+    {
+      "id": "wup",
+      "name": "Wheel up"
+    },
+    {
+      "id": "wdn",
+      "name": "Wheel down"
+    },
+    {
+      "id": "wtl",
+      "name": "Wheel tilt left"
+    },
+    {
+      "id": "wtr",
+      "name": "Wheel tilt right"
+    },
+    {
+      "id": "dpu",
+      "name": "DPI up (left edge)"
+    },
+    {
+      "id": "dpd",
+      "name": "DPI down (left edge)"
+    },
+    {
+      "id": "g4",
+      "name": "G4 thumb"
+    },
+    {
+      "id": "g5",
+      "name": "G5 thumb"
+    },
+    {
+      "id": "g6",
+      "name": "G6 thumb"
+    },
+    {
+      "id": "g7",
+      "name": "G7 thumb"
+    },
+    {
+      "id": "g8",
+      "name": "G8 thumb"
+    },
+    {
+      "id": "g9",
+      "name": "G9 thumb"
+    },
+    {
+      "id": "mxy",
+      "name": "Move (X / Y axes)"
+    },
+    {
+      "id": "mb4",
+      "name": "Back (Mouse 4)"
+    },
+    {
+      "id": "mb5",
+      "name": "Forward (Mouse 5)"
+    }
+  ]
+}

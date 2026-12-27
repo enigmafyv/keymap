@@ -15,6 +15,16 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+## [0.81.0] - 2026-12-27
+
+- **Modifier marks on the keys.** Each key now has three small slanted marks at the right end of its label row, in the order Ctrl, Shift, Alt (the same as the Modifier LEDs). Dark means nothing is assigned with that modifier on the key, dim means something is, and bright means that modifier is on, with the same glow as the Modifier LEDs. When a combination is assigned, the marks it involves are split into colored segments: the modifier alone uses the Modifier LED color, and Ctrl+Shift, Ctrl+Alt, Shift+Alt and Ctrl+Shift+Alt each have their own. (v0.81.0)
+
+- **The keys show only the active layer.** The Shift, Ctrl and Alt bindings are kept out of sight until you hold the modifier, and the codes in front of them (such as CTR+SH:) are gone from the keyboard, so values are no longer pushed around. The key label now sits on the left instead of the middle (Shift still swaps it for the shifted symbol), and long labels such as PgDn get smaller to stay clear of the marks. (v0.81.0)
+
+- **Mark colors and size are adjustable.** Under Modifier LEDs in Controls, pick the four combination colors and set the width and height of the marks, with a **Reset marks** button. The settings are saved and included in Export Settings. (v0.81.0)
+
+- **Printing follows the new look.** Print color shows the marks in solid colors with a legend line. Print B&W has no marks: it prints every layer's binding on the key with a short code in front (C, S or A, for example C+S:) and a legend line. Print list is unchanged. Manual, help text, tutorial and `docs/FEATURES.md` updated. (v0.81.0)
+
 ## [0.80.0] - 2026-12-26
 
 - **A list of Super Keymap's controls.** The Bindings tab has a new **Super Keymap controls** section below Mouse bindings that lists the app's keyboard shortcuts and mouse actions. It starts closed and is for reference only. (v0.80.0)
