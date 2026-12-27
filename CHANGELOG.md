@@ -15,6 +15,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+## [0.80.0] - 2026-12-26
+
+- **A list of Super Keymap's controls.** The Bindings tab has a new **Super Keymap controls** section below Mouse bindings that lists the app's keyboard shortcuts and mouse actions. It starts closed and is for reference only. (v0.80.0)
+
 - **Ctrl+Alt+Page Up and Page Down switch tabs.** They move to the previous or next tab of the current game and wrap around at the ends. Page Up and Page Down alone still switch games. (v0.79.1)
 
 ## [0.79.0] - 2026-12-26
