@@ -15,6 +15,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Fixed floating drawers on small screens.** On a short landscape screen (a phone turned sideways, or a small browser window), turning on the 16-bit themes could scroll the contents of a floating drawer up inside its frame, hiding the title bar, tabs and most of the settings, with no way to move or close it. The frame's own scrolling is now locked, a floating drawer always fits on the screen (its size and position adapt when the window changes and return to your choices when there is room), and on screens shorter than about 360 px, as well as narrower than about 760 px, the drawers dock automatically. A floating drawer is also never narrower than 360 px. (v0.82.2)
+
+- **Fixed floating drawers growing while you resize the window.** Each resize added 4 px to a floating drawer's width and height, because its border was counted twice. Sizes now include the border, and only dragging the drawer's corner changes the size you saved. Manual and `docs/FEATURES.md` updated. (v0.82.2)
+
 - **Brightness and glow intensity for the Modifier LEDs.** Under Modifier LEDs in Controls, two new sliders run from 0 to 255. **Brightness** (255 by default, the same look as before) dims a lit LED toward its off color; **Glow intensity** (128 by default, the usual glow) scales the glow from none to about double, and is unavailable while **Glow when on** is off. They apply to the Ctrl, Shift and Alt buttons, the floating bar and the marks on the keys, are remembered, and are included in Export Settings. Each has a small button that restores its default. Manual, help text and `docs/FEATURES.md` updated. (v0.82.1)
 
 ## [0.82.0] - 2026-12-27
