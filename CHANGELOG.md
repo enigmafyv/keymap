@@ -15,6 +15,8 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and
 
 <!-- Add new bullets here, each ending with its update number in brackets, for example (v0.61.1). update_keymap.sh uses those tags to write commit messages, and a minor release renames this section to the new version. -->
 
+- **Brightness and glow intensity for the Modifier LEDs.** Under Modifier LEDs in Controls, two new sliders run from 0 to 255. **Brightness** (255 by default, the same look as before) dims a lit LED toward its off color; **Glow intensity** (128 by default, the usual glow) scales the glow from none to about double, and is unavailable while **Glow when on** is off. They apply to the Ctrl, Shift and Alt buttons, the floating bar and the marks on the keys, are remembered, and are included in Export Settings. Each has a small button that restores its default. Manual, help text and `docs/FEATURES.md` updated. (v0.82.1)
+
 ## [0.82.0] - 2026-12-27
 
 - **Panel transparency.** A new **Panel transparency** section in Controls has sliders that make the keyboard and each drawer see-through, up to 90%, so the background, hex pattern and themes show behind them. **Keyboard and page** fades the keyboard plate, key faces, tabs, search box, buttons, legend, Modifier LEDs and the note; **Options drawer** and **Mouse drawer** fade those panels. Only fills fade: text, the colored key bars, the marks, boxes you type into, pop-ups and dialogs stay solid. (v0.82.0)
